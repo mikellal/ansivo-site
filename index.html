@@ -531,6 +531,10 @@
   .d-visual{display:flex;align-items:center;gap:22px;margin-bottom:24px}
   .d-visual svg{width:86px;height:86px;flex:0 0 86px}
   .d-visual .d-visual-note{color:var(--muted);font-size:14.5px;line-height:1.85}
+  .watch-visual{display:block}
+  .watch-photo{width:100%;height:clamp(260px,34vw,360px);object-fit:cover;object-position:50% 38%;
+    border-radius:18px;border:1px solid rgba(201,164,92,.35);display:block;background:#000}
+  .watch-visual .d-visual-note{margin-top:14px}
   .menu-row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line2)}
   .menu-row:first-child{border-top:0}
   .menu-row .m-name{flex:1;font-size:16px}
@@ -1251,22 +1255,16 @@
         <div class="demo-panel">
           <span class="v-label">CONFIGURE_YOURS</span>
           <div class="demo-body">
-            <div class="d-visual">
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <rect id="strapTop" x="41" y="2" width="18" height="30" rx="4" fill="#1c1c1c" stroke="rgba(255,255,255,.35)"/>
-                <rect id="strapBottom" x="41" y="68" width="18" height="30" rx="4" fill="#1c1c1c" stroke="rgba(255,255,255,.35)"/>
-                <circle cx="50" cy="50" r="27" fill="#0e3b2e" stroke="#c9a45c" stroke-width="3"/>
-                <circle cx="50" cy="50" r="21" fill="none" stroke="rgba(255,255,255,.25)"/>
-                <path d="M50 50V37M50 50l9 6" stroke="#f4f6f8" stroke-width="3" stroke-linecap="round"/>
-                <circle cx="50" cy="50" r="3" fill="#e8edf1"/>
-              </svg>
+            <div class="d-visual watch-visual">
+              <img class="watch-photo" id="watchPhoto" src="assets/watch-black.webp"
+                alt="ساعة فاخرة بمينا زمردي وحزام أسود على رخام أسود" width="780" height="1170" loading="lazy">
               <p class="d-visual-note">ساعة بمينا زمردي — لون الحزام الذي تختاره يظهر عليها فورًا.</p>
             </div>
             <div class="d-group"><span>لون الحزام</span>
               <div class="chips" data-chip-group="strap">
-                <button class="chip" type="button" aria-pressed="true" data-value="أسود" data-color="#1c1c1c">أسود</button>
-                <button class="chip" type="button" aria-pressed="false" data-value="بني جلد" data-color="#6b4226">بني جلد</button>
-                <button class="chip" type="button" aria-pressed="false" data-value="أخضر زمردي" data-color="#0e5c46">أخضر زمردي</button>
+                <button class="chip" type="button" aria-pressed="true" data-value="أسود" data-img="assets/watch-black.webp">أسود</button>
+                <button class="chip" type="button" aria-pressed="false" data-value="بني جلد" data-img="assets/watch-brown.webp">بني جلد</button>
+                <button class="chip" type="button" aria-pressed="false" data-value="أخضر زمردي" data-img="assets/watch-emerald.webp">أخضر زمردي</button>
               </div>
             </div>
             <div class="d-group"><span>المقاس</span>
@@ -1619,9 +1617,11 @@ window.Ansivo = (function () {
 
   /* store */
   var watchQty = 1;
+  ['assets/watch-brown.webp', 'assets/watch-emerald.webp'].forEach(function (src) {
+    var pre = new Image(); pre.src = src;
+  });
   var getStrap = chipGroup('strap', function (chip) {
-    document.getElementById('strapTop').setAttribute('fill', chip.dataset.color);
-    document.getElementById('strapBottom').setAttribute('fill', chip.dataset.color);
+    document.getElementById('watchPhoto').src = chip.dataset.img;
     updateWatch();
   });
   var getSize = chipGroup('size', updateWatch);
@@ -1635,6 +1635,9 @@ window.Ansivo = (function () {
       : 'حزام ' + getStrap().dataset.value + ' · ' + getSize().dataset.value + ' · ' +
         (watchQty === 1 ? 'قطعة واحدة' : watchQty === 2 ? 'قطعتان' : watchQty + ' قطع');
     document.getElementById('watchTotal').textContent = A.money(total);
+    document.getElementById('watchPhoto').alt = A.lang === 'en'
+      ? 'Luxury watch with an emerald dial and ' + A.tr(getStrap().dataset.value).toLowerCase() + ' strap on black marble'
+      : 'ساعة فاخرة بمينا زمردي وحزام ' + getStrap().dataset.value + ' على رخام أسود';
   }
   document.getElementById('watchPlus').addEventListener('click', function () { watchQty = Math.min(9, watchQty + 1); updateWatch(); });
   document.getElementById('watchMinus').addEventListener('click', function () { watchQty = Math.max(1, watchQty - 1); updateWatch(); });
