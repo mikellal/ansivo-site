@@ -1940,6 +1940,112 @@
     .strip-lines{grid-template-columns:1fr;gap:26px;margin-top:44px}
     .strip-line{padding-top:18px}
   }
+
+  /* ---------- live receptionist trial: floating underline button +
+     chat panel in the same black/silver language. The panel DOM is
+     built lazily on first open; while it is open, every looping
+     animation behind it pauses (same rule as the modal/cinematic). */
+  body.rc-open{overflow:hidden}
+  body.rc-open main *,body.rc-open header *,body.rc-open footer *,
+  body.rc-open main *::before,body.rc-open header *::before,body.rc-open footer *::before,
+  body.rc-open main *::after,body.rc-open header *::after,body.rc-open footer *::after{
+    animation-play-state:paused!important}
+  .rc-fab{position:fixed;z-index:110;inset-inline-end:20px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    min-height:52px;padding:10px 16px 17px;border:1px solid rgba(232,237,241,.38);
+    border-radius:12px;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);
+    box-shadow:0 18px 44px rgba(0,0,0,.65)}
+  .rc-fab::before{left:16px;right:16px;bottom:11px}
+  .rc-fab .rc-dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:0 0 8px;
+    animation:pulse-dot 2s ease-in-out infinite}
+  body.rc-open .rc-fab,body.cm-open .rc-fab,body.cine-open .rc-fab{display:none}
+  .rc-inline{align-self:flex-start;margin-top:16px}
+  .rc-backdrop{position:fixed;inset:0;z-index:114;background:rgba(0,0,0,.62);
+    opacity:0;transition:opacity .25s ease}
+  .rc-backdrop.on{opacity:1}
+  .rc-panel{position:fixed;z-index:115;inset-inline-end:20px;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    width:min(400px,calc(100vw - 32px));
+    height:min(640px,calc(100dvh - 36px - max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))));
+    display:flex;flex-direction:column;background:#0c0c0c;
+    border:1px solid rgba(232,237,241,.30);border-radius:14px;overflow:hidden;
+    box-shadow:0 30px 90px rgba(0,0,0,.85),0 18px 50px rgba(210,218,225,.10);
+    opacity:0;transform:translateY(14px) scale(.985);
+    transition:opacity .28s ease,transform .28s cubic-bezier(.2,.7,.2,1)}
+  .rc-panel.on{opacity:1;transform:none}
+  .rc-head{display:flex;align-items:center;gap:12px;padding:16px 18px 12px;
+    border-bottom:1px solid var(--line2)}
+  .rc-head img{width:42px;height:auto;display:block;flex:0 0 42px}
+  .rc-head-text{min-width:0;flex:1}
+  .rc-title{font-size:17px;font-weight:600;line-height:1.55;color:#fff}
+  .rc-status{display:flex;align-items:center;gap:7px;color:var(--muted);
+    font-size:13px;line-height:1.6}
+  .rc-status::before{content:"";width:7px;height:7px;border-radius:50%;
+    background:var(--silver);animation:tip-live 1.6s infinite}
+  .rc-x{position:relative;width:44px;height:44px;flex:0 0 44px;border:0;border-radius:0;
+    background:transparent;color:#fff;font-size:18px;line-height:1}
+  .rc-x::before{content:"";position:absolute;left:10px;right:10px;bottom:6px;height:1px;
+    background-color:rgba(232,237,241,.72);
+    background-image:linear-gradient(90deg,#ffffff,var(--silver-deep));
+    background-size:0% 100%;background-position:var(--line-pos) 0;background-repeat:no-repeat;
+    transition:background-size .38s cubic-bezier(.2,.7,.2,1)}
+  .rc-x:hover::before,.rc-x:focus-visible::before{background-size:100% 100%;
+    box-shadow:0 1px 10px rgba(210,218,225,.45)}
+  .rc-note{padding:10px 18px 0;color:var(--muted);font-size:13px;line-height:1.75}
+  .rc-log{flex:1;overflow-y:auto;padding:16px 18px 8px;display:flex;
+    flex-direction:column;gap:10px;overscroll-behavior:contain}
+  .rc-msg{max-width:86%;padding:11px 15px;border-radius:15px;font-size:15px;
+    line-height:1.85;white-space:pre-line;overflow-wrap:anywhere}
+  .rc-msg.user{align-self:flex-start;background:#1d1d1d;border:1px solid var(--line);
+    border-end-start-radius:4px;color:var(--ink)}
+  .rc-msg.bot{align-self:flex-end;background:var(--chrome);color:#000;font-weight:500;
+    border-end-end-radius:4px}
+  .rc-msg.bot.rc-typing{display:flex;gap:5px;padding:15px 17px}
+  .rc-msg.bot.rc-typing i{width:7px;height:7px;border-radius:50%;background:#3d4349;
+    animation:tip-live .9s infinite}
+  .rc-msg.bot.rc-typing i:nth-child(2){animation-delay:.18s}
+  .rc-msg.bot.rc-typing i:nth-child(3){animation-delay:.36s}
+  .rc-msg.bot.rc-ticket{align-self:stretch;max-width:100%;background:#0a0a0a;color:var(--ink);
+    border:1px solid rgba(232,237,241,.45);border-radius:12px;padding:16px 18px 14px;
+    font-weight:400;white-space:normal}
+  .rc-ticket-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding-bottom:11px;border-bottom:1px dashed rgba(255,255,255,.28)}
+  .rc-ticket-head b{font-size:16px;font-weight:600;color:#fff}
+  .rc-ticket-tag{flex:0 0 auto;font-size:12px;font-weight:600;color:#000;
+    background:var(--silver-deep);border-radius:20px;padding:1px 11px;line-height:1.8}
+  .rc-ticket dl{margin:6px 0 0}
+  .rc-ticket .rc-row{display:flex;justify-content:space-between;gap:18px;
+    padding:7px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
+  .rc-ticket .rc-row dt{color:var(--muted)}
+  .rc-ticket .rc-row dd{margin:0;font-weight:600;color:#fff;text-align:end}
+  .rc-ticket-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8}
+  .rc-ticket .btn{margin-top:8px;min-height:46px}
+  .rc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 0}
+  .rc-chips:empty{display:none}
+  .rc-chips .chip{min-height:44px;padding:6px 16px;font-size:14px;background:#111}
+  .rc-chips.rc-quick{padding-top:12px;border-top:1px solid var(--line2)}
+  .rc-chips.rc-quick .chip{border-color:rgba(232,237,241,.5);color:#fff;font-weight:600}
+  .rc-form{display:flex;align-items:flex-end;gap:10px;padding:12px 18px 16px;
+    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .rc-input{flex:1;min-width:0;min-height:50px;padding:11px 14px;border-radius:8px;
+    border:1px solid rgba(232,237,241,.30);background:#111;color:var(--ink);
+    font-family:inherit;font-size:16px;line-height:1.6}
+  .rc-input::placeholder{color:#7c858e}
+  .rc-input:focus{outline:none;border-color:var(--silver);
+    box-shadow:0 0 0 2px rgba(210,218,225,.25)}
+  .rc-send{min-height:50px;padding:8px 2px 15px;flex:0 0 auto}
+  .rc-sr{position:absolute;width:1px;height:1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap}
+  @media(max-width:640px){
+    .rc-fab{inset-inline-end:14px}
+    .rc-panel{inset-inline:0;bottom:0;width:100%;height:min(92dvh,100dvh);
+      border-radius:16px 16px 0 0;border-bottom:0}
+    .rc-msg{max-width:90%}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .rc-panel,.rc-backdrop{transition:none}
+    .rc-fab .rc-dot,.rc-status::before,.rc-msg.bot.rc-typing i{animation:none}
+  }
 </style>
 </head>
 <body>
@@ -2117,6 +2223,7 @@
             <li>حجز مواعيد وتنظيم الطلبات</li>
             <li>تحويل الحالات المهمة إليك مباشرة</li>
           </ul>
+          <button class="btn rc-inline" type="button" data-rc-open aria-haspopup="dialog">جرّب الاستقبال الذكي بنفسك</button>
           <div class="p-foot">
             <div class="p-status">ACTIVE — يعمل 24 ساعة، كل أيام الأسبوع</div>
             <div class="p-buy">
@@ -2769,6 +2876,14 @@
     </div>
   </div>
 </div>
+
+<!-- Live receptionist trial: floating entry + panel shell.
+     The chat itself is built lazily on first open (see script at
+     the end of the page), so it costs nothing until tried. -->
+<button class="btn btn-noarrow rc-fab" type="button" id="rcFab" data-rc-open
+  aria-haspopup="dialog" aria-expanded="false" aria-label="فتح تجربة الاستقبال الذكي"><span class="rc-dot" aria-hidden="true"></span>جرّب الاستقبال الذكي</button>
+<div class="rc-backdrop" id="rcBackdrop" hidden></div>
+<section class="rc-panel" id="rcPanel" hidden role="dialog" aria-modal="true" aria-label="تجربة الاستقبال الذكي"></section>
 
 <script>
 /* Shared language/currency state. Service prices are a fixed list in
@@ -3461,6 +3576,10 @@ window.Ansivo = (function () {
     'فرصة ظهور': 'Visibility opportunity',
     'نشاطك': 'Your business',
     'موظف الاستقبال الذكي': 'AI Receptionist',
+    'جرّب الاستقبال الذكي': 'Try the AI receptionist',
+    'جرّب الاستقبال الذكي بنفسك': 'Try the AI receptionist yourself',
+    'فتح تجربة الاستقبال الذكي': 'Open the AI receptionist trial',
+    'تجربة الاستقبال الذكي': 'AI receptionist trial',
     'رد فوري على أسئلة العملاء وحجز المواعيد على مدار الساعة، بالعربية. حتى لا ينتظر عميل، ولا يضيع طلب.':
       'Instant replies to client questions and appointment booking around the clock, in Arabic. So no client waits, and no request is lost.',
     'ردود فورية بالعربية في أي وقت': 'Instant replies in Arabic, at any hour',
@@ -4193,6 +4312,486 @@ window.Ansivo = (function () {
   /* footer year */
   var year = document.getElementById('yearNow');
   if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+<script>
+/* Live receptionist trial — a client-side mirror of the WhatsApp
+   receptionist logic (ansivo-receptionist/src/receptionist.js +
+   clinic.config.js), running against the same sample clinic so a
+   visitor can try a real booking conversation on the site itself.
+   Built lazily on first open; nothing here sends anywhere — the
+   booking ticket is labelled trial, exactly as a demo should be. */
+(function () {
+  var fab = document.getElementById('rcFab');
+  var panel = document.getElementById('rcPanel');
+  var backdrop = document.getElementById('rcBackdrop');
+  if (!fab || !panel || !backdrop) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var built = false, isOpen = false, lastFocus = null;
+  var els = {};
+  var session = { booking: {}, inBooking: false };
+  var chain = Promise.resolve();
+
+  var SERVICES = [
+    { id: 'ortho', ar: 'تقويم الأسنان', en: 'Orthodontics',
+      priceAr: 'استشارة 200 ريال', priceEn: 'Consultation SAR 200',
+      aliases: ['تقويم', 'orthodontic', 'braces'] },
+    { id: 'dental', ar: 'أسنان', en: 'Dental',
+      priceAr: 'كشف 150 ريال', priceEn: 'Checkup SAR 150',
+      aliases: ['اسنان', 'أسنان', 'ضرس', 'حشو', 'تنظيف', 'dental', 'tooth', 'teeth', 'cleaning', 'filling'] },
+    { id: 'derma', ar: 'جلدية', en: 'Dermatology',
+      priceAr: 'كشف 200 ريال', priceEn: 'Checkup SAR 200',
+      aliases: ['جلدية', 'جلديه', 'بشرة', 'ليزر', 'derma', 'skin', 'laser'] },
+    { id: 'peds', ar: 'أطفال', en: 'Pediatrics',
+      priceAr: 'كشف 120 ريال', priceEn: 'Checkup SAR 120',
+      aliases: ['اطفال', 'أطفال', 'طفل', 'pediatr', 'child', 'kids'] },
+    { id: 'general', ar: 'طب عام', en: 'General medicine',
+      priceAr: 'كشف 100 ريال', priceEn: 'Checkup SAR 100',
+      aliases: ['طب عام', 'باطنية', 'باطنيه', 'general medicine', 'internal'] }
+  ];
+  var WEEKDAYS = [
+    { id: 'sat', ar: 'السبت', en: 'Saturday', aliases: ['السبت', 'saturday'] },
+    { id: 'sun', ar: 'الأحد', en: 'Sunday', aliases: ['الاحد', 'الأحد', 'sunday'] },
+    { id: 'mon', ar: 'الاثنين', en: 'Monday', aliases: ['الاثنين', 'monday'] },
+    { id: 'tue', ar: 'الثلاثاء', en: 'Tuesday', aliases: ['الثلاثاء', 'tuesday'] },
+    { id: 'wed', ar: 'الأربعاء', en: 'Wednesday', aliases: ['الاربعاء', 'الأربعاء', 'wednesday'] },
+    { id: 'thu', ar: 'الخميس', en: 'Thursday', aliases: ['الخميس', 'thursday'] },
+    { id: 'fri', ar: 'الجمعة', en: 'Friday', aliases: ['الجمعة', 'friday'] }
+  ];
+  var STR = {
+    ar: {
+      title: 'الاستقبال الذكي — عيادة النموذج التجريبي',
+      status: 'متاح الآن — يرد فورًا',
+      note: 'نموذج تجريبي لعيادة افتراضية، بنفس منطق الاستقبال الذي نبنيه لعملائنا. جرّب أن تحجز موعدًا بنفسك.',
+      close: 'إغلاق تجربة الاستقبال الذكي',
+      placeholder: 'اكتب رسالتك… مثال: احجز أسنان بكره ٧ مساءً',
+      placeholderName: 'اكتب اسمك الكريم…',
+      send: 'إرسال', inputLabel: 'رسالتك إلى الاستقبال الذكي',
+      quick: ['الأسعار', 'المواعيد', 'احجز'],
+      greeting: 'أهلًا بك في عيادة النموذج التجريبي.\nأقدر أساعدك في: الحجز، الأسعار، المواعيد، العنوان.\nاكتب «احجز» لحجز موعد، أو «موظف» للتحدث مع فريق الاستقبال.',
+      help: 'أهلًا بك في عيادة النموذج التجريبي.\nأقدر أساعدك في: الحجز، الأسعار، المواعيد، العنوان.\nاكتب «احجز» لحجز موعد، أو «موظف» للتحدث مع فريق الاستقبال.',
+      thanks: 'عفوًا، سعيد بخدمتك. هل تريد حجز موعد أو معرفة الأسعار والمواعيد؟',
+      handoff: 'تمام، حوّلت محادثتك لفريق الاستقبال وسيرد عليك أحد الزملاء قريبًا. شكرًا لصبرك.\n(في هذه التجربة لا يصل شيء لأي جهة — في النسخة الفعلية تصل المحادثة إلى فريقك فورًا.)',
+      hours: 'مواعيدنا: السبت–الخميس 9 صباحًا–10 مساءً، الجمعة 4–10 مساءً.',
+      address: 'عنواننا: حي الياسمين، طريق الملك فهد، الرياض.',
+      insurance: 'نقبل معظم شركات التأمين. أرسل صورة بطاقة التأمين وسنتأكد لك قبل الحجز.',
+      parking: 'توجد مواقف مجانية أمام المبنى مباشرة.',
+      servicesIntro: 'خدماتنا: ',
+      servicesOutro: '. اكتب «احجز» لحجز موعد.',
+      askName: 'بكل سرور. ما الاسم الكريم؟',
+      askService: 'لأي خدمة؟ المتاح: ',
+      askDay: 'أي يوم يناسبك؟ (مثال: غدًا، أو السبت)',
+      askTime: 'أي ساعة تناسبك؟ (مثال: ٧ مساءً)',
+      today: 'اليوم', tomorrow: 'غدًا', dayAfter: 'بعد غد',
+      am: 'صباحًا', pm: 'مساءً', noon: 'ظهرًا',
+      dayChips: ['اليوم', 'غدًا', 'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+      timeChips: ['10 صباحًا', '12 ظهرًا', '5 مساءً', '7 مساءً'],
+      ticketTitle: 'تم استلام طلب الحجز', trial: 'تجريبي',
+      fName: 'الاسم', fService: 'الخدمة', fDay: 'اليوم', fTime: 'الساعة',
+      ticketNote: 'سيؤكد لك فريق الاستقبال الموعد برسالة قريبة. هذا حجز تجريبي داخل هذه الصفحة ولم يُرسل لأي جهة — في النسخة الفعلية يصل الحجز إلى شيت العميل مع إشعار فوري، ويُربط برقم واتساب النشاط.',
+      cta: 'اطلب معاينة مجانية لنشاطك'
+    },
+    en: {
+      title: 'AI Receptionist — Sample Trial Clinic',
+      status: 'Available now — replies instantly',
+      note: 'A trial model of a fictional clinic, running the same reception logic we build for our clients. Try booking an appointment yourself.',
+      close: 'Close the AI receptionist trial',
+      placeholder: 'Type your message… e.g. Book dental tomorrow 7 PM',
+      placeholderName: 'Type your name…',
+      send: 'Send', inputLabel: 'Your message to the AI receptionist',
+      quick: ['Prices', 'Hours', 'Book'],
+      greeting: 'Welcome to the Sample Trial Clinic.\nI can help with: booking, prices, hours, and our address.\nType “Book” to book an appointment, or “human” to talk to the reception team.',
+      help: 'Welcome to the Sample Trial Clinic.\nI can help with: booking, prices, hours, and our address.\nType “Book” to book an appointment, or “human” to talk to the reception team.',
+      thanks: 'You are welcome — happy to help. Would you like to book an appointment, or see prices and hours?',
+      handoff: 'Done — I have handed your conversation to the reception team and a colleague will reply soon. Thank you for your patience.\n(In this trial nothing is sent anywhere — in the live version the conversation reaches your team instantly.)',
+      hours: 'Our hours: Saturday–Thursday 9 AM–10 PM, Friday 4–10 PM.',
+      address: 'Our address: Al Yasmin District, King Fahd Road, Riyadh.',
+      insurance: 'We accept most insurance providers. Send a photo of your insurance card and we will confirm before your booking.',
+      parking: 'Free parking is available right in front of the building.',
+      servicesIntro: 'Our services: ',
+      servicesOutro: '. Type “Book” to book an appointment.',
+      askName: 'With pleasure. What is your name?',
+      askService: 'Which service? Available: ',
+      askDay: 'Which day suits you? (e.g. tomorrow, or Saturday)',
+      askTime: 'What time suits you? (e.g. 7 PM)',
+      today: 'Today', tomorrow: 'Tomorrow', dayAfter: 'Day after tomorrow',
+      am: 'AM', pm: 'PM', noon: 'PM',
+      dayChips: ['Today', 'Tomorrow', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      timeChips: ['10 AM', '12 PM', '5 PM', '7 PM'],
+      ticketTitle: 'Booking request received', trial: 'Trial',
+      fName: 'Name', fService: 'Service', fDay: 'Day', fTime: 'Time',
+      ticketNote: 'The reception team will confirm your appointment by message soon. This is a trial booking inside this page and was not sent anywhere — in the live version the booking lands in the client’s sheet with an instant notification, connected to the business WhatsApp number.',
+      cta: 'Request a free preview for your business'
+    }
+  };
+  function lang() { return window.Ansivo && window.Ansivo.lang === 'en' ? 'en' : 'ar'; }
+  function S() { return STR[lang()]; }
+  function serviceById(id) {
+    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
+    return null;
+  }
+  function serviceNames() {
+    return SERVICES.map(function (s) { return s[lang()]; }).join(lang() === 'en' ? ', ' : '، ');
+  }
+
+  /* --- logic mirrored from receptionist.js --- */
+  function normalize(text) {
+    return String(text || '')
+      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
+      .replace(/[ً-ٰٟ]/g, '')
+      .replace(/[إأآ]/g, 'ا')
+      .replace(/ى/g, 'ي')
+      .replace(/ة/g, 'ه')
+      .trim().toLowerCase();
+  }
+  function extractBooking(text, awaiting) {
+    var n = normalize(text), out = {}, i, j;
+    var nameMatch = text.match(/(?:اسمي|الاسم|أنا|انا)\s+([\u0600-\u06FF]{2,}(?:\s+[\u0600-\u06FF]{2,})?)/) ||
+      text.match(/(?:my name is|i am|i'm|name is)\s+([A-Za-z]{2,}(?:\s+[A-Za-z]{2,})?)/i);
+    if (nameMatch && !/^(عايز|عاوز|ابغي|أبغي|اريد|أريد|محتاج|booking|looking|interested|here)/i.test(nameMatch[1])) {
+      out.name = nameMatch[1].trim();
+    }
+    var best = null, bestLen = 0;
+    SERVICES.forEach(function (s) {
+      s.aliases.forEach(function (a) {
+        var na = normalize(a);
+        if (n.indexOf(na) !== -1 && na.length > bestLen) { best = s; bestLen = na.length; }
+      });
+    });
+    if (best) out.service = best.id;
+    if (/(بعد بكره|بعد بكرة|بعد غد|day after tomorrow)/.test(n)) out.day = 'dayAfter';
+    else if (/(بكره|بكرة|غدا|باكر|tomorrow)/.test(n)) out.day = 'tomorrow';
+    else if (/(اليوم|النهارده|النهاردة|today)/.test(n)) out.day = 'today';
+    else {
+      for (i = 0; i < WEEKDAYS.length; i++) {
+        for (j = 0; j < WEEKDAYS[i].aliases.length; j++) {
+          if (n.indexOf(normalize(WEEKDAYS[i].aliases[j])) !== -1) { out.day = WEEKDAYS[i].id; break; }
+        }
+        if (out.day) break;
+      }
+    }
+    var timeMatch = n.match(/(\d{1,2})(?::(\d{2}))?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|مغربا|مغرب|am|pm)?/);
+    var hasTimeContext = /(ساعه|صباح|مساء|ظهر|عصر|مغرب|\bam\b|\bpm\b|:)/.test(n);
+    if (timeMatch && (hasTimeContext || awaiting === 'time')) {
+      var h = parseInt(timeMatch[1], 10), m = timeMatch[2] || '00', ap = timeMatch[3] || '';
+      if (h >= 0 && h <= 23 && parseInt(m, 10) <= 59) {
+        var apKey = /صباح|am/.test(ap) ? 'am' : /ظهر/.test(ap) ? 'noon' : ap ? 'pm' : '';
+        out.time = { h: h, m: m, ap: apKey };
+      }
+    }
+    return out;
+  }
+  var FIELDS = ['name', 'service', 'day', 'time'];
+  function awaitingField() {
+    if (!session.inBooking) return null;
+    for (var i = 0; i < FIELDS.length; i++) {
+      if (!session.booking[FIELDS[i]]) return FIELDS[i];
+    }
+    return null;
+  }
+  function askFor(field) {
+    var s = S();
+    if (field === 'name') return s.askName;
+    if (field === 'service') return s.askService + serviceNames() + '.';
+    if (field === 'day') return s.askDay;
+    return s.askTime;
+  }
+  function dayLabel(day) {
+    var s = S();
+    if (day === 'today') return s.today;
+    if (day === 'tomorrow') return s.tomorrow;
+    if (day === 'dayAfter') return s.dayAfter;
+    for (var i = 0; i < WEEKDAYS.length; i++) {
+      if (WEEKDAYS[i].id === day) return WEEKDAYS[i][lang()];
+    }
+    return day;
+  }
+  function timeLabel(time) {
+    var s = S();
+    return time.h + ':' + time.m + (time.ap ? ' ' + s[time.ap] : '');
+  }
+  var HANDOFF = ['موظف', 'بشري', 'انسان', 'إنسان', 'مسؤول', 'مسئول', 'خدمة العملاء',
+    'اكلم حد', 'أكلم حد', 'human', 'real person', 'talk to someone', 'agent'];
+  function handleMessage(text) {
+    var n = normalize(text), s = S(), i;
+    for (i = 0; i < HANDOFF.length; i++) {
+      if (n.indexOf(normalize(HANDOFF[i])) !== -1) {
+        session.booking = {}; session.inBooking = false;
+        return { reply: s.handoff, cta: true };
+      }
+    }
+    var awaitingBefore = awaitingField();
+    var found = extractBooking(text, awaitingBefore);
+    var bookingVerb = /(حجز|احجز|book|reserve|appointment)/.test(n);
+    var priceIntent = /(سعر|اسعار|بكام|(^|\s)كم(\s|$)|price|cost|how much)/.test(n);
+    var faqReply = null;
+    if (priceIntent) {
+      faqReply = found.service
+        ? serviceById(found.service)[lang()] + ': ' +
+          (lang() === 'en' ? serviceById(found.service).priceEn : serviceById(found.service).priceAr)
+        : SERVICES.map(function (sv) {
+            return sv[lang()] + ': ' + (lang() === 'en' ? sv.priceEn : sv.priceAr);
+          }).join('\n');
+    } else if (/(خدمات|تخصصات|اقسام|services)/.test(n)) {
+      faqReply = s.servicesIntro + serviceNames() + s.servicesOutro;
+    } else if (/(مواعيد|دوام|تفتح|تقفل|ساعات العمل|hours|when.*open|opening)/.test(n)) {
+      faqReply = s.hours;
+    } else if (/(عنوان|مكان|وين|فين|موقع|address|where|location)/.test(n)) {
+      faqReply = s.address;
+    } else if (/(تامين|تأمين|insurance)/.test(n)) {
+      faqReply = s.insurance;
+    } else if (/(موقف|مواقف|باركنج|parking)/.test(n)) {
+      faqReply = s.parking;
+    }
+    var fillsAwaiting = awaitingBefore && found[awaitingBefore];
+    if (faqReply && !bookingVerb && !fillsAwaiting) {
+      if (session.inBooking && awaitingBefore) {
+        return { reply: faqReply + '\n\n' + askFor(awaitingBefore) };
+      }
+      return { reply: faqReply };
+    }
+    var wantsBooking = bookingVerb ||
+      /(موعد|ابغي|ابغى|عايز|عاوز|اريد)/.test(n) || session.inBooking;
+    if (wantsBooking) {
+      session.inBooking = true;
+      Object.keys(found).forEach(function (k) { session.booking[k] = found[k]; });
+      if (awaitingBefore === 'name' && !session.booking.name) {
+        var cleaned = text.replace(/[.!؟?،,]/g, ' ').replace(/\s+/g, ' ').trim();
+        if (cleaned.length >= 2 && !/\d/.test(cleaned) &&
+            !/(حجز|احجز|سعر|اسعار|مواعيد|عنوان|book|price|hours)/.test(normalize(cleaned))) {
+          session.booking.name = cleaned.split(' ').slice(0, 3).join(' ');
+        }
+      }
+      var next = awaitingField();
+      if (next) return { reply: askFor(next) };
+      var booking = session.booking;
+      session.booking = {}; session.inBooking = false;
+      return { ticket: booking };
+    }
+    if (/(شكرا|شكرًا|thank)/.test(n)) return { reply: s.thanks };
+    return { reply: s.help };
+  }
+
+  /* --- panel UI, built on first open --- */
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+  function scrollLog() { els.log.scrollTop = els.log.scrollHeight; }
+  function addMsg(role, text) {
+    var m = el('div', 'rc-msg ' + role, text);
+    els.log.appendChild(m);
+    scrollLog();
+    return m;
+  }
+  function addTicket(booking) {
+    var s = S();
+    var box = el('div', 'rc-msg bot rc-ticket');
+    var head = el('div', 'rc-ticket-head');
+    head.appendChild(el('b', null, s.ticketTitle));
+    head.appendChild(el('span', 'rc-ticket-tag', s.trial));
+    box.appendChild(head);
+    var dl = el('dl');
+    [[s.fName, booking.name],
+     [s.fService, serviceById(booking.service)[lang()]],
+     [s.fDay, dayLabel(booking.day)],
+     [s.fTime, timeLabel(booking.time)]].forEach(function (row) {
+      var r = el('div', 'rc-row');
+      r.appendChild(el('dt', null, row[0]));
+      r.appendChild(el('dd', null, row[1]));
+      dl.appendChild(r);
+    });
+    box.appendChild(dl);
+    box.appendChild(el('p', 'rc-ticket-note', s.ticketNote));
+    var cta = el('button', 'btn', s.cta);
+    cta.type = 'button';
+    cta.setAttribute('data-rc-cta', '');
+    box.appendChild(cta);
+    els.log.appendChild(box);
+    scrollLog();
+  }
+  function chipButton(label) {
+    var b = el('button', 'chip', label);
+    b.type = 'button';
+    b.setAttribute('data-rc-send', label);
+    return b;
+  }
+  function renderContextual() {
+    els.contextual.innerHTML = '';
+    var awaiting = awaitingField(), s = S(), labels = [];
+    if (awaiting === 'service') labels = SERVICES.map(function (sv) { return sv[lang()]; });
+    else if (awaiting === 'day') labels = s.dayChips;
+    else if (awaiting === 'time') labels = s.timeChips;
+    labels.forEach(function (label) { els.contextual.appendChild(chipButton(label)); });
+    els.input.placeholder = awaiting === 'name' ? s.placeholderName : s.placeholder;
+  }
+  function refreshLabels() {
+    var s = S();
+    els.title.textContent = s.title;
+    els.status.textContent = s.status;
+    els.note.textContent = s.note;
+    els.close.setAttribute('aria-label', s.close);
+    els.send.textContent = s.send;
+    els.inputLabel.textContent = s.inputLabel;
+    els.quick.innerHTML = '';
+    s.quick.forEach(function (label) { els.quick.appendChild(chipButton(label)); });
+    renderContextual();
+  }
+  function botTurn(text) {
+    var typing = el('div', 'rc-msg bot rc-typing');
+    typing.setAttribute('aria-hidden', 'true');
+    typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
+    els.log.appendChild(typing);
+    scrollLog();
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        typing.remove();
+        var result = handleMessage(text);
+        if (result.ticket) addTicket(result.ticket);
+        else {
+          addMsg('bot', result.reply);
+          if (result.cta) {
+            var cta = el('button', 'btn rc-inline', S().cta);
+            cta.type = 'button';
+            cta.setAttribute('data-rc-cta', '');
+            els.log.appendChild(cta);
+            scrollLog();
+          }
+        }
+        renderContextual();
+        resolve();
+      }, reduced ? 0 : 420);
+    });
+  }
+  function send(text) {
+    var value = String(text || '').trim();
+    if (!value) return;
+    addMsg('user', value);
+    chain = chain.then(function () { return botTurn(value); });
+  }
+  function build() {
+    built = true;
+    var head = el('div', 'rc-head');
+    var img = el('img');
+    img.src = 'assets/img-fb3ec192c5.webp'; img.alt = '';
+    img.width = 403; img.height = 229;
+    head.appendChild(img);
+    var headText = el('div', 'rc-head-text');
+    els.title = el('div', 'rc-title');
+    els.status = el('div', 'rc-status');
+    headText.appendChild(els.title);
+    headText.appendChild(els.status);
+    head.appendChild(headText);
+    els.close = el('button', 'rc-x', '✕');
+    els.close.type = 'button';
+    els.close.addEventListener('click', closePanel);
+    head.appendChild(els.close);
+    panel.appendChild(head);
+
+    els.note = el('p', 'rc-note');
+    panel.appendChild(els.note);
+
+    els.log = el('div', 'rc-log');
+    els.log.setAttribute('role', 'log');
+    els.log.setAttribute('aria-live', 'polite');
+    panel.appendChild(els.log);
+
+    els.contextual = el('div', 'rc-chips');
+    panel.appendChild(els.contextual);
+    els.quick = el('div', 'rc-chips rc-quick');
+    panel.appendChild(els.quick);
+
+    var form = el('form', 'rc-form');
+    els.inputLabel = el('label', 'rc-sr');
+    els.inputLabel.htmlFor = 'rcInput';
+    form.appendChild(els.inputLabel);
+    els.input = el('input', 'rc-input');
+    els.input.id = 'rcInput';
+    els.input.type = 'text';
+    els.input.autocomplete = 'off';
+    els.input.maxLength = 300;
+    form.appendChild(els.input);
+    els.send = el('button', 'btn btn-noarrow rc-send');
+    els.send.type = 'submit';
+    form.appendChild(els.send);
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      send(els.input.value);
+      els.input.value = '';
+      els.input.focus({ preventScroll: true });
+    });
+    panel.appendChild(form);
+
+    panel.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-rc-send]');
+      if (chip) { send(chip.getAttribute('data-rc-send')); return; }
+      if (e.target.closest('[data-rc-cta]')) {
+        closePanel();
+        var preview = document.querySelector('[data-preview-service="ai_receptionist"]');
+        if (preview) preview.click();
+      }
+    });
+    refreshLabels();
+    addMsg('bot', S().greeting);
+  }
+  function openPanel(trigger) {
+    if (!built) build();
+    lastFocus = trigger || fab;
+    isOpen = true;
+    backdrop.hidden = false;
+    panel.hidden = false;
+    document.body.classList.add('rc-open');
+    fab.setAttribute('aria-expanded', 'true');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        backdrop.classList.add('on');
+        panel.classList.add('on');
+      });
+    });
+    els.input.focus({ preventScroll: true });
+    scrollLog();
+  }
+  function closePanel() {
+    if (!isOpen) return;
+    isOpen = false;
+    backdrop.classList.remove('on');
+    panel.classList.remove('on');
+    backdrop.hidden = true;
+    panel.hidden = true;
+    document.body.classList.remove('rc-open');
+    fab.setAttribute('aria-expanded', 'false');
+    if (lastFocus && document.contains(lastFocus)) {
+      lastFocus.focus({ preventScroll: true });
+    }
+    lastFocus = null;
+  }
+  document.querySelectorAll('[data-rc-open]').forEach(function (btn) {
+    btn.addEventListener('click', function () { openPanel(btn); });
+  });
+  backdrop.addEventListener('click', closePanel);
+  document.addEventListener('keydown', function (e) {
+    if (!isOpen) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePanel(); return; }
+    if (e.key !== 'Tab') return;
+    var items = Array.prototype.slice.call(panel.querySelectorAll(
+      'button:not([disabled]), input')).filter(function (item) {
+      return item.offsetParent !== null;
+    });
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    } else if (!panel.contains(document.activeElement)) {
+      e.preventDefault(); first.focus();
+    }
+  });
+  document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+    btn.addEventListener('click', function () { if (built) refreshLabels(); });
+  });
 })();
 </script>
 </body>
