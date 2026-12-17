@@ -1,114 +1,346 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مجمع القادسية الطبي | الرياض</title><meta name="robots" content="noindex,nofollow">
-<meta name="description" content="مجمع القادسية الطبي — حي الخالدية، الرياض. حجز المواعيد والأقسام وساعات العمل.">
+<title>مجمع القادسية الطبي KMC | حي الخالدية، الرياض</title><meta name="robots" content="noindex,nofollow">
+<meta name="description" content="مجمع القادسية الطبي في حي الخالدية بالرياض — أكثر من 10 تخصصات، طب عام وطوارئ حتى 3 فجرًا، وحجز موعد بخطوات واضحة.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:#16324a;background:#fff;line-height:1.7}
-a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
-.top{background:#0d5c7a;color:#fff;font-size:14px}.top .wrap{display:flex;justify-content:space-between;gap:16px;padding:8px 0;flex-wrap:wrap}
-header{position:sticky;top:0;background:#fff;border-bottom:1px solid #e3ebf0;z-index:10}
-.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:20px}
-.logo{display:flex;align-items:center;gap:12px}.mark{width:46px;height:46px;border-radius:12px;background:#0d5c7a;color:#fff;display:grid;place-items:center;font-size:26px;font-weight:700}
-.logo b{font-size:20px;display:block;line-height:1.2}.logo small{color:#678}
-nav{display:flex;gap:26px;font-size:15px}nav a:hover{color:#0d5c7a}
-.btn{display:inline-block;background:#0d5c7a;color:#fff;padding:12px 26px;border-radius:8px;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:16px}
-.btn:hover{background:#0a4a63}.btn.light{background:#fff;color:#0d5c7a}
-.hero{background:#eef6f9}.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:56px 0}
-.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.35;margin-bottom:16px}.hero p{color:#49687c;font-size:18px;margin-bottom:26px}
-.hero img{width:100%;height:420px;object-fit:cover;border-radius:16px}
-.info{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:-34px auto 0;position:relative}
-.info div{background:#fff;border:1px solid #e3ebf0;border-radius:12px;padding:20px;box-shadow:0 8px 24px rgba(13,60,80,.07)}
-.info small{color:#0d5c7a;font-weight:600}.info b{display:block;font-size:17px}
-section{padding:72px 0}h2{font-size:32px;margin-bottom:10px}.sub{color:#5a7688;margin-bottom:36px;max-width:680px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{border:1px solid #e3ebf0;border-radius:14px;overflow:hidden;background:#fff}
-.card img{width:100%;height:190px;object-fit:cover}.card div{padding:22px}.card h3{margin-bottom:8px}.card p{color:#5a7688;font-size:15px}
-.card button{margin-top:16px;background:none;border:0;color:#0d5c7a;font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;padding:0}
-.booking{background:#0d5c7a;color:#fff}.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px}
-.booking p{color:#cfe6ef}.form{background:#fff;color:#16324a;border-radius:16px;padding:30px}
-label{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}select,input{width:100%;padding:13px 14px;border:1px solid #cfdde5;border-radius:8px;font-family:inherit;font-size:16px;background:#fff}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}.form .btn{width:100%;margin-top:24px}
-#ok{display:none;margin-top:18px;background:#e8f5ec;border:1px solid #bfe0cb;padding:16px;border-radius:10px;color:#21613a}
-.offer{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.price{border:2px solid #0d5c7a;border-radius:16px;padding:34px;text-align:center}
-.price .old{color:#89a;text-decoration:line-through}.price .num{font-size:64px;font-weight:700;color:#0d5c7a;line-height:1.2}
-footer{background:#102a3a;color:#b9cdd8;padding:44px 0;font-size:14px}footer b{color:#fff}
-.notice{background:#fff7e6;border-bottom:1px solid #f0dfae;color:#6b5510;text-align:center;padding:9px 16px;font-size:13.5px}
-@media(max-width:860px){nav{display:none}.hero .wrap,.book,.offer{grid-template-columns:1fr}.grid,.info{grid-template-columns:1fr}.hero img{height:280px}.row{grid-template-columns:1fr}}
+:root{--navy:#0b2e4f;--teal:#0e7c86;--teal-d:#0a5f67;--mint:#e7f4f3;--ink:#17324a;--mut:#5c7484;--line:#dde8ee;--gold:#c8a24a;--bg:#f7fafb}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;color:var(--ink);background:#fff;line-height:1.75}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}.wrap{width:min(1200px,92%);margin:auto}
+.notice{background:#102a3a;color:#d7e5ec;text-align:center;font-size:13px;padding:8px 16px}.notice b{color:#fff}
+.top{background:var(--navy);color:#cfe0ea;font-size:13.5px}.top .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:7px 0}
+.top b{color:#fff}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:13px 0}
+.logo{display:flex;align-items:center;gap:12px}.mark{width:50px;height:50px;border-radius:14px;background:linear-gradient(145deg,var(--teal),var(--navy));color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px;letter-spacing:.5px}
+.logo b{font-size:19px;line-height:1.25;display:block;color:var(--navy)}.logo small{color:var(--mut);font-size:12px}
+nav{display:flex;gap:28px;font-size:15px;font-weight:500}nav a{padding:6px 0;border-bottom:2px solid transparent}nav a:hover{color:var(--teal-d);border-color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--teal);color:#fff;padding:12px 26px;border-radius:10px;font-weight:600;border:1px solid var(--teal);cursor:pointer;font-family:inherit;font-size:16px;transition:.2s}
+.btn:hover{background:var(--teal-d)}.btn.ghost{background:#fff;color:var(--navy);border-color:#c3d5df}.btn.ghost:hover{border-color:var(--teal);color:var(--teal-d)}
+.hero{position:relative;background:linear-gradient(90deg,#eef6f7 0%,#f7fafb 55%,#fff 100%);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.02fr .98fr;gap:54px;align-items:center;padding:64px 0 92px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);color:var(--teal-d);font-size:13.5px;font-weight:600;padding:6px 14px;border-radius:999px;margin-bottom:20px}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:#1faa6b;display:block}
+.hero h1{font-size:clamp(34px,4.4vw,54px);line-height:1.32;color:var(--navy);margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p.lead{color:var(--mut);font-size:18.5px;max-width:560px;margin-bottom:30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}
+.trust div b{display:block;font-size:21px;color:var(--navy);line-height:1.3}.trust div span{font-size:13.5px;color:var(--mut)}
+.hero-media{position:relative}
+.hero-media>img{width:100%;height:520px;object-fit:cover;border-radius:22px;box-shadow:0 30px 60px -25px rgba(11,46,79,.35)}
+.float-card{position:absolute;bottom:26px;inset-inline-start:-26px;background:#fff;border-radius:16px;box-shadow:0 18px 40px -14px rgba(11,46,79,.3);padding:18px 22px;display:flex;gap:14px;align-items:center}
+.float-card .ic{width:46px;height:46px;border-radius:12px;background:var(--mint);display:grid;place-items:center;color:var(--teal-d);flex:none}
+.float-card b{display:block;color:var(--navy);line-height:1.4}.float-card span{font-size:13.5px;color:var(--mut)}
+.quick{position:relative;z-index:2;margin-top:-52px}
+.quick-bar{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 22px 44px -20px rgba(11,46,79,.22);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.quick-bar a{padding:22px 24px;display:flex;gap:14px;align-items:center;border-inline-start:1px solid var(--line);transition:.2s}
+.quick-bar a:first-child{border-inline-start:0}.quick-bar a:hover{background:var(--mint)}
+.quick-bar .ic{width:44px;height:44px;border-radius:12px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;flex:none}
+.quick-bar b{display:block;color:var(--navy);line-height:1.4}.quick-bar span{font-size:13px;color:var(--mut)}
+section{padding:84px 0}.sec-head{max-width:720px;margin-bottom:44px}
+.kicker{color:var(--teal);font-weight:700;font-size:14px;letter-spacing:.4px;margin-bottom:8px}
+h2{font-size:clamp(27px,3.2vw,38px);color:var(--navy);line-height:1.4;margin-bottom:12px}
+.sub{color:var(--mut);font-size:17px}
+.dept-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.dept{border:1px solid var(--line);border-radius:16px;padding:26px 24px;background:#fff;transition:.22s;position:relative}
+.dept:hover{transform:translateY(-4px);box-shadow:0 20px 36px -20px rgba(11,46,79,.28);border-color:#bcd8da}
+.dept .ic{width:52px;height:52px;border-radius:14px;background:var(--mint);color:var(--teal-d);display:grid;place-items:center;margin-bottom:16px}
+.dept h3{color:var(--navy);font-size:18px;margin-bottom:6px}.dept p{color:var(--mut);font-size:14.5px;min-height:66px}
+.dept .hrs{display:block;font-size:13px;color:var(--teal-d);font-weight:600;margin:12px 0 14px}
+.dept button{background:none;border:0;color:var(--teal-d);font-weight:700;cursor:pointer;font-family:inherit;font-size:15px;padding:0}
+.dept button:hover{text-decoration:underline}
+.why{background:var(--bg)}
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.why-media{position:relative}.why-media img{width:100%;height:480px;object-fit:cover;border-radius:22px}
+.why-media .badge{position:absolute;top:22px;inset-inline-start:22px;background:var(--navy);color:#fff;border-radius:14px;padding:14px 20px}
+.why-media .badge b{display:block;font-size:16px}.why-media .badge span{font-size:12.5px;color:#bcd2df}
+.checks{display:grid;gap:20px;margin-top:30px}
+.check{display:flex;gap:16px}.check .ic{width:46px;height:46px;flex:none;border-radius:12px;background:#fff;border:1px solid var(--line);color:var(--teal-d);display:grid;place-items:center}
+.check b{color:var(--navy);display:block}.check p{color:var(--mut);font-size:15px}
+.hours-table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.hours-table th,.hours-table td{padding:16px 22px;text-align:start;border-bottom:1px solid var(--line);font-size:15.5px}
+.hours-table th{background:var(--navy);color:#fff;font-weight:600}
+.hours-table tr:last-child td{border-bottom:0}.hours-table td:first-child{font-weight:600;color:var(--navy)}
+.journey{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;counter-reset:step}
+.step{border:1px solid var(--line);border-radius:16px;padding:28px 24px;background:#fff;position:relative}
+.step::before{counter-increment:step;content:counter(step);width:40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:16px}
+.step b{color:var(--navy);display:block;margin-bottom:6px}.step p{color:var(--mut);font-size:14.5px}
+.booking{background:linear-gradient(150deg,var(--navy),#0d4a63);color:#fff}
+.booking h2{color:#fff}.booking .sub{color:#bcd2df}
+.book-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:54px;align-items:start}
+.book-points{display:grid;gap:16px;margin-top:30px}
+.book-points div{display:flex;gap:12px;align-items:flex-start;color:#d7e5ec;font-size:15.5px}
+.book-points svg{flex:none;margin-top:5px;color:#5fd3c4}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:34px;box-shadow:0 30px 60px -25px rgba(0,0,0,.45)}
+.form h3{color:var(--navy);font-size:21px;margin-bottom:4px}.form>p{color:var(--mut);font-size:14.5px;margin-bottom:10px}
+label{display:block;font-size:14px;font-weight:600;margin:18px 0 7px;color:var(--navy)}
+select,input{width:100%;padding:13px 14px;border:1px solid #c9dae2;border-radius:10px;font-family:inherit;font-size:16px;background:#fff;color:var(--ink)}
+select:focus,input:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:transparent}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.slots{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+.slot{border:1px solid #c9dae2;background:#fff;border-radius:999px;padding:8px 18px;font-family:inherit;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.slot:hover{border-color:var(--teal)}.slot.sel{background:var(--teal);color:#fff;border-color:var(--teal);font-weight:600}
+.form .btn{width:100%;margin-top:26px;padding:15px}
+.err{display:none;margin-top:16px;background:#fdf0ef;border:1px solid #f3c6c1;color:#8c2f26;padding:13px 16px;border-radius:10px;font-size:14.5px}
+.ticket{display:none;margin-top:20px;border:1.5px dashed #9fc6c9;background:var(--mint);border-radius:14px;padding:20px}
+.ticket b{color:var(--navy)}.ticket .code{font-size:22px;font-weight:700;color:var(--teal-d);letter-spacing:1px}
+.ticket p{font-size:14px;color:var(--mut);margin-top:6px}
+.faq{max-width:820px}
+.faq details{border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin-bottom:12px;background:#fff}
+.faq summary{cursor:pointer;font-weight:600;color:var(--navy);font-size:16.5px}
+.faq details p{color:var(--mut);margin-top:10px;font-size:15.5px}
+.offer{background:var(--bg)}
+.offer-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}
+.offer ul{list-style:none;display:grid;gap:12px;margin:24px 0;color:var(--mut)}
+.offer ul li{display:flex;gap:10px}.offer ul svg{flex:none;margin-top:6px;color:var(--teal)}
+.price-card{background:#fff;border:2px solid var(--teal);border-radius:20px;padding:38px;text-align:center;box-shadow:0 24px 44px -24px rgba(14,124,134,.4)}
+.price-card .tag{display:inline-block;background:var(--mint);color:var(--teal-d);font-weight:700;font-size:13.5px;padding:5px 16px;border-radius:999px;margin-bottom:16px}
+.price-card .old{color:#93a9b6;text-decoration:line-through;font-size:18px}
+.price-card .num{font-size:66px;font-weight:700;color:var(--navy);line-height:1.25}
+.price-card .num small{font-size:22px;color:var(--mut);font-weight:500}
+.price-card p{color:var(--mut);font-size:14.5px;margin:10px 0 22px}
+footer{background:#081f35;color:#a9c0cf;padding:60px 0 34px;font-size:14.5px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px;margin-bottom:38px}
+footer b{color:#fff;font-size:16px;display:block;margin-bottom:12px}
+footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
+.foot-note{border-top:1px solid #1b3a54;padding-top:22px;font-size:13px;color:#7e99aa}
+.mobile-bar{display:none}
+@media(max-width:1020px){.dept-grid{grid-template-columns:repeat(2,1fr)}.journey{grid-template-columns:repeat(2,1fr)}.quick-bar{grid-template-columns:repeat(2,1fr)}.quick-bar a{border-top:1px solid var(--line)}}
+@media(max-width:860px){
+ nav{display:none}.hero .wrap{grid-template-columns:1fr;padding:42px 0 84px;gap:36px}.hero-media>img{height:320px}
+ .float-card{inset-inline-start:14px;bottom:14px;padding:14px 18px}
+ .why-grid,.book-grid,.offer-grid{grid-template-columns:1fr;gap:36px}.why-media img{height:320px}
+ .foot-grid{grid-template-columns:1fr;gap:28px}section{padding:60px 0}
+ .mobile-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;inset-inline:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:12px}
+ body{padding-bottom:76px}
+}
+@media(max-width:560px){.dept-grid,.journey,.quick-bar{grid-template-columns:1fr}.row{grid-template-columns:1fr}.trust{gap:18px}.form{padding:26px 20px}.top .wrap{justify-content:center;text-align:center}}
 </style></head><body>
-<div class="notice">نموذج تصوّري غير رسمي أعدّته ANSIVO لعرض الفكرة على إدارة المجمع — ليس الموقع الرسمي، ولم يُعتمد من المجمع بعد.</div>
-<div class="top"><div class="wrap"><span>حي الخالدية، شارع الأصمعي، الرياض</span><span>السبت – الجمعة: 8 صباحًا – 2 منتصف الليل</span><span dir="ltr">011 446 6008</span></div></div>
-<header><div class="wrap nav">
-<a class="logo" href="#"><span class="mark">ق</span><span><b>مجمع القادسية الطبي</b><small>Al Qadsiya Medical Complex</small></span></a>
-<nav><a href="#departments">الأقسام</a><a href="#booking">حجز موعد</a><a href="#about">عن المجمع</a><a href="#contact">تواصل معنا</a></nav>
-<a class="btn" href="#booking">احجز موعدك</a></div></header>
 
-<div class="hero"><div class="wrap">
-<div><h1>رعاية طبية قريبة منك في حي الخالدية</h1>
-<p>احجز موعدك في القسم المناسب خلال دقيقة، وسيصلك تأكيد الحجز وتذكير قبل الموعد. نستقبلكم يوميًا من 8 صباحًا حتى 2 منتصف الليل.</p>
-<a class="btn" href="#booking">احجز موعدك الآن</a> <a class="btn light" href="tel:+966114466008">اتصل بالمجمع</a></div>
-<img src="lobby.jpg" alt="مجمع القادسية الطبي">
+<div class="notice">نموذج تصوّري غير رسمي أعدّته <b>ANSIVO</b> لعرض الفكرة على إدارة المجمع — ليس الموقع الرسمي، ولم يُعتمد من المجمع بعد.</div>
+<div class="top"><div class="wrap">
+<span>حي الخالدية — شارع الأصمعي — الرياض</span>
+<span>طب عام وطوارئ: <b>8 صباحًا – 3 فجرًا</b></span>
+<span>للحجز والاستفسار: <b dir="ltr">011 446 6008</b></span>
 </div></div>
 
-<div class="wrap info">
-<div><small>العنوان</small><b>شارع الأصمعي، حي الخالدية، الرياض</b></div>
-<div><small>ساعات العمل</small><b>يوميًا 8 صباحًا – 2 منتصف الليل</b></div>
-<div><small>الهاتف</small><b dir="ltr">011 446 6008</b></div>
+<header><div class="wrap nav">
+<a class="logo" href="#"><span class="mark">KMC</span><span><b>مجمع القادسية الطبي</b><small>Kadisiyah Medical Complex</small></span></a>
+<nav><a href="#departments">الأقسام الطبية</a><a href="#hours">أوقات العمل</a><a href="#journey">رحلة المريض</a><a href="#faq">الأسئلة الشائعة</a><a href="#contact">تواصل معنا</a></nav>
+<a class="btn" href="#booking">احجز موعدك</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div>
+<span class="eyebrow"><i></i>مجمع طبي معتمد — CBAHI</span>
+<h1>رعاية صحية متكاملة لأسرتك، <em>في قلب حي الخالدية</em></h1>
+<p class="lead">أكثر من 10 تخصصات طبية تحت سقف واحد، ومختبر يعمل حتى الثالثة فجرًا، وقسم طب عام وطوارئ يستقبلكم من 8 صباحًا حتى 3 فجرًا. اختر القسم والموعد المناسب، ويصلك التأكيد والتذكير قبل زيارتك.</p>
+<div class="hero-cta"><a class="btn" href="#booking">احجز موعدك الآن</a><a class="btn ghost" href="tel:+966114466008">اتصل بالمجمع</a></div>
+<div class="trust">
+<div><b>+10</b><span>تخصصات طبية</span></div>
+<div><b>حتى 3 فجرًا</b><span>طب عام وطوارئ ومختبر</span></div>
+<div><b>CBAHI</b><span>اعتماد المنشآت الصحية</span></div>
 </div>
+</div>
+<div class="hero-media">
+<img src="lobby.jpg" alt="استقبال مجمع القادسية الطبي">
+<div class="float-card">
+<span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+<span><b>الطب العام والطوارئ</b><span>يوميًا من 8 صباحًا حتى 3 فجرًا</span></span>
+</div>
+</div>
+</div></div>
+
+<div class="wrap quick"><div class="quick-bar">
+<a href="#booking"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>حجز موعد</b><span>اختر القسم والوقت</span></span></a>
+<a href="#departments"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v16M4 12h16"/></svg></span><span><b>الأقسام الطبية</b><span>أكثر من 10 تخصصات</span></span></a>
+<a href="#hours"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>أوقات العمل</b><span>دوام كل قسم</span></span></a>
+<a href="tel:+966114466008"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 4h4l2 5-2.5 1.5a12 12 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><b dir="ltr">011 446 6008</b><span>اتصال مباشر بالمجمع</span></span></a>
+</div></div>
 
 <section id="departments"><div class="wrap">
-<h2>أقسام المجمع</h2><p class="sub">اختر القسم المناسب واحجز موعدك مباشرة. الأقسام المعروضة أمثلة قابلة للتعديل حسب أقسام المجمع الفعلية.</p>
-<div class="grid" id="grid"></div></div></section>
-
-<section id="about" style="background:#f5f9fb"><div class="wrap">
-<h2>عن المجمع</h2><p class="sub" style="margin:0">مجمع القادسية الطبي يخدم أهالي حي الخالدية والأحياء المجاورة في الرياض، بساعات عمل ممتدة حتى الثانية منتصف الليل. هدفنا أن يجد المريض القسم المناسب والموعد المناسب دون انتظار طويل أو مكالمات متكررة: حجز واضح، تأكيد فوري، وتذكير قبل الموعد، ومتابعة بعد الزيارة.</p>
+<div class="sec-head"><div class="kicker">التخصصات</div><h2>أقسامنا الطبية</h2>
+<p class="sub">خدمات طبية شاملة في أكثر من 10 تخصصات، بمواعيد واضحة لكل قسم. اختر القسم واحجز مباشرة دون مكالمات متكررة.</p></div>
+<div class="dept-grid" id="deptGrid"></div>
 </div></section>
 
-<section class="booking" id="booking"><div class="wrap book">
-<div><h2>حجز موعد</h2><p>اختر القسم واليوم والوقت المناسب، واترك اسمك ورقم جوالك. هذا حجز تجريبي داخل النموذج فقط، ولا يُرسل أي بيانات ولا يُحجز موعد فعلي لدى المجمع.</p>
-<p style="margin-top:18px">للحجز الفعلي حاليًا اتصل على <b dir="ltr" style="color:#fff">011 446 6008</b></p></div>
-<div class="form">
-<label>القسم</label><select id="dept"></select>
-<div class="row"><div><label>اليوم</label><select id="day"><option>اليوم</option><option>غدًا</option><option>بعد غد</option><option>السبت</option><option>الأحد</option></select></div>
-<div><label>الوقت</label><select id="time"><option>10:00 صباحًا</option><option>12:00 ظهرًا</option><option>4:30 عصرًا</option><option>7:00 مساءً</option><option>9:30 مساءً</option><option>11:00 مساءً</option></select></div></div>
-<div class="row"><div><label>الاسم</label><input id="name" placeholder="الاسم الكامل"></div>
-<div><label>رقم الجوال</label><input id="phone" inputmode="tel" placeholder="05xxxxxxxx"></div></div>
-<button class="btn" id="confirm">تأكيد الحجز التجريبي</button>
-<div id="ok"></div>
-</div></div></section>
+<section class="why"><div class="wrap why-grid">
+<div class="why-media"><img src="consult.jpg" alt="استشارة طبية في المجمع" loading="lazy">
+<div class="badge"><b>معتمد رسميًا</b><span>المركز السعودي لاعتماد المنشآت الصحية CBAHI</span></div></div>
+<div>
+<div class="kicker">لماذا القادسية؟</div>
+<h2>كل ما تحتاجه أسرتك في مكان واحد</h2>
+<p class="sub">من الكشف والتشخيص إلى المختبر والأشعة والصيدلية، تجد خدماتك داخل المجمع نفسه، بساعات عمل ممتدة تناسب يومك.</p>
+<div class="checks">
+<div class="check"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>اعتماد CBAHI</b><p>مجمع معتمد لدى المركز السعودي لاعتماد المنشآت الصحية، بمعايير جودة وسلامة موثقة.</p></span></div>
+<div class="check"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>دوام ممتد حتى الفجر</b><p>الطب العام والطوارئ والمختبر حتى 3 فجرًا، وقسم الأسنان حتى 10 مساءً.</p></span></div>
+<div class="check"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span><span><b>خدمات متكاملة</b><p>عيادات تخصصية ومختبر وأشعة وصيدلية داخل المجمع، فلا تحتاج للتنقل بين أماكن متفرقة.</p></span></div>
+<div class="check"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span><b>حجز واضح وتذكير</b><p>احجز في دقيقة، ويصلك تأكيد الموعد وتذكير قبله، مع متابعة بعد الزيارة.</p></span></div>
+</div>
+</div>
+</div></section>
 
-<section><div class="wrap offer">
-<div><h2>عرض ANSIVO للمجمع</h2>
-<p class="sub" style="margin-bottom:18px">هذا الموقع كاملًا بأقسام المجمع وأطبائه الحقيقيين، مع محتوى شهر ونظام حجز ومتابعة للمرضى. عرض تأسيسي لأول عميلين فقط، مقابل نشر اسم المجمع وريفيو منكم بعد الإطلاق. العقد ونطاق العمل قبل أي دفعة، والسعر ثابت كما هو مكتوب هنا.</p>
-<p>لا يُنشر الاسم أو الريفيو إلا بموافقتكم المكتوبة.</p></div>
-<div class="price"><div>نظام النمو المتكامل</div><div class="old">1,390 ر.س</div><div class="num">139 ر.س</div>
-<p>خصم 90% لأول عميلين فقط — سعر ثابت</p><br><a class="btn" href="https://ansivo.pro/">تعرّف على ANSIVO</a></div>
+<section id="hours"><div class="wrap">
+<div class="sec-head"><div class="kicker">أوقات العمل</div><h2>دوام الأقسام</h2>
+<p class="sub">مواعيد كل قسم كما هي معلنة من المجمع، حتى تعرف متى تصل قبل أن تتحرك من بيتك.</p></div>
+<table class="hours-table">
+<tr><th>القسم</th><th>أوقات العمل</th></tr>
+<tr><td>الطب العام والطوارئ</td><td>يوميًا: 8 صباحًا – 3 فجرًا</td></tr>
+<tr><td>المختبر</td><td>يوميًا: 10 صباحًا – 3 فجرًا</td></tr>
+<tr><td>قسم الأسنان</td><td>يوميًا: 9:30 صباحًا – 10 مساءً</td></tr>
+<tr><td>بقية الأقسام التخصصية</td><td>10 صباحًا – 12 ظهرًا، و4 عصرًا – 10 مساءً</td></tr>
+</table>
+</div></section>
+
+<section id="journey" style="background:var(--bg)"><div class="wrap">
+<div class="sec-head"><div class="kicker">رحلة المريض</div><h2>من الحجز إلى المتابعة</h2>
+<p class="sub">أربع خطوات واضحة، تعرف في كل واحدة منها ما الذي سيحدث بعدها.</p></div>
+<div class="journey">
+<div class="step"><b>اختر القسم والموعد</b><p>حدد التخصص المناسب واليوم والوقت الذي يناسبك من نموذج الحجز.</p></div>
+<div class="step"><b>استلم التأكيد</b><p>يصلك تأكيد الحجز وتذكير قبل الموعد، حتى لا يفوتك دورك.</p></div>
+<div class="step"><b>زر المجمع</b><p>احضر قبل موعدك بقليل، وسيستقبلك فريق الاستقبال ويوجهك لقسمك.</p></div>
+<div class="step"><b>المتابعة بعد الزيارة</b><p>نتابع معك النتائج والموعد التالي إن احتجت مراجعة أو استكمال علاج.</p></div>
+</div>
+</div></section>
+
+<section class="booking" id="booking"><div class="wrap book-grid">
+<div>
+<div class="kicker" style="color:#5fd3c4">حجز موعد</div>
+<h2>احجز موعدك في دقيقة</h2>
+<p class="sub">اختر القسم واليوم والوقت، واترك اسمك ورقم جوالك. هذا نموذج تجريبي داخل الصفحة فقط: لا يُرسل أي بيانات ولا يُحجز موعد فعلي لدى المجمع.</p>
+<div class="book-points">
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>تأكيد وتذكير قبل الموعد عند تفعيل الحجز الفعلي</div>
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>أوقات مقترحة حسب دوام كل قسم</div>
+<div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>للحجز الفعلي حاليًا اتصل على <b dir="ltr" style="color:#fff">011 446 6008</b></div>
+</div>
+</div>
+<div class="form">
+<h3>طلب حجز موعد</h3><p>جميع الحقول مطلوبة. لن تُرسل بياناتك في هذا النموذج التجريبي.</p>
+<label for="dept">القسم الطبي</label><select id="dept"></select>
+<div class="row">
+<div><label for="day">اليوم</label><select id="day"></select></div>
+<div><label>الوقت المناسب</label><div class="slots" id="slots"></div></div>
+</div>
+<div class="row">
+<div><label for="name">الاسم الكامل</label><input id="name" placeholder="مثال: محمد عبدالله" autocomplete="name"></div>
+<div><label for="phone">رقم الجوال</label><input id="phone" inputmode="tel" placeholder="05xxxxxxxx" autocomplete="tel"></div>
+</div>
+<button class="btn" id="confirm" type="button">تأكيد طلب الحجز التجريبي</button>
+<div class="err" id="err"></div>
+<div class="ticket" id="ticket"></div>
+</div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sec-head"><div class="kicker">الأسئلة الشائعة</div><h2>قبل زيارتك</h2></div>
+<div class="faq">
+<details><summary>ما أوقات عمل المجمع؟</summary><p>الطب العام والطوارئ يوميًا من 8 صباحًا حتى 3 فجرًا، والمختبر من 10 صباحًا حتى 3 فجرًا، وقسم الأسنان من 9:30 صباحًا حتى 10 مساءً، وبقية الأقسام التخصصية من 10 صباحًا إلى 12 ظهرًا ومن 4 عصرًا إلى 10 مساءً.</p></details>
+<details><summary>أين يقع المجمع؟</summary><p>في حي الخالدية، شارع الأصمعي، بمدينة الرياض. يمكنك الاتصال على 011 446 6008 للاستفسار عن الوصول أو الحجز.</p></details>
+<details><summary>هل أحتاج موعدًا قبل الحضور؟</summary><p>الحجز المسبق يختصر انتظارك ويضمن لك وقتًا محددًا في القسم المناسب. حالات الطب العام والطوارئ تُستقبل خلال ساعات الدوام الممتدة حتى 3 فجرًا.</p></details>
+<details><summary>هل يقبل المجمع التأمين الطبي؟</summary><p>تختلف التغطية حسب شركة التأمين ونوع الوثيقة. اتصل بالمجمع قبل زيارتك على 011 446 6008 للتأكد من تغطية وثيقتك في القسم الذي تحتاجه.</p></details>
+<details><summary>هل هذه الصفحة هي الموقع الرسمي للمجمع؟</summary><p>لا. هذه الصفحة نموذج تصوّري غير رسمي أعدّته ANSIVO لعرض فكرة موقع إلكتروني على إدارة المجمع، ولم يعتمدها المجمع بعد. البيانات المعروضة من معلومات المجمع المنشورة علنًا وقد تتغير.</p></details>
+</div>
+</div></section>
+
+<section class="offer"><div class="wrap offer-grid">
+<div>
+<div class="kicker">عرض ANSIVO للمجمع</div>
+<h2>هذا الموقع كاملًا، بأقسامكم وأطبائكم الحقيقيين</h2>
+<p class="sub">نظام نمو متكامل: موقع إلكتروني بهذا المستوى، ومحتوى شهر كامل، ونظام حجز ومتابعة للمرضى لا يضيع معه أي طلب.</p>
+<ul>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>العقد ونطاق العمل مكتوبان قبل أي دفعة</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>السعر ثابت كما هو مكتوب هنا، شامل الضريبة</li>
+<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>مقابل نشر اسم المجمع وريفيو منكم بعد الإطلاق، وبموافقتكم المكتوبة فقط</li>
+</ul>
+</div>
+<div class="price-card">
+<span class="tag">عرض تأسيسي — أول عميلين فقط</span>
+<div class="old">1,390 ر.س</div>
+<div class="num">139 <small>ر.س</small></div>
+<p>خصم 90% — سعر ثابت شامل الضريبة، وهو نفسه الذي سيُكتب في العقد والفاتورة.</p>
+<a class="btn" href="https://ansivo.pro/">تعرّف على ANSIVO</a>
+</div>
 </div></section>
 
 <footer id="contact"><div class="wrap">
-<p><b>مجمع القادسية الطبي</b> — شارع الأصمعي، حي الخالدية، الرياض — <span dir="ltr">011 446 6008</span> — يوميًا 8 صباحًا – 2 منتصف الليل</p>
-<p style="margin-top:14px">تنبيه: هذه الصفحة نموذج تصوّري غير رسمي أعدّته ANSIVO، وليست الموقع الرسمي للمجمع ولم يعتمدها المجمع. العنوان وساعات العمل ورقم الهاتف من بيانات المجمع المنشورة علنًا وقد تتغير؛ تحقق منها من المجمع مباشرة قبل الزيارة.</p>
+<div class="foot-grid">
+<div><b>مجمع القادسية الطبي KMC</b>
+<p>مجمع طبي معتمد في حي الخالدية بالرياض، يقدم رعاية صحية متكاملة في أكثر من 10 تخصصات، مع مختبر وأشعة وصيدلية ودوام ممتد حتى 3 فجرًا.</p></div>
+<div><b>روابط سريعة</b>
+<a href="#departments">الأقسام الطبية</a><a href="#hours">أوقات العمل</a><a href="#booking">حجز موعد</a><a href="#faq">الأسئلة الشائعة</a></div>
+<div><b>تواصل معنا</b>
+<p>شارع الأصمعي، حي الخالدية، الرياض</p>
+<p dir="ltr" style="text-align:end">011 446 6008</p>
+<p>طب عام وطوارئ: 8 صباحًا – 3 فجرًا</p></div>
+</div>
+<p class="foot-note">تنبيه: هذه الصفحة نموذج تصوّري غير رسمي أعدّته ANSIVO لعرض الفكرة على إدارة المجمع، وليست الموقع الرسمي للمجمع ولم يعتمدها المجمع. العنوان وأوقات العمل ورقم الهاتف والاعتماد من بيانات المجمع المنشورة علنًا وقد تتغير؛ تحقق منها من المجمع مباشرة قبل الزيارة.</p>
 </div></footer>
 
+<div class="mobile-bar"><a class="btn ghost" href="tel:+966114466008">اتصال بالمجمع</a><a class="btn" href="#booking">احجز موعدك</a></div>
+
 <script>
+var ICONS={
+general:'<path d="M12 4v16M4 12h16"/>',
+internal:'<path d="M12 21s-7-4.6-9.3-9A5.4 5.4 0 0 1 12 6.2 5.4 5.4 0 0 1 21.3 12C19 16.4 12 21 12 21z"/>',
+peds:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/>',
+dental:'<path d="M7 4h10a4 4 0 0 1 4 4c0 5-2 12-4.5 12S14 13 12 13s-2.5 7-4.5 7S3 13 3 8a4 4 0 0 1 4-4z"/>',
+gyn:'<circle cx="12" cy="9" r="5"/><path d="M12 14v7M8.5 18h7"/>',
+ortho:'<path d="M7 4a3 3 0 1 1 3 3l4 4a3 3 0 1 1 3 3 3 3 0 1 1-3-3l-4-4a3 3 0 1 1-3-3z"/>',
+derm:'<path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/>',
+ent:'<path d="M6 4v7a6 6 0 0 0 12 0V4M6 4H4m2 0h2m8 0h2m-2 0h-2M12 17v3"/>',
+lab:'<path d="M10 3h4M11 3v6l-5 9a2.4 2.4 0 0 0 2 3.6h8A2.4 2.4 0 0 0 18 18l-5-9V3"/>',
+xray:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M12 4v16M4 12h16"/>',
+pharm:'<rect x="4" y="8" width="16" height="9" rx="4.5" transform="rotate(-30 12 12)"/><path d="M9 9l6 6"/>',
+emerg:'<path d="M3 12h4l2.5-6 4 12L16 12h5"/>'};
+function icon(k){return '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+ICONS[k]+'</svg>'}
+var H={general:"8 صباحًا – 3 فجرًا",dental:"9:30 صباحًا – 10 مساءً",lab:"10 صباحًا – 3 فجرًا",spec:"10ص–12ظ و4م–10م"};
 var DEPTS=[
-["الطب العام","consult.jpg","كشف وتشخيص ومتابعة للحالات اليومية، وتحويل للتخصص المناسب عند الحاجة."],
-["طب الأطفال","peds.jpg","متابعة نمو الطفل والفحوصات الدورية والتطعيمات بمواعيد تناسب الأسرة."],
-["طب الأسنان","../../assets/img-ae330b739e.jpg","فحص وتنظيف وعلاج وتجميل الابتسامة بخطة واضحة قبل بدء أي إجراء."],
-["الفحوصات والمختبر","../../assets/img-1dd44a2d5c.jpg","طلب الفحص ومعرفة التحضير المطلوب واستلام النتيجة ومتابعتها."],
-["متابعة الحساسية والصدر","room.jpg","تقييم ومتابعة دورية، خصوصًا مع تغيّر المواسم."],
-["الاستقبال والحجز","lobby.jpg","مساعدة في اختيار القسم والموعد المناسب، وتأكيد وتذكير قبل الزيارة."]];
-var grid=document.getElementById("grid"),sel=document.getElementById("dept");
+["الطب العام والطوارئ","general","كشف وتشخيص ومتابعة للحالات اليومية والطارئة، وتحويل للتخصص المناسب عند الحاجة.",H.general,["9:00 صباحًا","12:00 ظهرًا","5:00 عصرًا","8:00 مساءً","11:00 مساءً"]],
+["الباطنية والصدرية","internal","متابعة السكري والضغط وأمراض الصدر والجهاز الهضمي بخطة علاج واضحة.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["طب الأطفال","peds","متابعة نمو الطفل وفحوصاته الدورية وتطعيماته بمواعيد تناسب الأسرة.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["طب الأسنان","dental","فحص وتنظيف وعلاج وتجميل الابتسامة، مع شرح الخطة والتكلفة قبل بدء أي إجراء.",H.dental,["10:00 صباحًا","1:00 ظهرًا","5:00 عصرًا","8:30 مساءً"]],
+["النساء والولادة","gyn","متابعة الحمل والفحوصات النسائية الدورية في خصوصية تامة.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["العظام","ortho","تشخيص وعلاج آلام المفاصل والكسور والإصابات، ومتابعة التأهيل بعد العلاج.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["الجلدية","derm","علاج مشكلات البشرة والشعر والأظافر وتشخيصها بدقة قبل وصف العلاج.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["الأنف والأذن والحنجرة","ent","فحص وعلاج التهابات الأذن والجيوب الأنفية والحنجرة ومشكلات السمع.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["المختبر والتحاليل","lab","تحاليل طبية شاملة بساعات ممتدة حتى 3 فجرًا، ومتابعة النتيجة مع طبيبك.",H.lab,["11:00 صباحًا","2:00 ظهرًا","6:00 مساءً","10:00 مساءً"]],
+["الأشعة","xray","أشعة سينية وبانوراما لتشخيص أدق، دون الحاجة للذهاب لمركز آخر.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["الصيدلية","pharm","صرف الأدوية داخل المجمع بعد زيارتك، مع شرح طريقة الاستخدام.",H.spec,["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
+["الطوارئ","emerg","استقبال الحالات الطارئة خلال دوام الطب العام الممتد حتى 3 فجرًا.",H.general,["9:00 صباحًا","12:00 ظهرًا","5:00 عصرًا","8:00 مساءً","11:00 مساءً"]]];
+var grid=document.getElementById("deptGrid"),sel=document.getElementById("dept"),slots=document.getElementById("slots"),chosen="";
+function renderSlots(){
+ var d=DEPTS[sel.selectedIndex];chosen=d[4][0];slots.innerHTML="";
+ d[4].forEach(function(t){
+  var b=document.createElement("button");b.type="button";b.className="slot"+(t===chosen?" sel":"");b.textContent=t;
+  b.onclick=function(){chosen=t;slots.querySelectorAll(".slot").forEach(function(s){s.classList.remove("sel")});b.classList.add("sel")};
+  slots.appendChild(b);
+ });
+}
 DEPTS.forEach(function(d){
- var c=document.createElement("div");c.className="card";
- c.innerHTML='<img src="'+d[1]+'" alt="'+d[0]+'" loading="lazy"><div><h3>'+d[0]+'</h3><p>'+d[2]+'</p><button type="button">احجز في هذا القسم ←</button></div>';
- c.querySelector("button").onclick=function(){sel.value=d[0];document.getElementById("booking").scrollIntoView({behavior:"smooth"});};
+ var c=document.createElement("div");c.className="dept";
+ c.innerHTML='<span class="ic">'+icon(d[1])+'</span><h3>'+d[0]+'</h3><p>'+d[2]+'</p><span class="hrs">الدوام: '+d[3]+'</span><button type="button">احجز في هذا القسم ←</button>';
+ c.querySelector("button").onclick=function(){sel.value=d[0];renderSlots();document.getElementById("booking").scrollIntoView({behavior:"smooth"})};
  grid.appendChild(c);
  var o=document.createElement("option");o.textContent=d[0];sel.appendChild(o);
 });
+sel.onchange=renderSlots;renderSlots();
+var daySel=document.getElementById("day"),days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],now=new Date();
+for(var i=0;i<7;i++){var dt=new Date(now.getTime()+i*864e5),o=document.createElement("option");
+ o.textContent=(i===0?"اليوم":i===1?"غدًا":days[dt.getDay()])+" — "+dt.getDate()+"/"+(dt.getMonth()+1);daySel.appendChild(o);}
 document.getElementById("confirm").onclick=function(){
- var ok=document.getElementById("ok");ok.style.display="block";
- ok.textContent="تم إنشاء موعد تجريبي: "+sel.value+" — "+document.getElementById("day").value+" — "+document.getElementById("time").value+". لم تُرسل أي بيانات.";
+ var name=document.getElementById("name").value.trim(),phone=document.getElementById("phone").value.replace(/[\s-]/g,""),
+ err=document.getElementById("err"),ticket=document.getElementById("ticket");
+ if(name.length<3||!/^05\d{8}$/.test(phone)){
+  err.style.display="block";ticket.style.display="none";
+  err.textContent="فضلًا أدخل الاسم الكامل ورقم جوال سعودي صحيح يبدأ بـ 05 ويتكون من 10 أرقام.";
+  return;
+ }
+ err.style.display="none";
+ var code="KMC-"+Math.floor(1000+Math.random()*9000);
+ ticket.style.display="block";
+ ticket.innerHTML="<b>تم إنشاء طلب حجز تجريبي</b><br>القسم: "+sel.value+"<br>الموعد: "+daySel.value+" — "+chosen+"<br>باسم: "+name.replace(/</g,"&lt;")+"<br>رقم الطلب التجريبي: <span class='code'>"+code+"</span><p>لم تُرسل أي بيانات ولم يُحجز موعد فعلي. عند تفعيل الحجز الحقيقي سيصل التأكيد والتذكير إلى جوالك.</p>";
+ ticket.scrollIntoView({behavior:"smooth",block:"nearest"});
 };
 </script></body></html>
