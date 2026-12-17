@@ -199,8 +199,9 @@
   .m-card:nth-child(even){transform:translateY(110px)}
   .m-head{display:flex;align-items:baseline;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
   .m-head .no{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--silver);direction:ltr}
-  .m-head h3{font-size:15px;letter-spacing:.22em;font-family:"IBM Plex Mono",monospace;direction:ltr;text-transform:uppercase;font-weight:500}
-  .m-head .ar{font-size:19px;letter-spacing:0;font-family:inherit}
+  .m-head h3{font-size:22px;letter-spacing:0;font-family:inherit;font-weight:600;line-height:1.5}
+  html[lang=en] .m-head h3{font-size:15px;letter-spacing:.22em;font-family:"IBM Plex Mono",monospace;text-transform:uppercase;font-weight:500}
+  .m-head .ar{font-size:16.5px;letter-spacing:0;font-family:inherit;color:var(--muted)}
   .m-head .code{margin-inline-start:auto;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:#7c858e;direction:ltr}
   .m-card p{color:var(--soft);margin:0;font-size:17.5px;line-height:1.95}
   .card-dash{width:34px;height:1px;background:#7c858e;margin:34px 0 24px}
@@ -726,6 +727,7 @@
   html[dir=ltr] .flip-arrow{transform:scaleX(-1)}
   .price-alt{color:var(--muted);font-size:14px;margin-top:2px;direction:ltr;unicode-bidi:isolate;text-align:start}
   .cur-note{color:#7c858e;font-size:13.5px;margin-top:26px;max-width:46em}
+  .tax-note{color:var(--silver);font-size:14.5px;font-weight:600;margin-top:4px}
   /* ---------- our work (homepage) ---------- */
   .works{padding:0 0 clamp(100px,14vh,160px)}
   .works-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:clamp(46px,6vh,70px)}
@@ -857,7 +859,7 @@
         </svg>
 
         <article class="m-card rv">
-          <div class="m-head"><span class="no">01</span><h3>Assess</h3><span class="ar">نفهم النشاط</span><span class="code">[0x001]</span></div>
+          <div class="m-head"><span class="no">01</span><h3>التقييم</h3><span class="ar">نفهم النشاط</span><span class="code">[0x001]</span></div>
           <div class="viz assess" aria-hidden="true">
             <div class="viz-top"><span>فحص وضع نشاطك الحالي</span><span class="mono"><b>●</b> SCANNING</span></div>
             <div class="a-row" style="--i:0"><span class="a-label">موقعك</span><span class="a-track"><span class="a-fill" style="--w:34%"></span></span><span class="a-verdict">لا يجلب حجوزات</span></div>
@@ -873,7 +875,7 @@
         </article>
 
         <article class="m-card rv">
-          <div class="m-head"><span class="no">02</span><h3>Preview</h3><span class="ar">معاينة مخصصة</span><span class="code">[0x002]</span></div>
+          <div class="m-head"><span class="no">02</span><h3>المعاينة</h3><span class="ar">مصممة لنشاطك</span><span class="code">[0x002]</span></div>
           <div class="viz preview-viz" aria-hidden="true">
             <div class="browser">
               <div class="browser-bar"><i></i><i></i><i></i><span class="url mono">your-business.preview</span><span class="pv-tag">معاينتك</span></div>
@@ -892,7 +894,7 @@
         </article>
 
         <article class="m-card rv">
-          <div class="m-head"><span class="no">03</span><h3>Contract</h3><span class="ar">عقد وفاتورة</span><span class="code">[0x003]</span></div>
+          <div class="m-head"><span class="no">03</span><h3>التعاقد</h3><span class="ar">عقد وفاتورة</span><span class="code">[0x003]</span></div>
           <div class="viz contract-viz" aria-hidden="true">
             <div class="doc">
               <div class="doc-head"><b>عقد + فاتورة</b><span class="mono">AGREEMENT</span></div>
@@ -918,7 +920,7 @@
         </article>
 
         <article class="m-card rv">
-          <div class="m-head"><span class="no">04</span><h3>Launch</h3><span class="ar">بناء وتسليم ومتابعة</span><span class="code">[0x004]</span></div>
+          <div class="m-head"><span class="no">04</span><h3>الإطلاق</h3><span class="ar">بناء وتسليم ومتابعة</span><span class="code">[0x004]</span></div>
           <div class="viz launch-viz" aria-hidden="true">
             <div class="launch-steps">
               <div class="l-step" style="--i:0"><span class="dot">✓</span><b>نبني</b><small>المنظومة كاملة</small></div>
@@ -945,7 +947,7 @@
     <div class="wrap">
       <p class="label"><span class="mono">04</span> الخدمات</p>
       <h2 id="services-title" class="rv">منظومتنا</h2>
-      <p class="sub rv" id="servicesSub">ثلاث خدمات مصممة لأنشطة تعتمد على العميل. ابدأ بالمنظومة الكاملة، أو أضف ما تحتاجه فقط. أسعار ثابتة من البداية، وأغلاها 20,000 ج.م.</p>
+      <p class="sub rv" id="servicesSub">ثلاث خدمات مصممة لأنشطة تعتمد على العميل. ابدأ بالمنظومة الكاملة، أو أضف ما تحتاجه فقط. أسعار ثابتة شاملة الضريبة من البداية، وأغلاها 20,000 ج.م.</p>
 
       <!-- Premium — client journey -->
       <article class="p-card rv">
@@ -969,6 +971,7 @@
                 <span class="from">سعر لمرة واحدة، بلا اشتراك شهري</span>
                 <span class="num"><span class="price-main" data-egp="20000" data-sar="1390">20,000</span> <small class="cur-unit">ج.م</small></span>
                 <div class="price-alt" data-egp="20000" data-sar="1390">1,390 ر.س</div>
+                <div class="tax-note">شامل الضريبة</div>
                 <div class="note" data-price-note="premium">10,000 ج.م مقدمًا، و10,000 عند التسليم.</div>
               </div>
               <button class="btn btn-primary" type="button" data-preview>اطلب معاينة مجانية</button>
@@ -1008,6 +1011,7 @@
                 <span class="from">سعر ثابت لمرة واحدة</span>
                 <span class="num"><span class="price-main" data-egp="4900" data-sar="340">4,900</span> <small class="cur-unit">ج.م</small></span>
                 <div class="price-alt" data-egp="4900" data-sar="340">340 ر.س</div>
+                <div class="tax-note">شامل الضريبة</div>
                 <div class="note">بلا اشتراك شهري.</div>
               </div>
               <button class="btn btn-ghost" type="button" data-preview>اطلب معاينة مجانية</button>
@@ -1048,6 +1052,7 @@
                 <span class="from">إعداد + اشتراك شهري</span>
                 <span class="num"><span class="price-main" data-egp="6900" data-sar="480">6,900</span> <small class="cur-unit">ج.م</small></span>
                 <div class="price-alt" data-egp="6900" data-sar="480">480 ر.س</div>
+                <div class="tax-note">شامل الضريبة</div>
                 <div class="note" data-price-note="receptionist">+ 990 ج.م شهريًا. إلغاء في أي وقت.</div>
               </div>
               <button class="btn btn-ghost" type="button" data-preview>اطلب معاينة مجانية</button>
@@ -1069,7 +1074,7 @@
           </div>
         </div>
       </article>
-      <p class="cur-note rv">السعر ثابت كما هو معروض، بالجنيه أو بالريال السعودي — بلا تحويل ولا مفاجآت. نفس السعر الذي تراه هنا هو الذي في العقد والفاتورة.</p>
+      <p class="cur-note rv">جميع الأسعار شاملة الضريبة، وثابتة كما هي معروضة، بالجنيه أو بالريال السعودي — بلا تحويل ولا مفاجآت. نفس السعر الذي تراه هنا هو السعر النهائي في العقد والفاتورة.</p>
     </div>
   </section>
 
@@ -1146,7 +1151,11 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">كيف يتم الدفع؟<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p id="faqPay">نظام النمو المتكامل بسعر ثابت <span dir="ltr">20,000</span> ج.م مرة واحدة — وهو أغلى ما لدينا — يُدفع 10,000 مقدمًا و10,000 عند التسليم، بعقد وفاتورة. ويشمل العقد استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.</p></div></div>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p id="faqPay">نظام النمو المتكامل بسعر ثابت <span dir="ltr">20,000</span> ج.م مرة واحدة شامل الضريبة — وهو أغلى ما لدينا — يُدفع 10,000 مقدمًا و10,000 عند التسليم، بعقد وفاتورة. ويشمل العقد استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">هل السعر شامل الضريبة؟<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>نعم، جميع الأسعار المعروضة شاملة الضريبة. السعر الذي تراه هنا هو السعر النهائي في العقد والفاتورة، بلا أي مبلغ إضافي عند الدفع.</p></div></div>
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">هل السعر شامل المحتوى؟<span class="plus" aria-hidden="true">+</span></button>
@@ -2078,7 +2087,12 @@ window.Ansivo = (function () {
     'لا وعدًا عابرًا.': 'not a passing promise.',
     'أربع خطوات بالترتيب نفسه في كل مشروع. تعرف في كل مرحلة أين وصلنا، وما الخطوة التالية. بلا مفاجآت.':
       'Four steps, in the same order on every project. At each stage you know where we are and what comes next. No surprises.',
+    'التقييم': 'Assess',
+    'المعاينة': 'Preview',
+    'التعاقد': 'Contract',
+    'الإطلاق': 'Launch',
     'نفهم النشاط': 'Understand the business',
+    'مصممة لنشاطك': 'Tailored to your business',
     'فحص وضع نشاطك الحالي': 'Scanning your current setup',
     'موقعك': 'Your website',
     'لا يجلب حجوزات': 'Brings no bookings',
@@ -2094,7 +2108,6 @@ window.Ansivo = (function () {
     'طريقه صعب': 'Hard to reach',
     'قبل أن نبني أي شيء، نتعرف على نشاطك وعملائك وهدفك: حجوزات أكثر؟ طلبات أكثر؟ أم حضور أقوى؟ الهدف ليس قائمة جاهزة، بل فهم ما يستحق أن يُصلَح أولًا، وما يعمل جيدًا ويجب أن يُترك كما هو.':
       'Before we build anything, we get to know your business, your clients and your goal: more bookings? More orders? A stronger presence? The point is not a ready-made list, but understanding what deserves fixing first — and what already works and should be left alone.',
-    'معاينة مخصصة': 'A tailored preview',
     'معاينتك': 'Your preview',
     'احجز الآن': 'Book now',
     'تراها قبل أن تدفع': 'You see it before you pay',
@@ -2147,6 +2160,7 @@ window.Ansivo = (function () {
     'ACTIVE — عقد وفاتورة · استرداد 14 يومًا وفق العقد':
       'ACTIVE — Contract & invoice · 14-day refund per contract',
     'سعر لمرة واحدة، بلا اشتراك شهري': 'One-time price, no monthly subscription',
+    'شامل الضريبة': 'Tax included',
     'يجدك العميل': 'The client finds you',
     'ظهور أوضح في البحث والذكاء الاصطناعي': 'Clearer visibility in search and AI',
     'يثق ويقتنع': 'Trusts and is convinced',
@@ -2187,8 +2201,8 @@ window.Ansivo = (function () {
     'بكرة 5:00 ✓': 'Tomorrow 5:00 ✓',
     'بكرة 7:00': 'Tomorrow 7:00',
     'بعد بكرة 6:00': 'Day after 6:00',
-    'السعر ثابت كما هو معروض، بالجنيه أو بالريال السعودي — بلا تحويل ولا مفاجآت. نفس السعر الذي تراه هنا هو الذي في العقد والفاتورة.':
-      'The price is fixed exactly as shown, in Egyptian pounds or Saudi riyals — no conversion, no surprises. The price you see here is the price in the contract and invoice.',
+    'جميع الأسعار شاملة الضريبة، وثابتة كما هي معروضة، بالجنيه أو بالريال السعودي — بلا تحويل ولا مفاجآت. نفس السعر الذي تراه هنا هو السعر النهائي في العقد والفاتورة.':
+      'All prices include tax and are fixed exactly as shown, in Egyptian pounds or Saudi riyals — no conversion, no surprises. The price you see here is the final price in the contract and invoice.',
     'لا تتخيّلها.': 'Don’t imagine it.',
     'جرّبها بنفسك.': 'Try it yourself.',
     'خمسة نماذج تفاعلية لأنشطة افتراضية، بنفس مستوى ما نبنيه لعملائنا. ادخل كل واحد في رحلة مصوّرة قصيرة، ثم العب به بنفسك: احجز موعدًا، احسب قسطًا، ابنِ طلبًا، خصّص منتجًا، وقدّر تكلفة خدمة.':
@@ -2218,6 +2232,9 @@ window.Ansivo = (function () {
     'نعم. قبل أي دفع نجهّز لك معاينة مخصصة لنشاطك، ترى فيها شكل المنظومة واتجاهها، ثم تقرر بكل وضوح إن كانت مناسبة لك.':
       'Yes. Before any payment we prepare a preview tailored to your business, showing the system’s look and direction, so you can decide clearly whether it suits you.',
     'كيف يتم الدفع؟': 'How does payment work?',
+    'هل السعر شامل الضريبة؟': 'Does the price include tax?',
+    'نعم، جميع الأسعار المعروضة شاملة الضريبة. السعر الذي تراه هنا هو السعر النهائي في العقد والفاتورة، بلا أي مبلغ إضافي عند الدفع.':
+      'Yes. All prices shown include tax. The price you see here is the final price in the contract and invoice, with nothing extra added at payment.',
     'هل السعر شامل المحتوى؟': 'Does the price include content?',
     'نعم، السعر شامل محتوى 30 يومًا جاهزًا للنشر، إضافة إلى الموقع أو المتجر، ونظام العملاء المحتملين والمتابعة، ومكتبة أدوات الأعمال الكاملة، ودعم الإطلاق.':
       'Yes. The price includes 30 days of ready-to-publish content, plus the website or store, the lead and follow-up system, the full business tools library, and launch support.',
@@ -2432,11 +2449,11 @@ window.Ansivo = (function () {
     var main = sar ? '1,390' : '20,000', half = sar ? '695' : '10,000';
     var unit = A.unit();
     document.getElementById('servicesSub').textContent = en
-      ? 'Three services designed for client-dependent businesses. Start with the full system, or add only what you need. Fixed prices from the start — the highest is ' + unit + ' ' + main + '.'
-      : 'ثلاث خدمات مصممة لأنشطة تعتمد على العميل. ابدأ بالمنظومة الكاملة، أو أضف ما تحتاجه فقط. أسعار ثابتة من البداية، وأغلاها ' + main + ' ' + unit + '.';
+      ? 'Three services designed for client-dependent businesses. Start with the full system, or add only what you need. Fixed, tax-inclusive prices from the start — the highest is ' + unit + ' ' + main + '.'
+      : 'ثلاث خدمات مصممة لأنشطة تعتمد على العميل. ابدأ بالمنظومة الكاملة، أو أضف ما تحتاجه فقط. أسعار ثابتة شاملة الضريبة من البداية، وأغلاها ' + main + ' ' + unit + '.';
     document.getElementById('faqPay').textContent = en
-      ? 'The Premium Growth System is a fixed ' + unit + ' ' + main + ' one-time — our highest price — paid ' + unit + ' ' + half + ' upfront and ' + unit + ' ' + half + ' on delivery, with a contract and invoice. The contract includes a refund within 14 days after delivery, per its terms.'
-      : 'نظام النمو المتكامل بسعر ثابت ' + main + ' ' + unit + ' مرة واحدة — وهو أغلى ما لدينا — يُدفع ' + half + ' مقدمًا و' + half + ' عند التسليم، بعقد وفاتورة. ويشمل العقد استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.';
+      ? 'The Premium Growth System is a fixed ' + unit + ' ' + main + ' one-time, tax included — our highest price — paid ' + unit + ' ' + half + ' upfront and ' + unit + ' ' + half + ' on delivery, with a contract and invoice. The contract includes a refund within 14 days after delivery, per its terms.'
+      : 'نظام النمو المتكامل بسعر ثابت ' + main + ' ' + unit + ' مرة واحدة شامل الضريبة — وهو أغلى ما لدينا — يُدفع ' + half + ' مقدمًا و' + half + ' عند التسليم، بعقد وفاتورة. ويشمل العقد استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.';
     document.querySelectorAll('[data-price-note]').forEach(function (el) {
       if (el.dataset.priceNote === 'premium') {
         el.textContent = en
