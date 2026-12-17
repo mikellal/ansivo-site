@@ -984,6 +984,63 @@
   @media(min-width:921px) and (prefers-reduced-motion:reduce){
     .m-card:nth-child(even){transform:translateY(78px)}
   }
+
+  /* ---------- contact panel: every preview CTA opens this first, so a
+     device with no mail-app handler still gets a visible next step
+     (Gmail / Outlook web compose, mail app, or copy the address) ---------- */
+  body.cm-open{overflow:hidden}
+  .contact-modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;
+    justify-content:center;padding:16px;
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .contact-modal[hidden]{display:none}
+  .cm-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.78);
+    backdrop-filter:blur(6px);opacity:0;transition:opacity .25s ease}
+  .contact-modal.on .cm-backdrop{opacity:1}
+  .cm-panel{position:relative;width:min(480px,100%);max-height:calc(100dvh - 32px);
+    overflow-y:auto;background:#0c0c0c;border:1px solid rgba(232,237,241,.28);
+    border-radius:14px;padding:30px 30px 26px;
+    box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px rgba(0,0,0,.6),0 18px 50px rgba(210,218,225,.10);
+    opacity:0;transform:translateY(14px) scale(.985);
+    transition:opacity .28s ease,transform .28s cubic-bezier(.2,.7,.2,1)}
+  .contact-modal.on .cm-panel{opacity:1;transform:none}
+  .cm-x{position:absolute;top:14px;inset-inline-end:14px;width:40px;height:40px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    border:1px solid var(--line);background:transparent;color:var(--soft);
+    font-size:19px;line-height:1;transition:.2s}
+  .cm-x:hover{border-color:var(--silver);color:#fff;background:rgba(232,237,241,.08)}
+  .cm-brand{display:flex;align-items:center;gap:11px;margin-bottom:20px}
+  .cm-brand img{width:44px;height:auto;display:block}
+  .cm-brand .wordmark{font-size:14px}
+  .cm-panel h2{font-size:clamp(25px,5.4vw,31px);line-height:1.4;padding-inline-end:34px}
+  .cm-sub{color:var(--muted);font-size:15px;line-height:1.85;margin:10px 0 0}
+  .cm-email{display:inline-block;margin:18px 0 0;padding:7px 16px;border:1px solid var(--line);
+    border-radius:999px;background:#111;color:var(--ink);
+    font-family:"IBM Plex Mono",monospace;font-size:15px;letter-spacing:.02em;
+    direction:ltr;unicode-bidi:isolate}
+  .cm-options{display:grid;gap:10px;margin-top:22px}
+  .cm-opt{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;
+    padding:11px 18px;border-radius:9px;border:1px solid rgba(232,237,241,.32);
+    background:transparent;color:var(--ink);text-decoration:none;text-align:start;
+    font-size:16px;transition:.2s}
+  .cm-opt:hover{border-color:var(--silver);background:rgba(232,237,241,.07);color:#fff}
+  .cm-opt-primary{background:var(--chrome);border-color:#fff;color:#000;
+    box-shadow:0 10px 30px rgba(210,218,225,.16)}
+  .cm-opt-primary:hover{background:linear-gradient(180deg,#ffffff,#c3ccd4);color:#000}
+  .cm-opt-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .cm-opt-main{font-weight:600;line-height:1.55}
+  .cm-opt-note{font-size:13px;line-height:1.6;color:var(--muted);font-weight:400}
+  .cm-opt-primary .cm-opt-note{color:#3d4349}
+  .cm-opt-arrow{margin-inline-start:auto;flex:0 0 auto;font-size:17px;color:var(--silver-dim)}
+  .cm-opt-primary .cm-opt-arrow{color:#000}
+  html[dir=rtl] .cm-opt-arrow{transform:scaleX(-1)}
+  .cm-opt.copied{border-color:var(--silver);background:rgba(232,237,241,.10)}
+  .cm-status{min-height:26px;margin:14px 0 0;font-size:14.5px;color:var(--silver);text-align:center}
+  .cm-status:empty{margin-top:6px;min-height:0}
+  @media(max-width:480px){
+    .cm-panel{padding:24px 20px 20px;border-radius:12px}
+    .cm-brand{margin-bottom:16px}
+    .cm-opt{min-height:58px;padding:10px 15px;font-size:15.5px}
+  }
 </style>
 </head>
 <body>
@@ -1406,7 +1463,7 @@
       <h2 id="final-title" class="rv">جاهز أن يجدك<br>عميلك القادم؟</h2>
       <p class="sub rv">ابدأ بمعاينة مجانية مخصصة لنشاطك. تراها أولًا، ثم تقرر. بعقد وفاتورة، ودعم بالعربية من أول خطوة.</p>
       <a class="btn btn-primary" href="mailto:hello@ansivo.pro?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%E2%80%94%20ANSIVO&body=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%20ANSIVO%D8%8C%0A%0A%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%85%D8%B9%D8%A7%D9%8A%D9%86%D8%A9%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A.%0A%0A%D8%A7%D8%B3%D9%85%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%0A%D9%86%D9%88%D8%B9%20%D8%A7%D9%84%D9%86%D8%B4%D8%A7%D8%B7%3A%0A%D8%A7%D9%84%D9%85%D8%AF%D9%8A%D9%86%D8%A9%20/%20%D8%A7%D9%84%D8%AF%D9%88%D9%84%D8%A9%3A%0A%D8%B1%D8%A7%D8%A8%D8%B7%20%D8%A7%D9%84%D9%85%D9%88%D9%82%D8%B9%20%D8%A3%D9%88%20%D8%B5%D9%81%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%88%D8%A7%D8%B5%D9%84%20%28%D8%A5%D9%86%20%D9%88%D8%AC%D8%AF%29%3A%0A%D9%87%D8%AF%D9%81%D9%8A%20%D8%A7%D9%84%D8%A3%D8%B3%D8%A7%D8%B3%D9%8A%20%28%D8%AD%D8%AC%D9%88%D8%B2%D8%A7%D8%AA%20/%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20/%20%D8%B9%D9%85%D9%84%D8%A7%D8%A1%20%D9%85%D8%AD%D8%AA%D9%85%D9%84%D9%88%D9%86%29%3A%0A" data-preview>اطلب معاينة مجانية</a>
-      <p class="note">معاينة قبل الدفع — بلا التزام. أو راسلنا مباشرة على <a href="mailto:hello@ansivo.pro" dir="ltr">hello@ansivo.pro</a></p>
+      <p class="note">معاينة قبل الدفع — بلا التزام. أو راسلنا مباشرة على <a href="mailto:hello@ansivo.pro" dir="ltr" data-contact>hello@ansivo.pro</a></p>
     </div>
   </section>
 </main>
@@ -1664,7 +1721,7 @@
     </div>
     <div class="footer-contact">
       <span class="fc-label">للتواصل وطلب المعاينة المجانية:</span>
-      <a class="footer-email" href="mailto:hello@ansivo.pro" dir="ltr">hello@ansivo.pro</a>
+      <a class="footer-email" href="mailto:hello@ansivo.pro" dir="ltr" data-contact>hello@ansivo.pro</a>
     </div>
     <nav class="footer-nav" aria-label="روابط التذييل">
         <a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#faq">الأسئلة</a>
@@ -1701,6 +1758,40 @@
   </div>
 </div>
 
+<!-- Contact panel: preview CTAs open this instead of relying on a mailto
+     handler existing on the visitor's device -->
+<div class="contact-modal" id="contactModal" hidden>
+  <div class="cm-backdrop" data-cm-close></div>
+  <div class="cm-panel" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmSub">
+    <button class="cm-x" type="button" data-cm-close aria-label="إغلاق نافذة التواصل">✕</button>
+    <div class="cm-brand" aria-hidden="true">
+      <img src="assets/img-5cad93d8ae.png" alt="" width="403" height="229">
+      <span class="wordmark" dir="ltr">ANSIVO</span>
+    </div>
+    <h2 id="cmTitle">اطلب معاينتك المجانية</h2>
+    <p class="cm-sub" id="cmSub">اختر الطريقة المناسبة لك، وستفتح رسالة جاهزة موجّهة إلينا — عدّلها ثم أرسلها.</p>
+    <p class="cm-email" dir="ltr">hello@ansivo.pro</p>
+    <div class="cm-options">
+      <a class="cm-opt cm-opt-primary" id="cmGmail" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=hello%40ansivo.pro" target="_blank" rel="noopener noreferrer">
+        <span class="cm-opt-text"><span class="cm-opt-main">الإرسال عبر Gmail</span><span class="cm-opt-note">يفتح في تبويب جديد والرسالة جاهزة</span></span>
+        <span class="cm-opt-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="cm-opt" id="cmOutlook" href="https://outlook.live.com/mail/0/deeplink/compose?to=hello%40ansivo.pro" target="_blank" rel="noopener noreferrer">
+        <span class="cm-opt-text"><span class="cm-opt-main">الإرسال عبر Outlook</span><span class="cm-opt-note">يفتح في تبويب جديد والرسالة جاهزة</span></span>
+        <span class="cm-opt-arrow" aria-hidden="true">↗</span>
+      </a>
+      <a class="cm-opt" id="cmMailApp" href="mailto:hello@ansivo.pro">
+        <span class="cm-opt-text"><span class="cm-opt-main">فتح تطبيق البريد</span><span class="cm-opt-note">على جهازك، إن كان مضبوطًا</span></span>
+        <span class="cm-opt-arrow" aria-hidden="true">↗</span>
+      </a>
+      <button class="cm-opt" id="cmCopy" type="button">
+        <span class="cm-opt-text"><span class="cm-opt-main">نسخ البريد الإلكتروني</span><span class="cm-opt-note">للصقه في أي تطبيق بريد</span></span>
+        <span class="cm-opt-arrow" aria-hidden="true">⧉</span>
+      </button>
+    </div>
+    <p class="cm-status" id="cmStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
 
 <script>
 /* Shared language/currency state. Service prices are a fixed list in
@@ -2577,6 +2668,17 @@ window.Ansivo = (function () {
     'إغلاق والانتقال إلى التجربة': 'Close and go to the interactive demo',
     'المشهد السابق': 'Previous scene',
     'المشهد التالي': 'Next scene',
+    'إغلاق نافذة التواصل': 'Close the contact panel',
+    'اطلب معاينتك المجانية': 'Request your free preview',
+    'اختر الطريقة المناسبة لك، وستفتح رسالة جاهزة موجّهة إلينا — عدّلها ثم أرسلها.':
+      'Choose whichever suits you — a ready-made message addressed to us will open. Edit it, then send.',
+    'الإرسال عبر Gmail': 'Send with Gmail',
+    'الإرسال عبر Outlook': 'Send with Outlook',
+    'يفتح في تبويب جديد والرسالة جاهزة': 'Opens in a new tab, message ready',
+    'فتح تطبيق البريد': 'Open your mail app',
+    'على جهازك، إن كان مضبوطًا': 'On your device, if one is set up',
+    'نسخ البريد الإلكتروني': 'Copy the email address',
+    'للصقه في أي تطبيق بريد': 'Paste it into any mail app',
     'زيادة الكمية': 'Increase quantity'
   };
   A.tr = function (ar) { return A.lang === 'en' && EN[ar] ? EN[ar] : ar; };
@@ -2637,17 +2739,134 @@ window.Ansivo = (function () {
     if (!ticking) { ticking = true; requestAnimationFrame(function () { paintPhil(); ticking = false; }); }
   }, { passive: true });
 
-  var MAIL_AR = 'mailto:hello@ansivo.pro?subject=' +
-      encodeURIComponent('طلب معاينة مجانية — ANSIVO') + '&body=' +
-      encodeURIComponent('مرحبًا ANSIVO،\n\nأريد طلب معاينة مجانية لنشاطي.\n\nاسم النشاط:\nنوع النشاط:\nالمدينة / الدولة:\nرابط الموقع أو صفحة التواصل (إن وجد):\nهدفي الأساسي (حجوزات / طلبات / عملاء محتملون):\n');
-  var MAIL_EN = 'mailto:hello@ansivo.pro?subject=' +
-      encodeURIComponent('Free preview request — ANSIVO') + '&body=' +
-      encodeURIComponent('Hello ANSIVO,\n\nI would like to request a free preview for my business.\n\nBusiness name:\nBusiness type:\nCity / country:\nWebsite or social page (if any):\nMy main goal (bookings / orders / leads):\n');
+  var CONTACT_EMAIL = 'hello@ansivo.pro';
+  var MSG = {
+    ar: { subject: 'طلب معاينة مجانية — ANSIVO',
+          body: 'مرحبًا ANSIVO،\n\nأريد طلب معاينة مجانية لنشاطي.\n\nاسم النشاط:\nنوع النشاط:\nالمدينة / الدولة:\nرابط الموقع أو صفحة التواصل (إن وجد):\nهدفي الأساسي (حجوزات / طلبات / عملاء محتملون):\n' },
+    en: { subject: 'Free preview request — ANSIVO',
+          body: 'Hello ANSIVO,\n\nI would like to request a free preview for my business.\n\nBusiness name:\nBusiness type:\nCity / country:\nWebsite or social page (if any):\nMy main goal (bookings / orders / leads):\n' }
+  };
+  function mailtoHref(lang) {
+    var m = MSG[lang];
+    return 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(m.subject) +
+      '&body=' + encodeURIComponent(m.body);
+  }
+  var MAIL_AR = mailtoHref('ar'), MAIL_EN = mailtoHref('en');
+
+  /* Contact panel: a bare mailto does nothing visible on a device with no
+     mail-app handler, so every preview CTA (and the visible email links)
+     opens this panel first — Gmail / Outlook web compose in a new tab,
+     the device mail app, or copying the address. The mailto hrefs stay
+     in the markup as the no-JS fallback. */
+  var cmModal = document.getElementById('contactModal');
+  var cmStatus = document.getElementById('cmStatus');
+  var cmCopyBtn = document.getElementById('cmCopy');
+  var cmLastFocus = null, cmCopyTimer = null;
+  function updateContactLinks() {
+    var m = MSG[A.lang === 'en' ? 'en' : 'ar'];
+    var to = encodeURIComponent(CONTACT_EMAIL);
+    var su = encodeURIComponent(m.subject), bo = encodeURIComponent(m.body);
+    document.getElementById('cmGmail').setAttribute('href',
+      'https://mail.google.com/mail/?view=cm&fs=1&to=' + to + '&su=' + su + '&body=' + bo);
+    document.getElementById('cmOutlook').setAttribute('href',
+      'https://outlook.live.com/mail/0/deeplink/compose?to=' + to + '&subject=' + su + '&body=' + bo);
+    document.getElementById('cmMailApp').setAttribute('href', mailtoHref(A.lang === 'en' ? 'en' : 'ar'));
+  }
+  function cmFocusable() {
+    return Array.prototype.slice.call(cmModal.querySelectorAll(
+      'a[href], button:not([disabled])')).filter(function (el) {
+        return el.offsetParent !== null;
+      });
+  }
+  function openContact(trigger) {
+    cmLastFocus = trigger || document.activeElement;
+    updateContactLinks();
+    cmStatus.textContent = '';
+    cmCopyBtn.classList.remove('copied');
+    cmModal.hidden = false;
+    document.body.classList.add('cm-open');
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () { cmModal.classList.add('on'); });
+    });
+    var first = document.getElementById('cmGmail');
+    if (first) first.focus({ preventScroll: true });
+  }
+  function closeContact() {
+    if (cmModal.hidden) return;
+    cmModal.classList.remove('on');
+    cmModal.hidden = true;
+    document.body.classList.remove('cm-open');
+    if (cmLastFocus && document.contains(cmLastFocus)) {
+      cmLastFocus.focus({ preventScroll: true });
+    }
+    cmLastFocus = null;
+  }
+  document.querySelectorAll('[data-preview], [data-contact]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey ||
+          e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      openContact(a);
+    });
+  });
+  cmModal.querySelectorAll('[data-cm-close]').forEach(function (el) {
+    el.addEventListener('click', closeContact);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (cmModal.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); closeContact(); return; }
+    if (e.key !== 'Tab') return;
+    var items = cmFocusable();
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    } else if (!cmModal.contains(document.activeElement)) {
+      e.preventDefault(); first.focus();
+    }
+  });
+  function cmCopied(ok) {
+    var en = A.lang === 'en';
+    cmStatus.textContent = ok
+      ? (en ? 'Copied ✓  ' + CONTACT_EMAIL : 'تم النسخ ✓  ' + CONTACT_EMAIL)
+      : (en ? 'Copy failed — the address is ' + CONTACT_EMAIL
+            : 'تعذّر النسخ — البريد هو ' + CONTACT_EMAIL);
+    cmCopyBtn.classList.toggle('copied', ok);
+    clearTimeout(cmCopyTimer);
+    cmCopyTimer = setTimeout(function () {
+      cmStatus.textContent = '';
+      cmCopyBtn.classList.remove('copied');
+    }, 4000);
+  }
+  cmCopyBtn.addEventListener('click', function () {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = CONTACT_EMAIL;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+      document.body.removeChild(ta);
+      cmCopyBtn.focus({ preventScroll: true });
+      cmCopied(ok);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(CONTACT_EMAIL).then(
+        function () { cmCopied(true); }, fallback);
+    } else { fallback(); }
+  });
+  updateContactLinks();
+
   function templates() {
     var en = A.lang === 'en', sar = A.cur === 'SAR';
     document.querySelectorAll('[data-preview]').forEach(function (a) {
       a.setAttribute('href', en ? MAIL_EN : MAIL_AR);
     });
+    updateContactLinks();
     var main = sar ? '1,390' : '20,000', half = sar ? '695' : '10,000';
     var unit = A.unit();
     document.getElementById('servicesSub').textContent = en
