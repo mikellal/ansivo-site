@@ -4315,12 +4315,18 @@ window.Ansivo = (function () {
 })();
 </script>
 <script>
-/* Live receptionist trial — a client-side mirror of the WhatsApp
-   receptionist logic (ansivo-receptionist/src/receptionist.js +
-   clinic.config.js), running against the same sample clinic so a
-   visitor can try a real booking conversation on the site itself.
-   Built lazily on first open; nothing here sends anywhere — the
-   booking ticket is labelled trial, exactly as a demo should be. */
+/* Live receptionist — Ansivo's own reception, on the site itself.
+   Knowledge mirrors ansivo-receptionist/src/ansivo.config.js (the
+   WhatsApp receptionist's single source): brand انسيفيو برو, founder
+   Ans Malek and team, the three services at fixed tax-inclusive
+   EGP/SAR prices, preview before payment, contract + invoice before
+   any deposit (50/50), the four steps, trial works, hello@ansivo.pro.
+   The 90% first-two launch offer is mentioned ONLY when a visitor
+   asks about a discount. Booking here = طلب معاينة (name / service /
+   day / time); the ticket is prepared in-page and labelled as not
+   sent — the visitor completes it in the preview form or by email.
+   «موظف» hands off to the team. No invented clients or results.
+   Panel DOM is built lazily on first open. */
 (function () {
   var fab = document.getElementById('rcFab');
   var panel = document.getElementById('rcPanel');
@@ -4333,21 +4339,27 @@ window.Ansivo = (function () {
   var chain = Promise.resolve();
 
   var SERVICES = [
-    { id: 'ortho', ar: 'تقويم الأسنان', en: 'Orthodontics',
-      priceAr: 'استشارة 200 ريال', priceEn: 'Consultation SAR 200',
-      aliases: ['تقويم', 'orthodontic', 'braces'] },
-    { id: 'dental', ar: 'أسنان', en: 'Dental',
-      priceAr: 'كشف 150 ريال', priceEn: 'Checkup SAR 150',
-      aliases: ['اسنان', 'أسنان', 'ضرس', 'حشو', 'تنظيف', 'dental', 'tooth', 'teeth', 'cleaning', 'filling'] },
-    { id: 'derma', ar: 'جلدية', en: 'Dermatology',
-      priceAr: 'كشف 200 ريال', priceEn: 'Checkup SAR 200',
-      aliases: ['جلدية', 'جلديه', 'بشرة', 'ليزر', 'derma', 'skin', 'laser'] },
-    { id: 'peds', ar: 'أطفال', en: 'Pediatrics',
-      priceAr: 'كشف 120 ريال', priceEn: 'Checkup SAR 120',
-      aliases: ['اطفال', 'أطفال', 'طفل', 'pediatr', 'child', 'kids'] },
-    { id: 'general', ar: 'طب عام', en: 'General medicine',
-      priceAr: 'كشف 100 ريال', priceEn: 'Checkup SAR 100',
-      aliases: ['طب عام', 'باطنية', 'باطنيه', 'general medicine', 'internal'] }
+    { id: 'growth', ar: 'نظام النمو المتكامل', en: 'Premium Growth System',
+      form: 'premium_growth_system',
+      priceAr: '20,000 جنيه / 1,390 ريال — ثابت لمرة واحدة وشامل الضريبة',
+      priceEn: 'EGP 20,000 / SAR 1,390 — fixed, one-time, tax included',
+      descAr: 'حضور كامل في منظومة واحدة: موقع أو متجر جاهز، محتوى 30 يومًا جاهز للنشر، ظهور أوضح في البحث والذكاء الاصطناعي، نظام عملاء ومتابعة، مكتبة أدوات الأعمال، ودعم إطلاق — مع معاينة قبل الدفع.',
+      descEn: 'A complete presence in one system: a ready website or store, 30 days of publish-ready content, clearer visibility in search and AI answers, a client follow-up system, the business tools library, and launch support — with a preview before you pay.',
+      aliases: ['نظام النمو', 'النمو المتكامل', 'النمو', 'منظومة', 'موقع', 'ويب سايت', 'متجر', 'محتوى', 'premium', 'growth system', 'website', 'store', 'content'] },
+    { id: 'audit', ar: 'تدقيق الظهور في الذكاء الاصطناعي', en: 'GEO Audit & Fix',
+      form: 'geo_audit',
+      priceAr: '4,900 جنيه / 340 ريال — ثابت لمرة واحدة وشامل الضريبة',
+      priceEn: 'EGP 4,900 / SAR 340 — fixed, one-time, tax included',
+      descAr: 'نفحص كيف يظهر نشاطك عندما يسأل العملاء أدوات الذكاء الاصطناعي ومحركات البحث، ونوضح الفجوات مع خطة إصلاح بالأولويات، وننفّذ الإصلاحات الأساسية للظهور. يبدأ بفحص مجاني لظهورك الحالي.',
+      descEn: 'We check how your business appears when clients ask AI tools and search engines, show the gaps with a prioritized fix plan, and implement the core visibility fixes. It starts with a free check of your current visibility.',
+      aliases: ['تدقيق الظهور', 'تدقيق', 'ظهور', 'سيو', 'جوجل', 'شات جي بي تي', 'geo', 'seo', 'audit', 'visibility', 'chatgpt', 'google'] },
+    { id: 'receptionist', ar: 'موظف الاستقبال الذكي', en: 'AI Receptionist',
+      form: 'ai_receptionist',
+      priceAr: '6,900 جنيه + 990 جنيهًا شهريًا / 480 ريالًا + 69 ريالًا شهريًا — شامل الضريبة',
+      priceEn: 'EGP 6,900 + EGP 990/month / SAR 480 + SAR 69/month — tax included',
+      descAr: 'يرد على عملائك في واتساب فورًا بالعربية على مدار الساعة بمعلومات نشاطك، يستقبل الحجوزات وينظّم الطلبات حتى لا يضيع أحد، ويحوّل الحالات المهمة والأسئلة المعقدة إليك مباشرة. الإلغاء في أي وقت.',
+      descEn: 'Replies to your clients on WhatsApp instantly, in Arabic, around the clock, using your business information; takes bookings and organizes requests so nobody is lost; and hands important cases and complex questions straight to you. Cancel anytime.',
+      aliases: ['الاستقبال الذكي', 'استقبال', 'واتساب', 'رد تلقائي', 'شات بوت', 'receptionist', 'chatbot', 'whatsapp'] }
   ];
   var WEEKDAYS = [
     { id: 'sat', ar: 'السبت', en: 'Saturday', aliases: ['السبت', 'saturday'] },
@@ -4360,68 +4372,102 @@ window.Ansivo = (function () {
   ];
   var STR = {
     ar: {
-      title: 'الاستقبال الذكي — عيادة النموذج التجريبي',
+      title: 'الاستقبال الذكي — انسيفيو برو',
       status: 'متاح الآن — يرد فورًا',
-      note: 'نموذج تجريبي لعيادة افتراضية، بنفس منطق الاستقبال الذي نبنيه لعملائنا. جرّب أن تحجز موعدًا بنفسك.',
-      close: 'إغلاق تجربة الاستقبال الذكي',
-      placeholder: 'اكتب رسالتك… مثال: احجز أسنان بكره ٧ مساءً',
+      note: 'اسألني عن خدمات انسيفيو برو وأسعارها وطريقة عملها، أو اطلب معاينة لنشاطك قبل أي دفع.',
+      close: 'إغلاق الاستقبال الذكي',
+      placeholder: 'اكتب رسالتك… مثال: كم سعر نظام النمو؟',
       placeholderName: 'اكتب اسمك الكريم…',
       send: 'إرسال', inputLabel: 'رسالتك إلى الاستقبال الذكي',
-      quick: ['الأسعار', 'المواعيد', 'احجز'],
-      greeting: 'أهلًا بك في عيادة النموذج التجريبي.\nأقدر أساعدك في: الحجز، الأسعار، المواعيد، العنوان.\nاكتب «احجز» لحجز موعد، أو «موظف» للتحدث مع فريق الاستقبال.',
-      help: 'أهلًا بك في عيادة النموذج التجريبي.\nأقدر أساعدك في: الحجز، الأسعار، المواعيد، العنوان.\nاكتب «احجز» لحجز موعد، أو «موظف» للتحدث مع فريق الاستقبال.',
-      thanks: 'عفوًا، سعيد بخدمتك. هل تريد حجز موعد أو معرفة الأسعار والمواعيد؟',
-      handoff: 'تمام، حوّلت محادثتك لفريق الاستقبال وسيرد عليك أحد الزملاء قريبًا. شكرًا لصبرك.\n(في هذه التجربة لا يصل شيء لأي جهة — في النسخة الفعلية تصل المحادثة إلى فريقك فورًا.)',
-      hours: 'مواعيدنا: السبت–الخميس 9 صباحًا–10 مساءً، الجمعة 4–10 مساءً.',
-      address: 'عنواننا: حي الياسمين، طريق الملك فهد، الرياض.',
-      insurance: 'نقبل معظم شركات التأمين. أرسل صورة بطاقة التأمين وسنتأكد لك قبل الحجز.',
-      parking: 'توجد مواقف مجانية أمام المبنى مباشرة.',
-      servicesIntro: 'خدماتنا: ',
-      servicesOutro: '. اكتب «احجز» لحجز موعد.',
-      askName: 'بكل سرور. ما الاسم الكريم؟',
-      askService: 'لأي خدمة؟ المتاح: ',
-      askDay: 'أي يوم يناسبك؟ (مثال: غدًا، أو السبت)',
+      quick: ['الأسعار', 'الخدمات', 'اطلب معاينة'],
+      greeting: 'أهلًا بك في انسيفيو برو — حضورٌ يُرى… وثقةٌ تُحجز.\nأقدر أعرّفك بخدماتنا وأسعارنا الثابتة شاملة الضريبة وطريقة عملنا، وأرتّب لك طلب معاينة قبل أي دفع.\nاكتب «اطلب معاينة» للبدء، أو «موظف» ليتواصل معك أحد الفريق.',
+      help: 'أهلًا بك في انسيفيو برو. أقدر أساعدك في: الخدمات، الأسعار، طريقة العمل، المعاينة قبل الدفع، وأعمالنا.\nاكتب «اطلب معاينة» لترتيب معاينة لنشاطك، أو «موظف» ليتواصل معك أحد الفريق، أو راسلنا على hello@ansivo.pro.',
+      thanks: 'عفوًا، سعيد بخدمتك. هل تريد معرفة الأسعار، أم ترتيب طلب معاينة لنشاطك؟',
+      handoff: 'تمام، سأحوّل محادثتك إلى فريق انسيفيو برو. راسلنا على hello@ansivo.pro وسيرد عليك أحد الفريق.\n(هذه المحادثة على الموقع لا تُرسل شيئًا تلقائيًا — بريدك يصلنا مباشرة.)',
+      mailCta: 'راسلنا على hello@ansivo.pro',
+      about: 'انسيفيو برو (Ansivo) تبني للأنشطة الخدمية حضورًا رقميًا كاملًا: موقع يليق بالاسم، ظهور يضع النشاط أمام العميل، واستقبال ومتابعة لا يتركان أحدًا يضيع.\nحضورٌ يُرى… وثقةٌ تُحجز.',
+      team: 'Ans Malek هو مؤسس انسيفيو برو وقائد فريقها. فريق صغير متخصص يبني كل مشروع بنفسه — تصميمًا وظهورًا واستقبالًا — من أول معاينة حتى لحظة الإطلاق، بمسؤولية واحدة واسم واحد يوقّع على النتيجة. بدأت Ansivo في ديسمبر 2026 من مصر، ونعمل أونلاين مع الأنشطة الخدمية في العالم العربي.',
+      process: 'طريقة عملنا أربع خطوات:\n1) التقييم: نفهم نشاطك وهدفك.\n2) المعاينة: ترى نموذجًا لما سنبنيه قبل أن تدفع.\n3) التعاقد: نطاق مكتوب وعقد وفاتورة قبل أي مقدم.\n4) الإطلاق: نطلق النظام ونتابع معك.',
+      payment: 'ترى المعاينة قبل أن تدفع. وبعد اعتمادها نوقّع عقدًا ونصدر فاتورة قبل أي مقدم، والدفع 50% مقدمًا و50% عند جاهزية التسليم. كل الأسعار ثابتة وشاملة الضريبة، والسعر المعروض هو نفسه في العقد والفاتورة بلا أي مبلغ إضافي. ويشمل عقد نظام النمو استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.',
+      preview: 'نعم، ترى المعاينة قبل أن تدفع: نجهّز لك معاينة مخصصة لنشاطك ترى فيها شكل المنظومة واتجاهها، ثم تقرر بكل وضوح. اكتب «اطلب معاينة» وسنأخذ اسمك والخدمة واليوم والوقت المناسبين.',
+      works: 'في قسم «أعمالنا» على موقعنا https://ansivo.pro خمسة نماذج تفاعلية: عيادة أسنان، عقارات، مطعم، متجر ساعات، وتكييف. هذه نماذج تجريبية توضح شكل التجربة، وليست أسماء عملاء حقيقيين. جرّبها بنفسك من قسم أعمالنا.',
+      launchOffer: 'عندنا عرض إطلاق لأول عميلين: خصم 90% على نظام النمو المتكامل (139 ريالًا بدل 1,390، أو 2,000 جنيه بدل 20,000، شامل الضريبة) مقابل موافقتهما بعد التسليم على نشر الاسم وريفيو عن التجربة. القبول والأماكن حسب التوفر، ويُثبَّت كل شيء في العقد قبل أي دفع.',
+      tax: 'كل أسعارنا ثابتة وشاملة الضريبة. السعر المعروض هو السعر النهائي نفسه في العقد والفاتورة، بلا أي مبلغ إضافي.',
+      results: 'لا نعد بنتائج أو مبيعات محددة، ولا نعرض أسماء عملاء أو أرقامًا غير موثقة. ما تراه في «أعمالنا» نماذج تجريبية، وترى معاينة نشاطك قبل الدفع، وتُثبَّت الشروط كلها في العقد.',
+      duration: 'مدة التنفيذ تُحدَّد في النطاق المكتوب والعقد قبل أي دفع، حسب الخدمة وحجم النشاط — لا نعطي موعدًا عامًا قبل التقييم.',
+      contact: 'تواصل معنا على hello@ansivo.pro أو من نموذج طلب المعاينة على https://ansivo.pro — واكتب «موظف» هنا إن أردت أن يرد عليك أحد الفريق.',
+      location: 'نعمل أونلاين مع الأنشطة الخدمية في العالم العربي، والأسعار بالجنيه المصري والريال السعودي. موقعنا https://ansivo.pro وبريدنا hello@ansivo.pro.',
+      language: 'نعم، بالعربية بالكامل: المحتوى والدعم والتواصل بالعربية الفصيحة البسيطة المفهومة في كل الدول العربية، لأن جمهورك عربي أولًا. وهذا الموقع متاح بالإنجليزية أيضًا.',
+      whoFor: 'خدماتنا مصممة للعيادات وشركات الخدمات والمتاجر — كل نشاط يعتمد على العميل والحجز والطلب، ويخسر حين لا يجده العميل أو لا يعرف كيف يصل إليه.',
+      cancel: 'اشتراك موظف الاستقبال الذكي يمكن إلغاؤه في أي وقت. وباقي الخدمات بلا اشتراك شهري أصلًا، وشروطها مثبّتة في العقد قبل أي دفع.',
+      refund: 'يشمل عقد نظام النمو المتكامل استردادًا خلال 14 يومًا بعد التسليم وفق بنوده، وتُثبَّت الشروط كلها في العقد والفاتورة قبل أي مقدم.',
+      whatsapp: 'موظف الاستقبال الذكي يُبنى على معلومات نشاطك ويرد على عملائك في واتساب فورًا بالعربية على مدار الساعة، يستقبل الحجوزات ويسجّلها، ويحوّل الأسئلة المعقدة إلى موظف بشري. اكتب «اطلب معاينة» لترتيب معاينة له.',
+      after: 'تستلم منظومة جاهزة للعمل مع دعم إطلاق يرافقك في البداية، وتبقى المتابعة قائمة حتى تتأكد أن كل شيء يعمل كما يجب. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.',
+      pricesIntro: 'أسعارنا ثابتة وشاملة الضريبة:',
+      pricesOutro: 'ترى المعاينة قبل أن تدفع، والعقد والفاتورة قبل أي مقدم، والدفع 50% مقدمًا و50% عند جاهزية التسليم. اكتب «اطلب معاينة» للبدء.',
+      servicesIntro: 'خدمات انسيفيو برو ثلاث:',
+      servicesOutro: 'اكتب اسم أي خدمة لتفاصيلها، أو «اطلب معاينة» لترتيب معاينة قبل أي دفع.',
+      askName: 'بكل سرور، نرتّب طلب معاينتك. ما الاسم الكريم؟',
+      askService: 'لأي خدمة تريد المعاينة؟ المتاح: ',
+      askDay: 'أي يوم يناسبك للتواصل حول المعاينة؟ (مثال: غدًا، أو السبت)',
       askTime: 'أي ساعة تناسبك؟ (مثال: ٧ مساءً)',
       today: 'اليوم', tomorrow: 'غدًا', dayAfter: 'بعد غد',
       am: 'صباحًا', pm: 'مساءً', noon: 'ظهرًا',
-      dayChips: ['اليوم', 'غدًا', 'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس'],
+      dayChips: ['اليوم', 'غدًا', 'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
       timeChips: ['10 صباحًا', '12 ظهرًا', '5 مساءً', '7 مساءً'],
-      ticketTitle: 'تم استلام طلب الحجز', trial: 'تجريبي',
-      fName: 'الاسم', fService: 'الخدمة', fDay: 'اليوم', fTime: 'الساعة',
-      ticketNote: 'سيؤكد لك فريق الاستقبال الموعد برسالة قريبة. هذا حجز تجريبي داخل هذه الصفحة ولم يُرسل لأي جهة — في النسخة الفعلية يصل الحجز إلى شيت العميل مع إشعار فوري، ويُربط برقم واتساب النشاط.',
-      cta: 'اطلب معاينة مجانية لنشاطك'
+      ticketTitle: 'طلب معاينة جاهز', trial: 'على الموقع',
+      fName: 'الاسم', fService: 'الخدمة', fDay: 'اليوم', fTime: 'الساعة', fPrice: 'السعر',
+      ticketNote: 'جهّزنا طلب معاينتك هنا داخل المحادثة، لكنه لم يُرسل تلقائيًا. أكمله من نموذج طلب المعاينة بالأسفل أو راسلنا على hello@ansivo.pro، وسيتواصل معك فريق انسيفيو برو في اليوم والوقت اللذين اخترتهما. المعاينة قبل أي دفع، والعقد والفاتورة قبل أي مقدم.',
+      cta: 'أكمل طلب المعاينة المجانية'
     },
     en: {
-      title: 'AI Receptionist — Sample Trial Clinic',
+      title: 'AI Receptionist — Ansivo',
       status: 'Available now — replies instantly',
-      note: 'A trial model of a fictional clinic, running the same reception logic we build for our clients. Try booking an appointment yourself.',
-      close: 'Close the AI receptionist trial',
-      placeholder: 'Type your message… e.g. Book dental tomorrow 7 PM',
+      note: 'Ask me about Ansivo services, prices and how we work, or request a preview for your business before any payment.',
+      close: 'Close the AI receptionist',
+      placeholder: 'Type your message… e.g. How much is the Growth System?',
       placeholderName: 'Type your name…',
       send: 'Send', inputLabel: 'Your message to the AI receptionist',
-      quick: ['Prices', 'Hours', 'Book'],
-      greeting: 'Welcome to the Sample Trial Clinic.\nI can help with: booking, prices, hours, and our address.\nType “Book” to book an appointment, or “human” to talk to the reception team.',
-      help: 'Welcome to the Sample Trial Clinic.\nI can help with: booking, prices, hours, and our address.\nType “Book” to book an appointment, or “human” to talk to the reception team.',
-      thanks: 'You are welcome — happy to help. Would you like to book an appointment, or see prices and hours?',
-      handoff: 'Done — I have handed your conversation to the reception team and a colleague will reply soon. Thank you for your patience.\n(In this trial nothing is sent anywhere — in the live version the conversation reaches your team instantly.)',
-      hours: 'Our hours: Saturday–Thursday 9 AM–10 PM, Friday 4–10 PM.',
-      address: 'Our address: Al Yasmin District, King Fahd Road, Riyadh.',
-      insurance: 'We accept most insurance providers. Send a photo of your insurance card and we will confirm before your booking.',
-      parking: 'Free parking is available right in front of the building.',
-      servicesIntro: 'Our services: ',
-      servicesOutro: '. Type “Book” to book an appointment.',
-      askName: 'With pleasure. What is your name?',
-      askService: 'Which service? Available: ',
-      askDay: 'Which day suits you? (e.g. tomorrow, or Saturday)',
+      quick: ['Prices', 'Services', 'Request a preview'],
+      greeting: 'Welcome to Ansivo — a presence that is seen, and trust that gets booked.\nI can walk you through our services, our fixed tax-inclusive prices and how we work, and arrange a preview request before any payment.\nType “Request a preview” to start, or “human” to reach our team.',
+      help: 'Welcome to Ansivo. I can help with: services, prices, how we work, the preview before payment, and our work.\nType “Request a preview” to arrange a preview for your business, “human” to reach our team, or email hello@ansivo.pro.',
+      thanks: 'You are welcome — happy to help. Would you like to see prices, or arrange a preview request for your business?',
+      handoff: 'Done — I will hand your conversation to the Ansivo team. Email us at hello@ansivo.pro and a team member will reply.\n(This chat on the site does not send anything automatically — your email reaches us directly.)',
+      mailCta: 'Email hello@ansivo.pro',
+      about: 'Ansivo builds a complete digital presence for service businesses: a website worthy of the name, visibility that puts the business in front of the client, and reception and follow-up that never let anyone slip away.\nA presence that is seen, and trust that gets booked.',
+      team: 'Ans Malek is the founder of Ansivo and leader of its team. A small, specialized team builds every project itself — design, visibility and reception — from the first preview to the moment of launch, with one responsibility and one name that signs off on the result. Ansivo started in December 2026 from Egypt, and we work online with service businesses across the Arab world.',
+      process: 'How we work, in four steps:\n1) Assessment: we understand your business and goal.\n2) Preview: you see a model of what we will build before you pay.\n3) Contract: a written scope, contract and invoice before any deposit.\n4) Launch: we launch the system and follow up with you.',
+      payment: 'You see the preview before you pay. After you approve it, we sign a contract and issue an invoice before any deposit, and payment is 50% upfront and 50% when delivery is ready. All prices are fixed and tax-inclusive, and the displayed price is the same in the contract and invoice with nothing added. The Growth System contract includes a refund within 14 days after delivery, per its terms.',
+      preview: 'Yes — you see the preview before you pay: we prepare a preview tailored to your business so you can see the system and its direction, then decide with full clarity. Type “Request a preview” and we will take your name, the service, and a suitable day and time.',
+      works: 'In the “Our Work” section at https://ansivo.pro there are five interactive models: a dental clinic, real estate, a restaurant, a watch store, and air conditioning. These are trial models that show the experience — not real client names. Try them yourself in Our Work.',
+      launchOffer: 'We have a launch offer for the first two clients: 90% off the Premium Growth System (SAR 139 instead of 1,390, or EGP 2,000 instead of 20,000, tax included) in exchange for their agreement, after delivery, to publish their name and a review of the experience. Acceptance and places are subject to availability, and everything is fixed in the contract before any payment.',
+      tax: 'All our prices are fixed and tax-inclusive. The displayed price is the final price, the same in the contract and invoice, with nothing added.',
+      results: 'We do not promise specific results or sales, and we do not show client names or unverified numbers. What you see in Our Work is trial models, you see a preview of your business before paying, and all terms are fixed in the contract.',
+      duration: 'The delivery timeline is set in the written scope and contract before any payment, depending on the service and the size of the business — we do not give a generic date before the assessment.',
+      contact: 'Reach us at hello@ansivo.pro or through the preview request form at https://ansivo.pro — and type “human” here if you would like a team member to reply.',
+      location: 'We work online with service businesses across the Arab world, with prices in Egyptian pounds and Saudi riyals. Our site is https://ansivo.pro and our email is hello@ansivo.pro.',
+      language: 'Yes, fully in Arabic: content, support and communication in simple, clear Arabic understood across the Arab world, because your audience is Arabic first. This site is also available in English.',
+      whoFor: 'Our services are built for clinics, service companies and stores — every business that depends on clients, bookings and orders, and loses when the client cannot find it or does not know how to reach it.',
+      cancel: 'The AI Receptionist subscription can be cancelled at any time. The other services have no monthly subscription at all, and their terms are fixed in the contract before any payment.',
+      refund: 'The Premium Growth System contract includes a refund within 14 days after delivery, per its terms, and all terms are fixed in the contract and invoice before any deposit.',
+      whatsapp: 'The AI Receptionist is built on your business information and replies to your clients on WhatsApp instantly, in Arabic, around the clock; it takes bookings, records them, and hands complex questions to a human. Type “Request a preview” to arrange a preview of it.',
+      after: 'You receive a system ready to work, with launch support beside you at the start, and follow-up continues until you are sure everything runs as it should. Later, if you wish, you can add the visibility audit or the AI receptionist.',
+      pricesIntro: 'Our prices are fixed and tax-inclusive:',
+      pricesOutro: 'You see the preview before you pay, the contract and invoice come before any deposit, and payment is 50% upfront and 50% when delivery is ready. Type “Request a preview” to start.',
+      servicesIntro: 'Ansivo has three services:',
+      servicesOutro: 'Type any service name for its details, or “Request a preview” to arrange a preview before any payment.',
+      askName: 'With pleasure — let us arrange your preview request. What is your name?',
+      askService: 'Which service would you like the preview for? Available: ',
+      askDay: 'Which day suits you for us to contact you about the preview? (e.g. tomorrow, or Saturday)',
       askTime: 'What time suits you? (e.g. 7 PM)',
       today: 'Today', tomorrow: 'Tomorrow', dayAfter: 'Day after tomorrow',
       am: 'AM', pm: 'PM', noon: 'PM',
-      dayChips: ['Today', 'Tomorrow', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday'],
+      dayChips: ['Today', 'Tomorrow', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
       timeChips: ['10 AM', '12 PM', '5 PM', '7 PM'],
-      ticketTitle: 'Booking request received', trial: 'Trial',
-      fName: 'Name', fService: 'Service', fDay: 'Day', fTime: 'Time',
-      ticketNote: 'The reception team will confirm your appointment by message soon. This is a trial booking inside this page and was not sent anywhere — in the live version the booking lands in the client’s sheet with an instant notification, connected to the business WhatsApp number.',
-      cta: 'Request a free preview for your business'
+      ticketTitle: 'Preview request ready', trial: 'On this site',
+      fName: 'Name', fService: 'Service', fDay: 'Day', fTime: 'Time', fPrice: 'Price',
+      ticketNote: 'We prepared your preview request here in the chat, but it was not sent automatically. Complete it in the preview request form below or email hello@ansivo.pro, and the Ansivo team will contact you on the day and time you chose. The preview comes before any payment, and the contract and invoice before any deposit.',
+      cta: 'Complete the free preview request'
     }
   };
   function lang() { return window.Ansivo && window.Ansivo.lang === 'en' ? 'en' : 'ar'; }
@@ -4433,8 +4479,11 @@ window.Ansivo = (function () {
   function serviceNames() {
     return SERVICES.map(function (s) { return s[lang()]; }).join(lang() === 'en' ? ', ' : '، ');
   }
+  function priceOf(sv) { return lang() === 'en' ? sv.priceEn : sv.priceAr; }
+  function descOf(sv) { return lang() === 'en' ? sv.descEn : sv.descAr; }
 
-  /* --- logic mirrored from receptionist.js --- */
+  /* --- knowledge + booking logic, mirrored from the WhatsApp
+     receptionist (ansivo.config.js) --- */
   function normalize(text) {
     return String(text || '')
       .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
@@ -4448,8 +4497,8 @@ window.Ansivo = (function () {
     var n = normalize(text), out = {}, i, j;
     var nameMatch = text.match(/(?:اسمي|الاسم|أنا|انا)\s+([\u0600-\u06FF]{2,}(?:\s+[\u0600-\u06FF]{2,})?)/) ||
       text.match(/(?:my name is|i am|i'm|name is)\s+([A-Za-z]{2,}(?:\s+[A-Za-z]{2,})?)/i);
-    if (nameMatch && !/^(عايز|عاوز|ابغي|أبغي|اريد|أريد|محتاج|booking|looking|interested|here)/i.test(nameMatch[1])) {
-      out.name = nameMatch[1].trim();
+    if (nameMatch && !/^(عايز|عاوز|ابغي|أبغي|اريد|أريد|محتاج|booking|looking|interested|here|requesting)/i.test(nameMatch[1])) {
+      out.name = nameMatch[1].trim().replace(/[،,.]+$/, '');
     }
     var best = null, bestLen = 0;
     SERVICES.forEach(function (s) {
@@ -4510,55 +4559,103 @@ window.Ansivo = (function () {
     var s = S();
     return time.h + ':' + time.m + (time.ap ? ' ' + s[time.ap] : '');
   }
-  var HANDOFF = ['موظف', 'بشري', 'انسان', 'إنسان', 'مسؤول', 'مسئول', 'خدمة العملاء',
-    'اكلم حد', 'أكلم حد', 'human', 'real person', 'talk to someone', 'agent'];
+  /* «موظف» hands off — but «موظف الاستقبال الذكي» is a service name,
+     so the handoff words only count outside that phrase. */
+  function wantsHandoff(n) {
+    if (n.indexOf('الاستقبال الذكي') !== -1 && !/(اكلم|اتكلم|كلم|talk|speak)/.test(n)) return false;
+    return /(^|\s)(موظف|بشري|انسان|مسؤول|مسئول)(\s|$|،|\.)/.test(n) ||
+      /(خدمه العملاء|اكلم حد|اتكلم مع حد|عايز موظف|ابغي موظف|اريد موظف|human|real person|talk to someone|speak to someone)/.test(n);
+  }
   function handleMessage(text) {
-    var n = normalize(text), s = S(), i;
-    for (i = 0; i < HANDOFF.length; i++) {
-      if (n.indexOf(normalize(HANDOFF[i])) !== -1) {
-        session.booking = {}; session.inBooking = false;
-        return { reply: s.handoff, cta: true };
-      }
+    var n = normalize(text), s = S();
+    if (wantsHandoff(n)) {
+      session.booking = {}; session.inBooking = false;
+      return { reply: s.handoff, cta: 'mail' };
     }
     var awaitingBefore = awaitingField();
     var found = extractBooking(text, awaitingBefore);
-    var bookingVerb = /(حجز|احجز|book|reserve|appointment)/.test(n);
+    var bookingVerb = /(اطلب معاينه|طلب معاينه|عايز معاينه|ابغي معاينه|ابغى معاينه|اريد معاينه|احجز معاينه|حجز معاينه|^معاينه$|^preview$|request a preview|request preview|book a preview|preview request)/.test(n);
+    var wantsVerb = /(عايز|عاوز|ابغي|ابغى|اريد|محتاج|want|need|interested)/.test(n);
     var priceIntent = /(سعر|اسعار|بكام|(^|\s)كم(\s|$)|price|cost|how much)/.test(n);
-    var faqReply = null;
-    if (priceIntent) {
-      faqReply = found.service
-        ? serviceById(found.service)[lang()] + ': ' +
-          (lang() === 'en' ? serviceById(found.service).priceEn : serviceById(found.service).priceAr)
-        : SERVICES.map(function (sv) {
-            return sv[lang()] + ': ' + (lang() === 'en' ? sv.priceEn : sv.priceAr);
-          }).join('\n');
-    } else if (/(خدمات|تخصصات|اقسام|services)/.test(n)) {
-      faqReply = s.servicesIntro + serviceNames() + s.servicesOutro;
-    } else if (/(مواعيد|دوام|تفتح|تقفل|ساعات العمل|hours|when.*open|opening)/.test(n)) {
-      faqReply = s.hours;
-    } else if (/(عنوان|مكان|وين|فين|موقع|address|where|location)/.test(n)) {
-      faqReply = s.address;
-    } else if (/(تامين|تأمين|insurance)/.test(n)) {
-      faqReply = s.insurance;
-    } else if (/(موقف|مواقف|باركنج|parking)/.test(n)) {
-      faqReply = s.parking;
-    }
     var fillsAwaiting = awaitingBefore && found[awaitingBefore];
+
+    /* The launch offer is mentioned only when a discount is asked for. */
+    if (/(خصم|عرض|اول عميل|أول عميل|سعر خاص|discount|special offer|any offer|deal)/.test(n) && !fillsAwaiting) {
+      var offer = s.launchOffer;
+      if (session.inBooking && awaitingBefore) offer += '\n\n' + askFor(awaitingBefore);
+      return { reply: offer };
+    }
+    if (/^(السلام عليكم|مرحبا|مرحبًا|هلا|اهلا|أهلا|hello|hi|hey)[\s!.،]*$/.test(n) && !session.inBooking) {
+      return { reply: s.greeting };
+    }
+
+    var faqReply = null;
+    if (/(ضريبه|tax)/.test(n)) {
+      faqReply = s.tax + (found.service ? '\n' + serviceById(found.service)[lang()] + ': ' + priceOf(serviceById(found.service)) : '');
+    } else if (/(استرداد|استرجاع|refund|money back)/.test(n)) {
+      faqReply = s.refund;
+    } else if (/(الغاء|إلغاء|cancel)/.test(n)) {
+      faqReply = s.cancel;
+    } else if (/(معاينه.*قبل|قبل.*دفع|اشوف.*قبل|هل.*معاينه|فيه معاينه|في معاينه|يوجد معاينه|preview before|before.*pay|see.*before)/.test(n)) {
+      faqReply = s.preview;
+    } else if (/(دفع|ادفع|مقدم|عقد|فاتوره|تقسيط|payment|deposit|contract|invoice|installment|pay)/.test(n)) {
+      faqReply = s.payment;
+    } else if (/(خطوات|طريقه العمل|كيف تشتغلون|ازاي بتشتغلوا|كيف تعملون|العمليه|process|how do you work|steps)/.test(n)) {
+      faqReply = s.process;
+    } else if (/(اعمالكم|اعمالنا|نماذج|امثله|سابقه اعمال|ديمو|portfolio|examples|previous work|demos|your work)/.test(n)) {
+      faqReply = s.works;
+    } else if (/(عملائكم|عندكم عملاء|مين عملاء|نتائج|مبيعات|ضمان|تضمنوا|تضمن|ريفيو|تقييمات|clients|results|guarantee|reviews|sales)/.test(n)) {
+      faqReply = s.results;
+    } else if (/(مده التنفيذ|مده|كم يوم|امتى التسليم|متى التسليم|وقت التنفيذ|how long|timeline|delivery time)/.test(n)) {
+      faqReply = s.duration;
+    } else if (/(بعد التسليم|بعد ما تخلصوا|دعم|متابعه بعد|after delivery|support)/.test(n)) {
+      faqReply = s.after;
+    } else if (/(المؤسس|مؤسس|صاحب الشركه|الفريق|مين بيشتغل|مين بينفذ|ans malek|founder|your team|who.*behind)/.test(n)) {
+      faqReply = s.team;
+    } else if (priceIntent) {
+      var priceService = found.service || session.booking.service;
+      faqReply = priceService
+        ? serviceById(priceService)[lang()] + ': ' + priceOf(serviceById(priceService)) +
+          '\n' + descOf(serviceById(priceService)) + '\n' + s.pricesOutro
+        : s.pricesIntro + '\n' + SERVICES.map(function (sv) {
+            return '• ' + sv[lang()] + ': ' + priceOf(sv);
+          }).join('\n') + '\n' + s.pricesOutro;
+    } else if (/(خدماتكم|الخدمات|ايه الخدمات|ماذا تقدمون|services|what do you offer|what do you do)/.test(n)) {
+      faqReply = s.servicesIntro + '\n' + SERVICES.map(function (sv) {
+        return '• ' + sv[lang()] + ' — ' + descOf(sv) + '\n' + priceOf(sv);
+      }).join('\n') + '\n' + s.servicesOutro;
+    } else if (/(واتساب|whatsapp)/.test(n) && !bookingVerb) {
+      faqReply = s.whatsapp;
+    } else if (/(ايميل|بريد|تواصل|اتصل|رقمكم|email|contact|phone)/.test(n)) {
+      faqReply = s.contact;
+    } else if (/(مكانكم|مقركم|عنوانكم|فين انتم|وين انتم|الدوله|where are you|based|location)/.test(n)) {
+      faqReply = s.location;
+    } else if (/(بالعربي|بالعربيه|اللغه|in arabic|in english|language)/.test(n)) {
+      faqReply = s.language;
+    } else if (/(لمن|يناسب مين|انواع الانشطه|عيادات|who is it for|suitable|clinics)/.test(n) && !(wantsVerb && found.service)) {
+      faqReply = s.whoFor;
+    } else if (/(مين انتم|من انتم|مين انتو|عنكم|من نحن|الشركه|انسيفيو|ansivo|about you|who are you)/.test(n) && !(wantsVerb && found.service)) {
+      faqReply = s.about + '\n\n' + s.team;
+    } else if (found.service && !bookingVerb && !(wantsVerb && found.service)) {
+      var sv = serviceById(found.service);
+      faqReply = sv[lang()] + ' — ' + descOf(sv) + '\n' + priceOf(sv) + '\n' + s.pricesOutro;
+    }
     if (faqReply && !bookingVerb && !fillsAwaiting) {
       if (session.inBooking && awaitingBefore) {
         return { reply: faqReply + '\n\n' + askFor(awaitingBefore) };
       }
       return { reply: faqReply };
     }
-    var wantsBooking = bookingVerb ||
-      /(موعد|ابغي|ابغى|عايز|عاوز|اريد)/.test(n) || session.inBooking;
+
+    var wantsBooking = bookingVerb || (wantsVerb && found.service) ||
+      /^(ابدأ|ابدا|start|lets start|let's start)$/.test(n) || session.inBooking;
     if (wantsBooking) {
       session.inBooking = true;
       Object.keys(found).forEach(function (k) { session.booking[k] = found[k]; });
       if (awaitingBefore === 'name' && !session.booking.name) {
         var cleaned = text.replace(/[.!؟?،,]/g, ' ').replace(/\s+/g, ' ').trim();
         if (cleaned.length >= 2 && !/\d/.test(cleaned) &&
-            !/(حجز|احجز|سعر|اسعار|مواعيد|عنوان|book|price|hours)/.test(normalize(cleaned))) {
+            !/(معاينه|سعر|اسعار|خدمات|موظف|preview|price|services|human)/.test(normalize(cleaned))) {
           session.booking.name = cleaned.split(' ').slice(0, 3).join(' ');
         }
       }
@@ -4587,7 +4684,7 @@ window.Ansivo = (function () {
     return m;
   }
   function addTicket(booking) {
-    var s = S();
+    var s = S(), sv = serviceById(booking.service);
     var box = el('div', 'rc-msg bot rc-ticket');
     var head = el('div', 'rc-ticket-head');
     head.appendChild(el('b', null, s.ticketTitle));
@@ -4595,9 +4692,10 @@ window.Ansivo = (function () {
     box.appendChild(head);
     var dl = el('dl');
     [[s.fName, booking.name],
-     [s.fService, serviceById(booking.service)[lang()]],
+     [s.fService, sv[lang()]],
      [s.fDay, dayLabel(booking.day)],
-     [s.fTime, timeLabel(booking.time)]].forEach(function (row) {
+     [s.fTime, timeLabel(booking.time)],
+     [s.fPrice, priceOf(sv)]].forEach(function (row) {
       var r = el('div', 'rc-row');
       r.appendChild(el('dt', null, row[0]));
       r.appendChild(el('dd', null, row[1]));
@@ -4607,7 +4705,7 @@ window.Ansivo = (function () {
     box.appendChild(el('p', 'rc-ticket-note', s.ticketNote));
     var cta = el('button', 'btn', s.cta);
     cta.type = 'button';
-    cta.setAttribute('data-rc-cta', '');
+    cta.setAttribute('data-rc-cta', sv.form);
     box.appendChild(cta);
     els.log.appendChild(box);
     scrollLog();
@@ -4652,7 +4750,12 @@ window.Ansivo = (function () {
         if (result.ticket) addTicket(result.ticket);
         else {
           addMsg('bot', result.reply);
-          if (result.cta) {
+          if (result.cta === 'mail') {
+            var mail = el('a', 'btn rc-inline', S().mailCta);
+            mail.href = 'mailto:hello@ansivo.pro';
+            els.log.appendChild(mail);
+            scrollLog();
+          } else if (result.cta) {
             var cta = el('button', 'btn rc-inline', S().cta);
             cta.type = 'button';
             cta.setAttribute('data-rc-cta', '');
@@ -4727,9 +4830,13 @@ window.Ansivo = (function () {
     panel.addEventListener('click', function (e) {
       var chip = e.target.closest('[data-rc-send]');
       if (chip) { send(chip.getAttribute('data-rc-send')); return; }
-      if (e.target.closest('[data-rc-cta]')) {
+      var ctaBtn = e.target.closest('[data-rc-cta]');
+      if (ctaBtn) {
+        var formId = ctaBtn.getAttribute('data-rc-cta');
         closePanel();
-        var preview = document.querySelector('[data-preview-service="ai_receptionist"]');
+        var preview = (formId &&
+          document.querySelector('[data-preview-service="' + formId + '"]')) ||
+          document.querySelector('[data-preview]');
         if (preview) preview.click();
       }
     });
