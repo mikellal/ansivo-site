@@ -2005,21 +2005,6 @@
     animation:tip-live .9s infinite}
   .rc-msg.bot.rc-typing i:nth-child(2){animation-delay:.18s}
   .rc-msg.bot.rc-typing i:nth-child(3){animation-delay:.36s}
-  .rc-msg.bot.rc-ticket{align-self:stretch;max-width:100%;background:#0a0a0a;color:var(--ink);
-    border:1px solid rgba(232,237,241,.45);border-radius:12px;padding:16px 18px 14px;
-    font-weight:400;white-space:normal}
-  .rc-ticket-head{display:flex;align-items:center;justify-content:space-between;gap:12px;
-    padding-bottom:11px;border-bottom:1px dashed rgba(255,255,255,.28)}
-  .rc-ticket-head b{font-size:16px;font-weight:600;color:#fff}
-  .rc-ticket-tag{flex:0 0 auto;font-size:12px;font-weight:600;color:#000;
-    background:var(--silver-deep);border-radius:20px;padding:1px 11px;line-height:1.8}
-  .rc-ticket dl{margin:6px 0 0}
-  .rc-ticket .rc-row{display:flex;justify-content:space-between;gap:18px;
-    padding:7px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
-  .rc-ticket .rc-row dt{color:var(--muted);flex:0 0 auto}
-  .rc-ticket .rc-row dd{margin:0;font-weight:600;color:#fff;text-align:end}
-  .rc-ticket-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8}
-  .rc-ticket .btn{margin-top:8px;min-height:46px}
   .rc-form{display:flex;align-items:flex-end;gap:10px;padding:12px 18px 16px;
     padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .rc-input{flex:1;min-width:0;min-height:50px;padding:11px 14px;border-radius:8px;
@@ -4308,61 +4293,24 @@ window.Ansivo = (function () {
 })();
 </script>
 <script>
-/* Live receptionist — Ansivo's own reception, on the site itself.
-   Knowledge mirrors ansivo-receptionist/src/ansivo.config.js (the
-   WhatsApp receptionist's single source): brand انسيفيو برو, founder
-   Ans Malek and team, the three services at fixed tax-inclusive
-   EGP/SAR prices, preview before payment, contract + invoice before
-   any deposit (50/50), the four steps, trial works, hello@ansivo.pro.
-   The 90% first-two launch offer is mentioned ONLY when a visitor
-   asks about a discount. Booking here = طلب معاينة (name / service /
-   day / time); the ticket is prepared in-page and labelled as not
-   sent — the visitor completes it in the preview form or by email.
-   «موظف» hands off to the team. No invented clients or results.
-   Panel DOM is built lazily on first open. */
+/* «تحدث معنا» — live model chat. Replies come from the Ansivo model
+   endpoint (POST {messages:[{role,content}...history]}); there is no
+   rule-script fallback brain in the page. The panel UI is built
+   lazily on first open; the conversation history lives in memory
+   for the session only. On any error the visitor sees the
+   endpoint's fallback text when it provides one, otherwise a
+   localized apology with hello@ansivo.pro. */
 (function () {
+  var ENDPOINT = 'https://forgelab-leads.mikellaly1520.workers.dev/ansivo-chat';
   var fab = document.getElementById('rcFab');
   var panel = document.getElementById('rcPanel');
   var backdrop = document.getElementById('rcBackdrop');
   if (!fab || !panel || !backdrop) return;
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var built = false, isOpen = false, lastFocus = null;
   var els = {};
-  var session = { booking: {}, inBooking: false, clarify: null };
+  var history = []; /* [{role:'user'|'assistant', content}] */
   var chain = Promise.resolve();
 
-  var SERVICES = [
-    { id: 'growth', ar: 'نظام النمو المتكامل', en: 'Premium Growth System',
-      form: 'premium_growth_system',
-      priceAr: '20,000 جنيه / 1,390 ريال — ثابت لمرة واحدة وشامل الضريبة',
-      priceEn: 'EGP 20,000 / SAR 1,390 — fixed, one-time, tax included',
-      descAr: 'حضور كامل في منظومة واحدة: موقع أو متجر جاهز، محتوى 30 يومًا جاهز للنشر، ظهور أوضح في البحث والذكاء الاصطناعي، نظام عملاء ومتابعة، مكتبة أدوات الأعمال، ودعم إطلاق — مع معاينة قبل الدفع.',
-      descEn: 'A complete presence in one system: a ready website or store, 30 days of publish-ready content, clearer visibility in search and AI answers, a client follow-up system, the business tools library, and launch support — with a preview before you pay.',
-      aliases: ['نظام النمو', 'النمو المتكامل', 'النمو', 'منظومه', 'موقع', 'صفحه هبوط', 'متجر', 'محتوى', 'سوشيال ميديا', 'نظام عملاء', 'متابعه عملاء', 'crm', 'premium', 'growth system', 'website', 'store', 'content'] },
-    { id: 'audit', ar: 'تدقيق الظهور في الذكاء الاصطناعي', en: 'GEO Audit & Fix',
-      form: 'geo_audit',
-      priceAr: '4,900 جنيه / 340 ريال — ثابت لمرة واحدة وشامل الضريبة',
-      priceEn: 'EGP 4,900 / SAR 340 — fixed, one-time, tax included',
-      descAr: 'نفحص كيف يظهر نشاطك عندما يسأل العملاء أدوات الذكاء الاصطناعي ومحركات البحث، ونوضح الفجوات مع خطة إصلاح بالأولويات، وننفّذ الإصلاحات الأساسية للظهور. يبدأ بفحص مجاني لظهورك الحالي.',
-      descEn: 'We check how your business appears when clients ask AI tools and search engines, show the gaps with a prioritized fix plan, and implement the core visibility fixes. It starts with a free check of your current visibility.',
-      aliases: ['تدقيق الظهور', 'تدقيق', 'ظهور', 'سيو', 'جوجل', 'شات جي بي تي', 'ذكاء اصطناعي', 'خرائط جوجل', 'ترتيب جوجل', 'بحث جوجل', 'geo', 'seo', 'audit', 'visibility', 'chatgpt', 'google'] },
-    { id: 'receptionist', ar: 'موظف الاستقبال الذكي', en: 'AI Receptionist',
-      form: 'ai_receptionist',
-      priceAr: '6,900 جنيه + 990 جنيهًا شهريًا / 480 ريالًا + 69 ريالًا شهريًا — شامل الضريبة',
-      priceEn: 'EGP 6,900 + EGP 990/month / SAR 480 + SAR 69/month — tax included',
-      descAr: 'يرد على عملائك في واتساب فورًا بالعربية على مدار الساعة بمعلومات نشاطك، يستقبل الحجوزات وينظّم الطلبات حتى لا يضيع أحد، ويحوّل الحالات المهمة والأسئلة المعقدة إليك مباشرة. الإلغاء في أي وقت.',
-      descEn: 'Replies to your clients on WhatsApp instantly, in Arabic, around the clock, using your business information; takes bookings and organizes requests so nobody is lost; and hands important cases and complex questions straight to you. Cancel anytime.',
-      aliases: ['الاستقبال الذكي', 'استقبال', 'واتساب', 'رد تلقائي', 'شات بوت', 'رد على عملاء', 'حجوزات واتساب', 'مواعيد واتساب', 'سكرتير', 'receptionist', 'chatbot', 'whatsapp'] }
-  ];
-  var WEEKDAYS = [
-    { id: 'sat', ar: 'السبت', en: 'Saturday', aliases: ['السبت', 'saturday'] },
-    { id: 'sun', ar: 'الأحد', en: 'Sunday', aliases: ['الاحد', 'الأحد', 'sunday'] },
-    { id: 'mon', ar: 'الاثنين', en: 'Monday', aliases: ['الاثنين', 'monday'] },
-    { id: 'tue', ar: 'الثلاثاء', en: 'Tuesday', aliases: ['الثلاثاء', 'tuesday'] },
-    { id: 'wed', ar: 'الأربعاء', en: 'Wednesday', aliases: ['الاربعاء', 'الأربعاء', 'wednesday'] },
-    { id: 'thu', ar: 'الخميس', en: 'Thursday', aliases: ['الخميس', 'thursday'] },
-    { id: 'fri', ar: 'الجمعة', en: 'Friday', aliases: ['الجمعة', 'friday'] }
-  ];
   var STR = {
     ar: {
       title: 'تحدث معنا',
@@ -4370,50 +4318,10 @@ window.Ansivo = (function () {
       note: 'اسألني عن خدمات انسيفيو برو وأسعارها وطريقة عملها، أو اطلب معاينة لنشاطك قبل أي دفع.',
       close: 'إغلاق المحادثة',
       placeholder: 'اكتب رسالتك… مثال: كم سعر نظام النمو؟',
-      placeholderName: 'اكتب اسمك الكريم…',
       send: 'إرسال', inputLabel: 'رسالتك',
-      greeting: 'أهلًا بك في انسيفيو برو — حضورٌ يُرى… وثقةٌ تُحجز.\nأقدر أعرّفك بخدماتنا وأسعارنا الثابتة شاملة الضريبة وطريقة عملنا، وأرتّب لك طلب معاينة قبل أي دفع.\nاكتب «اطلب معاينة» للبدء، أو «موظف» ليتواصل معك أحد الفريق.',
-      help: 'أهلًا بك في انسيفيو برو. أقدر أساعدك في: الخدمات، الأسعار، طريقة العمل، المعاينة قبل الدفع، وأعمالنا.\nاكتب «اطلب معاينة» لترتيب معاينة لنشاطك، أو «موظف» ليتواصل معك أحد الفريق، أو راسلنا على hello@ansivo.pro.',
-      thanks: 'عفوًا، سعيد بخدمتك. هل تريد معرفة الأسعار، أم ترتيب طلب معاينة لنشاطك؟',
-      handoff: 'تمام، سأحوّل محادثتك إلى فريق انسيفيو برو. راسلنا على hello@ansivo.pro وسيرد عليك أحد الفريق.\n(هذه المحادثة على الموقع لا تُرسل شيئًا تلقائيًا — بريدك يصلنا مباشرة.)',
-      mailCta: 'راسلنا على hello@ansivo.pro',
-      about: 'انسيفيو برو (Ansivo) تبني للأنشطة الخدمية حضورًا رقميًا كاملًا: موقع يليق بالاسم، ظهور يضع النشاط أمام العميل، واستقبال ومتابعة لا يتركان أحدًا يضيع.\nحضورٌ يُرى… وثقةٌ تُحجز.',
-      team: 'Ans Malek هو مؤسس انسيفيو برو وقائد فريقها. فريق صغير متخصص يبني كل مشروع بنفسه — تصميمًا وظهورًا واستقبالًا — من أول معاينة حتى لحظة الإطلاق، بمسؤولية واحدة واسم واحد يوقّع على النتيجة. بدأت Ansivo في ديسمبر 2026 من مصر، ونعمل أونلاين مع الأنشطة الخدمية في العالم العربي.',
-      process: 'طريقة عملنا أربع خطوات:\n1) التقييم: نفهم نشاطك وهدفك.\n2) المعاينة: ترى نموذجًا لما سنبنيه قبل أن تدفع.\n3) التعاقد: نطاق مكتوب وعقد وفاتورة قبل أي مقدم.\n4) الإطلاق: نطلق النظام ونتابع معك.',
-      payment: 'ترى المعاينة قبل أن تدفع. وبعد اعتمادها نوقّع عقدًا ونصدر فاتورة قبل أي مقدم، والدفع 50% مقدمًا و50% عند جاهزية التسليم. كل الأسعار ثابتة وشاملة الضريبة، والسعر المعروض هو نفسه في العقد والفاتورة بلا أي مبلغ إضافي. ويشمل عقد نظام النمو استردادًا خلال 14 يومًا بعد التسليم وفق بنوده.',
-      preview: 'نعم، ترى المعاينة قبل أن تدفع: نجهّز لك معاينة مخصصة لنشاطك ترى فيها شكل المنظومة واتجاهها، ثم تقرر بكل وضوح. اكتب «اطلب معاينة» وسنأخذ اسمك والخدمة واليوم والوقت المناسبين.',
-      works: 'في قسم «أعمالنا» على موقعنا https://ansivo.pro خمسة نماذج تفاعلية: عيادة أسنان، عقارات، مطعم، متجر ساعات، وتكييف. هذه نماذج تجريبية توضح شكل التجربة، وليست أسماء عملاء حقيقيين. جرّبها بنفسك من قسم أعمالنا.',
-      launchOffer: 'عندنا عرض إطلاق لأول عميلين: خصم 90% على نظام النمو المتكامل (139 ريالًا بدل 1,390، أو 2,000 جنيه بدل 20,000، شامل الضريبة) مقابل موافقتهما بعد التسليم على نشر الاسم وريفيو عن التجربة. القبول والأماكن حسب التوفر، ويُثبَّت كل شيء في العقد قبل أي دفع.',
-      tax: 'كل أسعارنا ثابتة وشاملة الضريبة. السعر المعروض هو السعر النهائي نفسه في العقد والفاتورة، بلا أي مبلغ إضافي.',
-      results: 'لا نعد بنتائج أو مبيعات محددة، ولا نعرض أسماء عملاء أو أرقامًا غير موثقة. ما تراه في «أعمالنا» نماذج تجريبية، وترى معاينة نشاطك قبل الدفع، وتُثبَّت الشروط كلها في العقد.',
-      duration: 'مدة التنفيذ تُحدَّد في النطاق المكتوب والعقد قبل أي دفع، حسب الخدمة وحجم النشاط — لا نعطي موعدًا عامًا قبل التقييم.',
-      contact: 'تواصل معنا على hello@ansivo.pro أو من نموذج طلب المعاينة على https://ansivo.pro — واكتب «موظف» هنا إن أردت أن يرد عليك أحد الفريق.',
-      location: 'نعمل أونلاين مع الأنشطة الخدمية في العالم العربي، والأسعار بالجنيه المصري والريال السعودي. موقعنا https://ansivo.pro وبريدنا hello@ansivo.pro.',
-      language: 'نعم، بالعربية بالكامل: المحتوى والدعم والتواصل بالعربية الفصيحة البسيطة المفهومة في كل الدول العربية، لأن جمهورك عربي أولًا. وهذا الموقع متاح بالإنجليزية أيضًا.',
-      whoFor: 'خدماتنا مصممة للعيادات وشركات الخدمات والمتاجر — كل نشاط يعتمد على العميل والحجز والطلب، ويخسر حين لا يجده العميل أو لا يعرف كيف يصل إليه.',
-      cancel: 'اشتراك موظف الاستقبال الذكي يمكن إلغاؤه في أي وقت. وباقي الخدمات بلا اشتراك شهري أصلًا، وشروطها مثبّتة في العقد قبل أي دفع.',
-      refund: 'يشمل عقد نظام النمو المتكامل استردادًا خلال 14 يومًا بعد التسليم وفق بنوده، وتُثبَّت الشروط كلها في العقد والفاتورة قبل أي مقدم.',
-      whatsapp: 'موظف الاستقبال الذكي يُبنى على معلومات نشاطك ويرد على عملائك في واتساب فورًا بالعربية على مدار الساعة، يستقبل الحجوزات ويسجّلها، ويحوّل الأسئلة المعقدة إلى موظف بشري. اكتب «اطلب معاينة» لترتيب معاينة له.',
-      after: 'تستلم منظومة جاهزة للعمل مع دعم إطلاق يرافقك في البداية، وتبقى المتابعة قائمة حتى تتأكد أن كل شيء يعمل كما يجب. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.',
-      pricesIntro: 'أسعارنا ثابتة وشاملة الضريبة:',
-      pricesOutro: 'ترى المعاينة قبل أن تدفع، والعقد والفاتورة قبل أي مقدم، والدفع 50% مقدمًا و50% عند جاهزية التسليم. اكتب «اطلب معاينة» للبدء.',
-      servicesIntro: 'خدمات انسيفيو برو ثلاث:',
-      servicesOutro: 'اكتب اسم أي خدمة لتفاصيلها، أو «اطلب معاينة» لترتيب معاينة قبل أي دفع.',
-      askName: 'بكل سرور، نرتّب طلب معاينتك. ما الاسم الكريم؟',
-      askService: 'لأي خدمة تريد المعاينة؟ المتاح: ',
-      askDay: 'أي يوم يناسبك للتواصل حول المعاينة؟ (مثال: غدًا، أو السبت)',
-      askTime: 'أي ساعة تناسبك؟ (مثال: ٧ مساءً)',
-      today: 'اليوم', tomorrow: 'غدًا', dayAfter: 'بعد غد',
-      am: 'صباحًا', pm: 'مساءً', noon: 'ظهرًا',
-      clarifyNeed: 'أهلًا بك، يسعدنا نساعدك. عشان أرشّح لك الأنسب، هدفك الأقرب لأي واحد؟\n• موقع وحجوزات ومتابعة عملاء\n• ظهور أوضح في جوجل والذكاء الاصطناعي\n• رد واتساب فوري وحجز مواعيد\nاكتب اللي يناسبك بكلماتك، ونرتّب لك معاينة قبل أي دفع.',
-      clarifyBookings: 'تمام، الحجوزات هدف مهم. تقصد حجوزات من موقعك، ولا رد وحجز مواعيد على واتساب؟ اكتب اللي تقصده، ونرتّب لك معاينة قبل أي دفع.',
-      problemReception: 'دي بالضبط المشكلة اللي بيحلّها موظف الاستقبال الذكي: رد فوري على واتساب بالعربية على مدار الساعة، وحجز وتنظيم للطلبات حتى لا يضيع أحد. اكتب «اطلب معاينة» ونرتّبها لك قبل أي دفع.',
-      problemVisibility: 'لو العميل مش بيلاقيك، فالبداية من الظهور: تدقيق الظهور في الذكاء الاصطناعي يفحص حضورك في جوجل وأدوات الذكاء الاصطناعي ويصلح الفجوات الأساسية. اكتب «اطلب معاينة» ونبدأ بفحص مجاني لظهورك الحالي.',
-      problemSite: 'نظام النمو المتكامل بيجمع لك موقعًا أو متجرًا جاهزًا ومحتوى 30 يومًا ونظام عملاء ومتابعة في منظومة واحدة، مع معاينة قبل الدفع. اكتب «اطلب معاينة» ونرتّبها لنشاطك.',
-      ticketTitle: 'طلب معاينة جاهز', trial: 'على الموقع',
-      fName: 'الاسم', fService: 'الخدمة', fDay: 'اليوم', fTime: 'الساعة', fPrice: 'السعر',
-      ticketNote: 'جهّزنا طلب معاينتك هنا داخل المحادثة، لكنه لم يُرسل تلقائيًا. أكمله من نموذج طلب المعاينة بالأسفل أو راسلنا على hello@ansivo.pro، وسيتواصل معك فريق انسيفيو برو في اليوم والوقت اللذين اخترتهما. المعاينة قبل أي دفع، والعقد والفاتورة قبل أي مقدم.',
-      cta: 'أكمل طلب المعاينة المجانية'
+      greeting: 'أهلًا بك في انسيفيو برو — حضورٌ يُرى… وثقةٌ تُحجز.\nاحكِ لي عن نشاطك وهدفك، أو اسألني عن خدماتنا وأسعارنا وطريقة عملنا، وسأرتّب معك معاينة قبل أي دفع.',
+      fallback: 'عذرًا، تعذّر الرد الآن. جرّب مرة أخرى بعد لحظات، أو راسلنا على hello@ansivo.pro وسيرد عليك أحد الفريق.',
+      mailCta: 'راسلنا على hello@ansivo.pro'
     },
     en: {
       title: 'Talk to us',
@@ -4421,375 +4329,68 @@ window.Ansivo = (function () {
       note: 'Ask me about Ansivo services, prices and how we work, or request a preview for your business before any payment.',
       close: 'Close the chat',
       placeholder: 'Type your message… e.g. How much is the Growth System?',
-      placeholderName: 'Type your name…',
       send: 'Send', inputLabel: 'Your message',
-      greeting: 'Welcome to Ansivo — a presence that is seen, and trust that gets booked.\nI can walk you through our services, our fixed tax-inclusive prices and how we work, and arrange a preview request before any payment.\nType “Request a preview” to start, or “human” to reach our team.',
-      help: 'Welcome to Ansivo. I can help with: services, prices, how we work, the preview before payment, and our work.\nType “Request a preview” to arrange a preview for your business, “human” to reach our team, or email hello@ansivo.pro.',
-      thanks: 'You are welcome — happy to help. Would you like to see prices, or arrange a preview request for your business?',
-      handoff: 'Done — I will hand your conversation to the Ansivo team. Email us at hello@ansivo.pro and a team member will reply.\n(This chat on the site does not send anything automatically — your email reaches us directly.)',
-      mailCta: 'Email hello@ansivo.pro',
-      about: 'Ansivo builds a complete digital presence for service businesses: a website worthy of the name, visibility that puts the business in front of the client, and reception and follow-up that never let anyone slip away.\nA presence that is seen, and trust that gets booked.',
-      team: 'Ans Malek is the founder of Ansivo and leader of its team. A small, specialized team builds every project itself — design, visibility and reception — from the first preview to the moment of launch, with one responsibility and one name that signs off on the result. Ansivo started in December 2026 from Egypt, and we work online with service businesses across the Arab world.',
-      process: 'How we work, in four steps:\n1) Assessment: we understand your business and goal.\n2) Preview: you see a model of what we will build before you pay.\n3) Contract: a written scope, contract and invoice before any deposit.\n4) Launch: we launch the system and follow up with you.',
-      payment: 'You see the preview before you pay. After you approve it, we sign a contract and issue an invoice before any deposit, and payment is 50% upfront and 50% when delivery is ready. All prices are fixed and tax-inclusive, and the displayed price is the same in the contract and invoice with nothing added. The Growth System contract includes a refund within 14 days after delivery, per its terms.',
-      preview: 'Yes — you see the preview before you pay: we prepare a preview tailored to your business so you can see the system and its direction, then decide with full clarity. Type “Request a preview” and we will take your name, the service, and a suitable day and time.',
-      works: 'In the “Our Work” section at https://ansivo.pro there are five interactive models: a dental clinic, real estate, a restaurant, a watch store, and air conditioning. These are trial models that show the experience — not real client names. Try them yourself in Our Work.',
-      launchOffer: 'We have a launch offer for the first two clients: 90% off the Premium Growth System (SAR 139 instead of 1,390, or EGP 2,000 instead of 20,000, tax included) in exchange for their agreement, after delivery, to publish their name and a review of the experience. Acceptance and places are subject to availability, and everything is fixed in the contract before any payment.',
-      tax: 'All our prices are fixed and tax-inclusive. The displayed price is the final price, the same in the contract and invoice, with nothing added.',
-      results: 'We do not promise specific results or sales, and we do not show client names or unverified numbers. What you see in Our Work is trial models, you see a preview of your business before paying, and all terms are fixed in the contract.',
-      duration: 'The delivery timeline is set in the written scope and contract before any payment, depending on the service and the size of the business — we do not give a generic date before the assessment.',
-      contact: 'Reach us at hello@ansivo.pro or through the preview request form at https://ansivo.pro — and type “human” here if you would like a team member to reply.',
-      location: 'We work online with service businesses across the Arab world, with prices in Egyptian pounds and Saudi riyals. Our site is https://ansivo.pro and our email is hello@ansivo.pro.',
-      language: 'Yes, fully in Arabic: content, support and communication in simple, clear Arabic understood across the Arab world, because your audience is Arabic first. This site is also available in English.',
-      whoFor: 'Our services are built for clinics, service companies and stores — every business that depends on clients, bookings and orders, and loses when the client cannot find it or does not know how to reach it.',
-      cancel: 'The AI Receptionist subscription can be cancelled at any time. The other services have no monthly subscription at all, and their terms are fixed in the contract before any payment.',
-      refund: 'The Premium Growth System contract includes a refund within 14 days after delivery, per its terms, and all terms are fixed in the contract and invoice before any deposit.',
-      whatsapp: 'The AI Receptionist is built on your business information and replies to your clients on WhatsApp instantly, in Arabic, around the clock; it takes bookings, records them, and hands complex questions to a human. Type “Request a preview” to arrange a preview of it.',
-      after: 'You receive a system ready to work, with launch support beside you at the start, and follow-up continues until you are sure everything runs as it should. Later, if you wish, you can add the visibility audit or the AI receptionist.',
-      pricesIntro: 'Our prices are fixed and tax-inclusive:',
-      pricesOutro: 'You see the preview before you pay, the contract and invoice come before any deposit, and payment is 50% upfront and 50% when delivery is ready. Type “Request a preview” to start.',
-      servicesIntro: 'Ansivo has three services:',
-      servicesOutro: 'Type any service name for its details, or “Request a preview” to arrange a preview before any payment.',
-      askName: 'With pleasure — let us arrange your preview request. What is your name?',
-      askService: 'Which service would you like the preview for? Available: ',
-      askDay: 'Which day suits you for us to contact you about the preview? (e.g. tomorrow, or Saturday)',
-      askTime: 'What time suits you? (e.g. 7 PM)',
-      today: 'Today', tomorrow: 'Tomorrow', dayAfter: 'Day after tomorrow',
-      am: 'AM', pm: 'PM', noon: 'PM',
-      clarifyNeed: 'Welcome — happy to help. So I can point you to the right fit, which goal is closest?\n• A website with bookings and client follow-up\n• Clearer visibility on Google and in AI answers\n• Instant WhatsApp replies and appointment booking\nType whichever fits, in your own words, and we will arrange a preview before any payment.',
-      clarifyBookings: 'Bookings are a great goal. Do you mean bookings through your website, or replies and appointment booking on WhatsApp? Type which one you mean, and we will arrange a preview before any payment.',
-      problemReception: 'That is exactly what the AI Receptionist solves: instant Arabic replies on WhatsApp around the clock, with bookings and requests organized so nobody is lost. Type “Request a preview” and we will arrange it before any payment.',
-      problemVisibility: 'If clients cannot find you, visibility is the place to start: the GEO Audit & Fix checks your presence on Google and in AI answers and fixes the core gaps. Type “Request a preview” and we will start with a free check of your current visibility.',
-      problemSite: 'The Premium Growth System brings you a ready website or store, 30 days of content, and a client follow-up system in one system, with a preview before you pay. Type “Request a preview” and we will arrange it for your business.',
-      ticketTitle: 'Preview request ready', trial: 'On this site',
-      fName: 'Name', fService: 'Service', fDay: 'Day', fTime: 'Time', fPrice: 'Price',
-      ticketNote: 'We prepared your preview request here in the chat, but it was not sent automatically. Complete it in the preview request form below or email hello@ansivo.pro, and the Ansivo team will contact you on the day and time you chose. The preview comes before any payment, and the contract and invoice before any deposit.',
-      cta: 'Complete the free preview request'
+      greeting: 'Welcome to Ansivo — a presence that is seen, and trust that gets booked.\nTell me about your business and your goal, or ask me about our services, prices and how we work, and I will arrange a preview before any payment.',
+      fallback: 'Sorry, I could not reply just now. Please try again in a moment, or email hello@ansivo.pro and a team member will reply.',
+      mailCta: 'Email hello@ansivo.pro'
     }
   };
   function lang() { return window.Ansivo && window.Ansivo.lang === 'en' ? 'en' : 'ar'; }
   function S() { return STR[lang()]; }
-  function serviceById(id) {
-    for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].id === id) return SERVICES[i];
-    return null;
-  }
-  function serviceNames() {
-    return SERVICES.map(function (s) { return s[lang()]; }).join(lang() === 'en' ? ', ' : '، ');
-  }
-  function priceOf(sv) { return lang() === 'en' ? sv.priceEn : sv.priceAr; }
-  function descOf(sv) { return lang() === 'en' ? sv.descEn : sv.descAr; }
 
-  /* --- knowledge + booking logic, mirrored from the WhatsApp
-     receptionist (ansivo.config.js) --- */
-  /* Deep NLU, client-side: Arabic letters/diacritics/numbers are
-     normalized, Egyptian/Saudi dialect and mixed English are mapped
-     to canonical words, and near-miss spellings are corrected by
-     fuzzy token matching — so messy free typing still lands on the
-     right intent. Nothing here invents facts; replies come from the
-     knowledge strings above. */
-  function normalize(text) {
-    var n = String(text || '')
-      .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
-      .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
-      .replace(/[ً-ٰٟـ]/g, '')
-      .replace(/[إأآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
-      .replace(/ى/g, 'ي').replace(/ة/g, 'ه')
-      .toLowerCase()
-      .replace(/[؟?!.،,؛;:()«»"'“”]/g, ' ')
-      .replace(/(.)\1{2,}/g, '$1')
-      .replace(/\s+/g, ' ').trim();
-    /* dialect + synonyms -> canonical */
-    n = n
-      .replace(/شات\s*جي\s*بي\s*تي|تشات\s*جي\s*بي\s*تي|جي\s*بي\s*تي|chat\s*gpt|chatgpt/g, 'شات جي بي تي')
-      .replace(/واتس\s*اب|وتساب|واتساب|whats\s*app|whatsapp/g, 'واتساب')
-      .replace(/ويب\s*سايت|ويبسايت|سايت|website|web\s*site|landing\s*page|لاندنج/g, 'موقع')
-      .replace(/قوقل|google/g, 'جوجل').replace(/\bseo\b/g, 'سيو')
-      .replace(/\bbookings?\b/g, 'حجوزات').replace(/\bpreview\b/g, 'معاينه')
-      .replace(/\bservices?\b/g, 'خدمات').replace(/\bdiscount\b/g, 'خصم')
-      .replace(/how\s*much|\bprice\b|\bcost\b/g, 'سعر')
-      .replace(/زباين|زبائن|\bclients?\b/g, 'عملاء')
-      .replace(/عاوز|ابغى|ابغي|ابي|ودي|نفسي|محتاج|احتاج|يلزمني|\bwant\b|\bneed\b/g, 'عايز')
-      .replace(/ازاي|شلون|كيفاش/g, 'كيف').replace(/امتى/g, 'متى')
-      .replace(/فين|وين/g, 'وين').replace(/ليش/g, 'ليه')
-      .replace(/ايش|وش|شنو|شو/g, 'ايه')
-      .replace(/النهارده/g, 'اليوم').replace(/بكره|باجر/g, 'غدا')
-      .replace(/سعركم|اسعاركم|التكلفه|تكلفه|الثمن|بكم|بكام|قديش|شقد/g, 'سعر')
-      .replace(/(^|\s)كام(\s|$)/g, '$1سعر$2')
-      .replace(/تخفيض|تنزيلات/g, 'خصم')
-      .replace(/\s+/g, ' ').trim();
-    return n;
-  }
-  var KEYWORDS = ['سعر','اسعار','خدمات','معاينه','موقع','متجر','محتوى','ظهور','جوجل','واتساب',
-    'حجوزات','حجز','مواعيد','استقبال','خصم','عرض','دفع','عقد','فاتوره','مقدم','ضريبه',
-    'استرداد','الغاء','اعمال','نماذج','نتائج','ضمان','مده','تنفيذ','تسليم','دعم','متابعه',
-    'مؤسس','فريق','تواصل','ايميل','عنوان','عياده','عيادات','عملاء','تسويق','مبيعات','موظف'];
-  function editDist(a, b) {
-    var i, j, prev = [], cur = [];
-    for (j = 0; j <= b.length; j++) prev[j] = j;
-    for (i = 1; i <= a.length; i++) {
-      cur[0] = i;
-      for (j = 1; j <= b.length; j++) {
-        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
-          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  /* --- model endpoint --- */
+  function pickText(data, keys) {
+    if (!data || typeof data !== 'object') return '';
+    for (var i = 0; i < keys.length; i++) {
+      var v = data[keys[i]];
+      if (typeof v === 'string' && v.trim()) return v.trim();
+      if (v && typeof v === 'object' && typeof v.content === 'string' && v.content.trim()) {
+        return v.content.trim();
       }
-      var tmp = prev; prev = cur; cur = tmp;
     }
-    return prev[b.length];
-  }
-  function correctTypos(n) {
-    return n.split(' ').map(function (tok) {
-      if (tok.length < 4 || /^\d+$/.test(tok)) return tok;
-      var prefix = '', core = tok;
-      if (core.indexOf('ال') === 0 && core.length > 5) { prefix = 'ال'; core = core.slice(2); }
-      if (KEYWORDS.indexOf(core) !== -1) return tok;
-      var stem = core.replace(/(كو|كم|نا)$/, '');
-      if (stem !== core && KEYWORDS.indexOf(stem) !== -1) return prefix + stem;
-      var best = null, bestD = 99;
-      KEYWORDS.forEach(function (k) {
-        if (Math.abs(k.length - core.length) > 2) return;
-        var d = editDist(core, k);
-        if (d < bestD) { bestD = d; best = k; }
-      });
-      var limit = core.length >= 8 ? 2 : 1;
-      return (best && bestD <= limit) ? prefix + best : tok;
-    }).join(' ');
-  }
-  function understood(text) { return correctTypos(normalize(text)); }
-  function extractBooking(text, awaiting) {
-    var n = understood(text), out = {}, i, j;
-    var nameMatch = text.match(/(?:اسمي|الاسم|أنا|انا)\s+([\u0600-\u06FF]{2,}(?:\s+[\u0600-\u06FF]{2,})?)/) ||
-      text.match(/(?:my name is|i am|i'm|name is)\s+([A-Za-z]{2,}(?:\s+[A-Za-z]{2,})?)/i);
-    if (nameMatch && !/^(عايز|عاوز|ابغي|أبغي|اريد|أريد|محتاج|booking|looking|interested|here|requesting)/i.test(nameMatch[1])) {
-      out.name = nameMatch[1].trim().replace(/[،,.]+$/, '')
-        .replace(/\s+(من|في|عند|صاحب|مدير)$/, '');
+    if (Array.isArray(data.choices) && data.choices[0]) {
+      var c = data.choices[0];
+      if (c.message && typeof c.message.content === 'string' && c.message.content.trim()) {
+        return c.message.content.trim();
+      }
+      if (typeof c.text === 'string' && c.text.trim()) return c.text.trim();
     }
-    var best = null, bestLen = 0;
-    SERVICES.forEach(function (s) {
-      s.aliases.forEach(function (a) {
-        var na = normalize(a);
-        if (n.indexOf(na) !== -1 && na.length > bestLen) { best = s; bestLen = na.length; }
+    if (data.data && typeof data.data === 'object') return pickText(data.data, keys);
+    return '';
+  }
+  function looksHuman(text) {
+    /* A server fallback sentence, not a bare error code. */
+    return !!text && (/\s/.test(text) || /[\u0600-\u06FF]/.test(text));
+  }
+  function askModel() {
+    var controller = ('AbortController' in window) ? new AbortController() : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, 60000) : null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ messages: history.slice(-30) })
+    };
+    if (controller) opts.signal = controller.signal;
+    return fetch(ENDPOINT, opts).then(function (res) {
+      return res.text().then(function (raw) {
+        var data = null;
+        try { data = JSON.parse(raw); } catch (e) { /* plain-text body */ }
+        if (res.ok) {
+          var reply = pickText(data, ['reply', 'message', 'content', 'text', 'response', 'answer']) ||
+            (data ? '' : raw.trim());
+          if (reply) return { ok: true, text: reply };
+        }
+        var fb = pickText(data, ['fallback', 'fallbackReply', 'errorReply', 'reply', 'message']);
+        if (!fb && data && typeof data.error === 'string' && looksHuman(data.error)) fb = data.error.trim();
+        if (!fb && !data && looksHuman(raw.trim())) fb = raw.trim();
+        return { ok: false, text: fb || S().fallback };
       });
+    }).catch(function () {
+      return { ok: false, text: S().fallback };
+    }).then(function (result) {
+      if (timer) clearTimeout(timer);
+      return result;
     });
-    if (best) out.service = best.id;
-    if (/(بعد غدا|بعد غد|day after tomorrow)/.test(n)) out.day = 'dayAfter';
-    else if (/(غدا|باكر|tomorrow)/.test(n)) out.day = 'tomorrow';
-    else if (/(اليوم|النهارده|النهاردة|today)/.test(n)) out.day = 'today';
-    else {
-      for (i = 0; i < WEEKDAYS.length; i++) {
-        for (j = 0; j < WEEKDAYS[i].aliases.length; j++) {
-          if (n.indexOf(normalize(WEEKDAYS[i].aliases[j])) !== -1) { out.day = WEEKDAYS[i].id; break; }
-        }
-        if (out.day) break;
-      }
-    }
-    var wordHours = { 'واحده':1,'واحد':1,'اتنين':2,'اثنين':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,
-      'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'اتناشر':12,
-      'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,'eleven':11,'twelve':12 };
-    var wh = n.match(/(?:الساعه\s+)?(واحده|واحد|اتنين|اثنين|تلاته|ثلاثه|اربعه|خمسه|سته|سبعه|تمانيه|ثمانيه|تسعه|عشره|حداشر|اتناشر|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(\s+ونص|\s+وربع)?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|am|pm)?/);
-    if (wh && (awaiting === 'time' || /(الساعه|صباح|مساء|ظهر|عصر|am|pm)/.test(n))) {
-      var wap = wh[3] || '';
-      out.time = { h: wordHours[wh[1]], m: wh[2] ? (wh[2].indexOf('نص') !== -1 ? '30' : '15') : '00',
-        ap: /صباح|am/.test(wap) ? 'am' : /ظهر/.test(wap) ? 'noon' : wap ? 'pm' : '' };
-    }
-    var timeMatch = out.time ? null : n.match(/(\d{1,2})(?::(\d{2}))?(\s+ونص|\s+وربع)?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|مغربا|مغرب|am|pm)?/);
-    var hasTimeContext = /(ساعه|صباح|مساء|ظهر|عصر|مغرب|\bam\b|\bpm\b|:)/.test(n);
-    if (timeMatch && (hasTimeContext || awaiting === 'time')) {
-      var h = parseInt(timeMatch[1], 10),
-        m = timeMatch[2] || (timeMatch[3] ? (timeMatch[3].indexOf('نص') !== -1 ? '30' : '15') : '00'),
-        ap = timeMatch[4] || '';
-      if (h >= 0 && h <= 23 && parseInt(m, 10) <= 59) {
-        var apKey = /صباح|am/.test(ap) ? 'am' : /ظهر/.test(ap) ? 'noon' : ap ? 'pm' : '';
-        out.time = { h: h, m: m, ap: apKey };
-      }
-    }
-    return out;
-  }
-  var FIELDS = ['name', 'service', 'day', 'time'];
-  function awaitingField() {
-    if (!session.inBooking) return null;
-    for (var i = 0; i < FIELDS.length; i++) {
-      if (!session.booking[FIELDS[i]]) return FIELDS[i];
-    }
-    return null;
-  }
-  function askFor(field) {
-    var s = S();
-    if (field === 'name') return s.askName;
-    if (field === 'service') return s.askService + serviceNames() + '.';
-    if (field === 'day') return s.askDay;
-    return s.askTime;
-  }
-  function dayLabel(day) {
-    var s = S();
-    if (day === 'today') return s.today;
-    if (day === 'tomorrow') return s.tomorrow;
-    if (day === 'dayAfter') return s.dayAfter;
-    for (var i = 0; i < WEEKDAYS.length; i++) {
-      if (WEEKDAYS[i].id === day) return WEEKDAYS[i][lang()];
-    }
-    return day;
-  }
-  function timeLabel(time) {
-    var s = S();
-    return time.h + ':' + time.m + (time.ap ? ' ' + s[time.ap] : '');
-  }
-  /* «موظف» hands off — but «موظف الاستقبال الذكي» is a service name,
-     so the handoff words only count outside that phrase. */
-  function wantsHandoff(n) {
-    if (n.indexOf('الاستقبال الذكي') !== -1 && !/(اكلم|اتكلم|كلم|talk|speak)/.test(n)) return false;
-    return /(^|\s)(موظف|بشري|انسان|مسؤول|مسئول)(\s|$|،|\.)/.test(n) ||
-      /(خدمه العملاء|اكلم حد|اتكلم مع حد|عايز موظف|ابغي موظف|اريد موظف|human|real person|talk to someone|speak to someone)/.test(n);
-  }
-  function handleMessage(text) {
-    var n = understood(text), s = S();
-    if (wantsHandoff(n)) {
-      session.booking = {}; session.inBooking = false; session.clarify = null;
-      return { reply: s.handoff, cta: 'mail' };
-    }
-    var awaitingBefore = awaitingField();
-    var found = extractBooking(text, awaitingBefore);
-    var bookingVerb = /(اطلب معاينه|طلب معاينه|عايز معاينه|اريد معاينه|احجز معاينه|حجز معاينه|^معاينه$|request a preview|request preview|book a preview|preview request)/.test(n);
-    var wantsVerb = /(عايز|اريد|interested|looking for)/.test(n);
-    var priceIntent = /(سعر|اسعار|(^|\s)كم(\s|$))/.test(n) && !/(كم يوم|كم مده)/.test(n);
-    var fillsAwaiting = awaitingBefore && found[awaitingBefore];
-
-    /* The launch offer is mentioned only when a discount is asked for. */
-    if (/(خصم|عرض|اول عميل|أول عميل|سعر خاص|discount|special offer|any offer|deal)/.test(n) && !fillsAwaiting) {
-      var offer = s.launchOffer;
-      if (session.inBooking && awaitingBefore) offer += '\n\n' + askFor(awaitingBefore);
-      return { reply: offer };
-    }
-    if (/^(السلام عليكم|مرحبا|هلا|اهلا|hello|hi|hey)$/.test(n) && !session.inBooking) {
-      return { reply: s.greeting };
-    }
-    /* Ambiguous need -> one warm clarifying question (typed answer,
-       no chips); the next message resolves it into a service. */
-    if (session.clarify && !session.inBooking) {
-      var clarified = found.service ||
-        (/(واتساب|رد|مواعيد)/.test(n) ? 'receptionist' :
-         /(موقع|متجر|حجوزات)/.test(n) ? 'growth' :
-         /(جوجل|ظهور|بحث)/.test(n) ? 'audit' : null);
-      if (clarified) {
-        session.clarify = null;
-        session.inBooking = true;
-        session.booking.service = clarified;
-        if (found.name) session.booking.name = found.name;
-        var csv = serviceById(clarified);
-        return { reply: csv[lang()] + ' — ' + priceOf(csv) + '\n' + askFor('name') };
-      }
-      if (!priceIntent && !bookingVerb) return { reply: s.clarifyNeed };
-      session.clarify = null;
-    }
-    if (!session.inBooking && !priceIntent && !bookingVerb) {
-      if (/(بنرد متاخر|رد متاخر|رسايل كتير|رسائل كتير|حجوزات ضايعه|طلبات ضايعه|بنخسر عملاء|عملاء بيضيعوا|محدش بيرد|ما نلحق نرد|الرد بطيء)/.test(n)) {
-        return { reply: s.problemReception };
-      }
-      if (/(محدش بيلاقينا|مش بيلاقونا|مش ظاهرين|ما نظهر|مش بنظهر|ظهورنا ضعيف|ما احد يلقانا|لا يجدنا)/.test(n)) {
-        return { reply: s.problemVisibility };
-      }
-      if (/(معندناش موقع|ما عندنا موقع|موقعنا قديم|موقعنا بطيء|موقع بطيء|بدون موقع)/.test(n)) {
-        return { reply: s.problemSite };
-      }
-      if (/(حجوزات|مواعيد)/.test(n) && wantsVerb && !found.service) {
-        session.clarify = 'bookings';
-        return { reply: s.clarifyBookings };
-      }
-      if ((/(عملاء اكتر|عملاء اكثر|ازود عملاء|زياده عملاء|اجيب عملاء|تسويق|مبيعات اكتر|حضور اقوي|حضور اقوى)/.test(n) ||
-           /(مش عارف ابدا|ما اعرف ابدا|ابدا منين|من وين ابدا|ساعدوني|عايز حاجه|عايز شي)/.test(n) ||
-           (/^(عندي|انا صاحب|صاحب)/.test(n) && /(عياده|نشاط|شركه|متجر|مطعم|مكتب)/.test(n) && !found.service)) &&
-          !found.service) {
-        session.clarify = 'need';
-        return { reply: s.clarifyNeed };
-      }
-    }
-
-    var faqReply = null;
-    if (/(ضريبه|tax)/.test(n)) {
-      faqReply = s.tax + (found.service ? '\n' + serviceById(found.service)[lang()] + ': ' + priceOf(serviceById(found.service)) : '');
-    } else if (/(استرداد|استرجاع|refund|money back)/.test(n)) {
-      faqReply = s.refund;
-    } else if (/(الغاء|إلغاء|cancel)/.test(n)) {
-      faqReply = s.cancel;
-    } else if (/(معاينه.*قبل|قبل.*دفع|اشوف.*قبل|هل.*معاينه|فيه معاينه|في معاينه|يوجد معاينه|معاينه مجانيه|preview before|before.*pay|see.*before)/.test(n)) {
-      faqReply = s.preview;
-    } else if (/(دفع|ادفع|مقدم|عقد|فاتوره|تقسيط|payment|deposit|contract|invoice|installment|pay)/.test(n)) {
-      faqReply = s.payment;
-    } else if (/(خطوات|طريقه العمل|كيف تشتغلون|ازاي بتشتغلوا|كيف تعملون|العمليه|process|how do you work|steps)/.test(n)) {
-      faqReply = s.process;
-    } else if (/(اعمالكم|اعمالنا|نماذج|امثله|سابقه اعمال|ديمو|portfolio|examples|previous work|demos|your work)/.test(n)) {
-      faqReply = s.works;
-    } else if (/(عملائكم|عندكم عملاء|مين عملاء|نتائج|مبيعات|ضمان|تضمنوا|تضمن|ريفيو|تقييمات|clients|results|guarantee|reviews|sales)/.test(n)) {
-      faqReply = s.results;
-    } else if (/(مده التنفيذ|مده|كم يوم|امتى التسليم|متى التسليم|وقت التنفيذ|how long|timeline|delivery time)/.test(n)) {
-      faqReply = s.duration;
-    } else if (/(بعد التسليم|بعد ما تخلصوا|دعم|متابعه بعد|after delivery|support)/.test(n)) {
-      faqReply = s.after;
-    } else if (/(المؤسس|مؤسس|صاحب الشركه|الفريق|مين بيشتغل|مين بينفذ|ans malek|founder|your team|who.*behind)/.test(n)) {
-      faqReply = s.team;
-    } else if (priceIntent) {
-      var priceService = found.service || session.booking.service;
-      faqReply = priceService
-        ? serviceById(priceService)[lang()] + ': ' + priceOf(serviceById(priceService)) +
-          '\n' + descOf(serviceById(priceService)) + '\n' + s.pricesOutro
-        : s.pricesIntro + '\n' + SERVICES.map(function (sv) {
-            return '• ' + sv[lang()] + ': ' + priceOf(sv);
-          }).join('\n') + '\n' + s.pricesOutro;
-    } else if (/(خدماتكم|الخدمات|(^|\s)خدمات(\s|$)|ايه الخدمات|ماذا تقدمون|what do you offer|what do you do)/.test(n)) {
-      faqReply = s.servicesIntro + '\n' + SERVICES.map(function (sv) {
-        return '• ' + sv[lang()] + ' — ' + descOf(sv) + '\n' + priceOf(sv);
-      }).join('\n') + '\n' + s.servicesOutro;
-    } else if (/(واتساب)/.test(n) && !bookingVerb && !wantsVerb) {
-      faqReply = s.whatsapp;
-    } else if (/(ايميل|بريد|تواصل|اتصل|رقمكم|email|contact|phone)/.test(n)) {
-      faqReply = s.contact;
-    } else if (/(مكانكم|مقركم|عنوانكم|فين انتم|وين انتم|الدوله|where are you|based|location)/.test(n)) {
-      faqReply = s.location;
-    } else if (/(بالعربي|بالعربيه|اللغه|in arabic|in english|language)/.test(n)) {
-      faqReply = s.language;
-    } else if (/(لمن|يناسب مين|انواع الانشطه|عيادات|who is it for|suitable|clinics)/.test(n) && !(wantsVerb && found.service)) {
-      faqReply = s.whoFor;
-    } else if (/(مين انتم|من انتم|مين انتو|عنكم|من نحن|الشركه|انسيفيو|ansivo|about you|who are you)/.test(n) && !(wantsVerb && found.service)) {
-      faqReply = s.about + '\n\n' + s.team;
-    } else if (found.service && !bookingVerb && !(wantsVerb && found.service)) {
-      var sv = serviceById(found.service);
-      faqReply = sv[lang()] + ' — ' + descOf(sv) + '\n' + priceOf(sv) + '\n' + s.pricesOutro;
-    }
-    if (faqReply && !bookingVerb && !fillsAwaiting) {
-      if (session.inBooking && awaitingBefore) {
-        return { reply: faqReply + '\n\n' + askFor(awaitingBefore) };
-      }
-      return { reply: faqReply };
-    }
-
-    var wantsBooking = bookingVerb || (wantsVerb && found.service) ||
-      /^(ابدأ|ابدا|start|lets start|let's start)$/.test(n) || session.inBooking;
-    if (wantsBooking) {
-      var freshServiceAsk = !session.inBooking && !bookingVerb && wantsVerb && found.service;
-      session.inBooking = true;
-      Object.keys(found).forEach(function (k) { session.booking[k] = found[k]; });
-      if (awaitingBefore === 'name' && !session.booking.name) {
-        var cleaned = text.replace(/[.!؟?،,]/g, ' ').replace(/\s+/g, ' ').trim();
-        if (cleaned.length >= 2 && !/\d/.test(cleaned) &&
-            !/(معاينه|سعر|اسعار|خدمات|موظف|preview|price|services|human)/.test(normalize(cleaned))) {
-          session.booking.name = cleaned.split(' ').slice(0, 3).join(' ');
-        }
-      }
-      var next = awaitingField();
-      if (next) {
-        if (freshServiceAsk && next === 'name') {
-          var fsv = serviceById(session.booking.service);
-          return { reply: fsv[lang()] + ' — ' + priceOf(fsv) +
-            (lang() === 'en' ? '\nWe start with a preview before any payment. ' : '\nنبدأ بمعاينة قبل أي دفع. ') +
-            s.askName };
-        }
-        return { reply: askFor(next) };
-      }
-      var booking = session.booking;
-      session.booking = {}; session.inBooking = false;
-      return { ticket: booking };
-    }
-    if (/(شكرا|شكرًا|thank)/.test(n)) return { reply: s.thanks };
-    return { reply: s.help };
   }
 
   /* --- panel UI, built on first open --- */
@@ -4806,37 +4407,6 @@ window.Ansivo = (function () {
     scrollLog();
     return m;
   }
-  function addTicket(booking) {
-    var s = S(), sv = serviceById(booking.service);
-    var box = el('div', 'rc-msg bot rc-ticket');
-    var head = el('div', 'rc-ticket-head');
-    head.appendChild(el('b', null, s.ticketTitle));
-    head.appendChild(el('span', 'rc-ticket-tag', s.trial));
-    box.appendChild(head);
-    var dl = el('dl');
-    [[s.fName, booking.name],
-     [s.fService, sv[lang()]],
-     [s.fDay, dayLabel(booking.day)],
-     [s.fTime, timeLabel(booking.time)],
-     [s.fPrice, priceOf(sv)]].forEach(function (row) {
-      var r = el('div', 'rc-row');
-      r.appendChild(el('dt', null, row[0]));
-      r.appendChild(el('dd', null, row[1]));
-      dl.appendChild(r);
-    });
-    box.appendChild(dl);
-    box.appendChild(el('p', 'rc-ticket-note', s.ticketNote));
-    var cta = el('button', 'btn', s.cta);
-    cta.type = 'button';
-    cta.setAttribute('data-rc-cta', sv.form);
-    box.appendChild(cta);
-    els.log.appendChild(box);
-    scrollLog();
-  }
-  function updatePlaceholder() {
-    var s = S();
-    els.input.placeholder = awaitingField() === 'name' ? s.placeholderName : s.placeholder;
-  }
   function refreshLabels() {
     var s = S();
     els.title.textContent = s.title;
@@ -4845,37 +4415,31 @@ window.Ansivo = (function () {
     els.close.setAttribute('aria-label', s.close);
     els.send.textContent = s.send;
     els.inputLabel.textContent = s.inputLabel;
-    updatePlaceholder();
+    els.input.placeholder = s.placeholder;
   }
   function botTurn(text) {
+    history.push({ role: 'user', content: text });
     var typing = el('div', 'rc-msg bot rc-typing');
     typing.setAttribute('aria-hidden', 'true');
     typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
     els.log.appendChild(typing);
+    els.log.setAttribute('aria-busy', 'true');
     scrollLog();
-    return new Promise(function (resolve) {
-      setTimeout(function () {
-        typing.remove();
-        var result = handleMessage(text);
-        if (result.ticket) addTicket(result.ticket);
-        else {
-          addMsg('bot', result.reply);
-          if (result.cta === 'mail') {
-            var mail = el('a', 'btn rc-inline', S().mailCta);
-            mail.href = 'mailto:hello@ansivo.pro';
-            els.log.appendChild(mail);
-            scrollLog();
-          } else if (result.cta) {
-            var cta = el('button', 'btn rc-inline', S().cta);
-            cta.type = 'button';
-            cta.setAttribute('data-rc-cta', '');
-            els.log.appendChild(cta);
-            scrollLog();
-          }
-        }
-        updatePlaceholder();
-        resolve();
-      }, reduced ? 0 : 420);
+    return askModel().then(function (result) {
+      typing.remove();
+      els.log.removeAttribute('aria-busy');
+      var shown = result.text;
+      if (!result.ok && shown.indexOf('hello@ansivo.pro') === -1) {
+        shown += '\nhello@ansivo.pro';
+      }
+      history.push({ role: 'assistant', content: shown });
+      addMsg('bot', shown);
+      if (!result.ok) {
+        var mail = el('a', 'btn rc-inline', S().mailCta);
+        mail.href = 'mailto:hello@ansivo.pro';
+        els.log.appendChild(mail);
+        scrollLog();
+      }
     });
   }
   function send(text) {
@@ -4919,7 +4483,7 @@ window.Ansivo = (function () {
     els.input.id = 'rcInput';
     els.input.type = 'text';
     els.input.autocomplete = 'off';
-    els.input.maxLength = 300;
+    els.input.maxLength = 1000;
     form.appendChild(els.input);
     els.send = el('button', 'btn btn-noarrow rc-send');
     els.send.type = 'submit';
@@ -4932,17 +4496,6 @@ window.Ansivo = (function () {
     });
     panel.appendChild(form);
 
-    panel.addEventListener('click', function (e) {
-      var ctaBtn = e.target.closest('[data-rc-cta]');
-      if (ctaBtn) {
-        var formId = ctaBtn.getAttribute('data-rc-cta');
-        closePanel();
-        var preview = (formId &&
-          document.querySelector('[data-preview-service="' + formId + '"]')) ||
-          document.querySelector('[data-preview]');
-        if (preview) preview.click();
-      }
-    });
     refreshLabels();
     addMsg('bot', S().greeting);
   }
