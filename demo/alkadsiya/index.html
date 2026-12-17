@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مجمع القادسية الطبي KMC | حي الخالدية، الرياض</title><meta name="robots" content="noindex,nofollow">
-<meta name="description" content="مجمع القادسية الطبي في حي الخالدية بالرياض — أكثر من 10 تخصصات، طب عام وطوارئ ومختبر حتى 3 فجرًا، وحجز موعد بخطوات واضحة.">
+<meta name="description" content="مجمع القادسية الطبي في حي الخالدية بالرياض — 11 تخصصًا طبيًا، طب عام وطوارئ ومختبر حتى 3 فجرًا، وحجز موعد بخطوات واضحة.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -151,9 +151,18 @@ h2{font-size:clamp(27px,3.2vw,40px);color:var(--pine);line-height:1.42;font-weig
 .wizard label{display:block;font-size:13.5px;font-weight:700;color:var(--pine);margin:16px 0 7px}
 .err{display:none;margin-top:18px;background:#fdf0ec;border:1px solid #f0c4b8;color:#8c3524;padding:13px 17px;border-radius:12px;font-size:14.5px}
 .ticket{display:none;margin-top:22px;border:2px dashed #8fc4b8;background:#f2f9f6;border-radius:16px;padding:24px;text-align:center}
-.ticket .code{font-family:"Readex Pro";font-size:30px;font-weight:700;color:var(--pine);letter-spacing:2px}
+.ticket b{color:var(--pine);font-size:18px}
 .ticket p{color:var(--mut);font-size:14px;margin-top:8px}
-/* faq + offer */
+/* doctors strip */
+.docs-sec{background:#fff;border-block:1px solid var(--line)}
+.docs{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x mandatory}
+.doc{scroll-snap-align:start;border:1px solid var(--line);border-radius:6px 28px 6px 28px;padding:26px 24px;background:var(--paper)}
+.doc .ava{width:54px;height:54px;border-radius:50%;background:var(--teal-l);color:var(--pine);display:grid;place-items:center;font-family:"Readex Pro";font-weight:700;font-size:19px;margin-bottom:16px}
+.doc b{color:var(--pine);font-size:17.5px;display:block;line-height:1.5}
+.doc span{color:var(--teal);font-weight:600;font-size:14.5px}
+.doc p{color:var(--mut);font-size:14px;margin-top:8px}
+.docs-note{color:var(--mut);font-size:13.5px;margin-top:6px}
+/* faq */
 .faq{max-width:840px}
 .faq details{border-bottom:1px solid var(--line);padding:6px 2px}
 .faq summary{cursor:pointer;font-weight:600;color:var(--pine);font-size:16.5px;padding:15px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -161,18 +170,6 @@ h2{font-size:clamp(27px,3.2vw,40px);color:var(--pine);line-height:1.42;font-weig
 .faq summary::after{content:"+";font-size:22px;color:var(--amber);font-weight:400;line-height:1}
 .faq details[open] summary::after{content:"–"}
 .faq details p{color:var(--mut);padding:0 0 18px;font-size:15.5px;max-width:720px}
-.offer{background:var(--pine2);color:#fff;position:relative;overflow:hidden}
-.offer::after{content:"139";position:absolute;inset-inline-end:-10px;bottom:-70px;font-family:"Readex Pro";font-size:300px;font-weight:700;color:rgba(255,255,255,.045);line-height:1;pointer-events:none}
-.offer h2{color:#fff}.offer .sub{color:#a9c8bf}.offer .kicker{color:#9fd8cb}
-.offer-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;position:relative;z-index:1}
-.offer ul{list-style:none;display:grid;gap:13px;margin-top:26px;color:#c4dbd5;font-size:15.5px}
-.offer ul li{display:flex;gap:11px}.offer ul svg{flex:none;margin-top:6px;color:#f0c987}
-.price-card{background:#fff;color:var(--ink);border-radius:6px 40px 6px 40px;padding:40px;text-align:center}
-.price-card .tag{display:inline-block;background:var(--sand);color:#7a5a17;font-weight:700;font-size:13px;padding:5px 16px;border-radius:999px;margin-bottom:16px}
-.price-card .old{color:#93a69d;text-decoration:line-through;font-size:18px}
-.price-card .num{font-family:"Readex Pro";font-size:76px;font-weight:700;color:var(--pine);line-height:1.2}
-.price-card .num small{font-size:22px;color:var(--mut);font-weight:500}
-.price-card p{color:var(--mut);font-size:14.5px;margin:8px 0 24px}
 footer{background:#03211d;color:#93b3aa;padding:64px 0 36px;font-size:14.5px}
 .foot-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:48px;margin-bottom:40px}
 footer b{color:#fff;font-size:16px;display:block;margin-bottom:13px}
@@ -192,7 +189,7 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
  .hero{grid-template-columns:1fr;min-height:0}.hero-copy{padding:52px 24px 84px}.hero-photo{min-height:320px}
  .photo-tag{bottom:20px}
  .finder{margin-top:18px}.finder-card{grid-template-columns:1fr}
- .inside-grid,.book-grid,.offer-grid{grid-template-columns:1fr;gap:44px}
+ .inside-grid,.book-grid{grid-template-columns:1fr;gap:44px}
  .book-side{position:static}.book-side img{display:none}
  .tl-row,.tl-scale{grid-template-columns:1fr;gap:8px}.tl-row .when{text-align:start}.tl-scale{display:none}
  .foot-grid{grid-template-columns:1fr;gap:30px}section{padding:62px 0}
@@ -211,7 +208,7 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 
 <header><div class="wrap nav">
 <a class="logo" href="#"><span class="mark">KMC</span><span><b>مجمع القادسية الطبي</b><small>KADISIYAH MEDICAL COMPLEX</small></span></a>
-<nav><a href="#departments">الأقسام</a><a href="#hours">أوقات العمل</a><a href="#inside">عن المجمع</a><a href="#faq">الأسئلة الشائعة</a></nav>
+<nav><a href="#departments">الأقسام</a><a href="#doctors">الأطباء</a><a href="#hours">أوقات العمل</a><a href="#inside">عن المجمع</a><a href="#faq">الأسئلة الشائعة</a></nav>
 <div class="nav-side">
 <span class="live-pill"><i></i><span id="livePill">جارٍ التحقق من الدوام…</span></span>
 <a class="btn" href="#booking">احجز موعدك</a>
@@ -222,10 +219,10 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 <div class="hero-copy">
 <span class="eyebrow">حي الخالدية — شارع الأصمعي — الرياض</span>
 <h1>طبيبك، مختبرك، وصيدليتك… <em>حتى الثالثة فجرًا</em></h1>
-<p class="lead">مجمع القادسية الطبي معتمد من CBAHI، ويجمع أكثر من 10 تخصصات تحت سقف واحد. الطب العام والطوارئ والمختبر يعملون حتى 3 فجرًا، فلا تنتظر الصباح لتبدأ علاجك.</p>
+<p class="lead">مجمع القادسية الطبي معتمد من CBAHI، ويجمع 11 تخصصًا طبيًا تحت سقف واحد. الطب العام والطوارئ والمختبر يعملون حتى 3 فجرًا، فلا تنتظر الصباح لتبدأ علاجك.</p>
 <div class="hero-cta"><a class="btn" href="#booking" style="background:#f0c987;border-color:#f0c987;color:#063f3a">احجز موعدك الآن</a><a class="btn light" href="tel:+966114466008">اتصل: <span dir="ltr">011 446 6008</span></a></div>
 <div class="hero-facts">
-<div><b>+10</b><span>تخصصات طبية</span></div>
+<div><b>11</b><span>تخصصًا طبيًا</span></div>
 <div><b>3 فجرًا</b><span>طوارئ ومختبر</span></div>
 <div><b>CBAHI</b><span>اعتماد المنشآت الصحية</span></div>
 </div>
@@ -247,7 +244,7 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 
 <section id="departments"><div class="wrap">
 <div class="sec-head reveal">
-<div><div class="kicker">دليل الأقسام</div><h2>اثنا عشر قسمًا،<br>وكل قسم بدوامه الحقيقي</h2></div>
+<div><div class="kicker">دليل الأقسام</div><h2>أحد عشر تخصصًا،<br>وكل تخصص بدوامه الحقيقي</h2></div>
 <div class="dept-tools">
 <input type="search" id="deptSearch" placeholder="ابحث: أسنان، أطفال، مختبر…">
 <div class="chips">
@@ -259,6 +256,20 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 </div>
 <div class="dir reveal" id="dirList"></div>
 <div class="dir-empty" id="dirEmpty">لا يوجد قسم مطابق لبحثك. جرّب كلمة أخرى، أو اتصل بالمجمع على <b dir="ltr">011 446 6008</b>.</div>
+</div></section>
+
+<section class="docs-sec" id="doctors"><div class="wrap">
+<div class="sec-head reveal">
+<div><div class="kicker">الكادر الطبي</div><h2>أطباء يعرفهم مراجعو المجمع بالاسم</h2></div>
+<p class="sub">من أطباء المجمع الذين يظهرون في قنواته الرسمية وتقييمات مراجعيه. القائمة الكاملة تُعرض عند اعتماد الصفحة.</p>
+</div>
+<div class="docs reveal">
+<article class="doc"><span class="ava">ع</span><b>د. العربي شلبي</b><span>أخصائي الباطنية والصدرية</span><p>خبرة تتجاوز 20 عامًا في متابعة السكري والضغط وأمراض الصدر والجهاز الهضمي.</p></article>
+<article class="doc"><span class="ava">أ</span><b>د. أحمد باغرمة</b><span>قسم طب الأسنان</span><p>من أكثر أطباء الأسنان ذكرًا في تقييمات مراجعي المجمع.</p></article>
+<article class="doc"><span class="ava">ن</span><b>د. نهى محمد</b><span>قسم طب الأسنان</span><p>تجميل الابتسامة وتبييض الأسنان، بنتائج يعرضها المجمع في قنواته.</p></article>
+<article class="doc"><span class="ava">س</span><b>د. سماح منصور</b><span>النساء والولادة</span><p>متابعة الحمل والفحوصات النسائية، وتذكرها مراجعات المجمع في تقييماتهن.</p></article>
+</div>
+<p class="docs-note">الأسماء والتخصصات من قنوات المجمع الرسمية المنشورة علنًا، وتُحدّث وتُستكمل بموافقة الإدارة قبل أي نشر رسمي.</p>
 </div></section>
 
 <section class="hours-sec" id="hours"><div class="wrap">
@@ -348,30 +359,11 @@ footer a{display:block;padding:4px 0}footer a:hover{color:#fff}
 </div>
 </div></section>
 
-<section class="offer"><div class="wrap offer-grid">
-<div class="reveal">
-<div class="kicker">عرض ANSIVO للمجمع</div>
-<h2>هذا الموقع كاملًا، بأقسامكم وأطبائكم الحقيقيين</h2>
-<p class="sub">نظام نمو متكامل: موقع بهذا المستوى، ومحتوى شهر كامل، ونظام حجز ومتابعة للمرضى لا يضيع معه أي طلب.</p>
-<ul>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>العقد ونطاق العمل مكتوبان قبل أي دفعة</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>السعر ثابت كما هو مكتوب هنا، شامل الضريبة</li>
-<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 12.5l5 5L20 6.5"/></svg>مقابل نشر اسم المجمع وريفيو منكم بعد الإطلاق، وبموافقتكم المكتوبة فقط</li>
-</ul>
-</div>
-<div class="price-card reveal">
-<span class="tag">عرض تأسيسي — أول عميلين فقط</span>
-<div class="old">1,390 ر.س</div>
-<div class="num">139 <small>ر.س</small></div>
-<p>خصم 90% — سعر ثابت شامل الضريبة، وهو نفسه الذي سيُكتب في العقد والفاتورة.</p>
-<a class="btn" href="https://ansivo.pro/">تعرّف على ANSIVO</a>
-</div>
-</div></section>
 
 <footer id="contact"><div class="wrap">
 <div class="foot-grid">
 <div><b>مجمع القادسية الطبي KMC</b>
-<p>مجمع طبي معتمد في حي الخالدية بالرياض، يقدم رعاية صحية متكاملة في أكثر من 10 تخصصات، مع مختبر وأشعة وصيدلية ودوام ممتد حتى 3 فجرًا.</p></div>
+<p>مجمع طبي معتمد في حي الخالدية بالرياض، يقدم رعاية صحية متكاملة في 11 تخصصًا طبيًا، مع مختبر وأشعة وصيدلية ودوام ممتد حتى 3 فجرًا.</p></div>
 <div><b>روابط سريعة</b>
 <a href="#departments">دليل الأقسام</a><a href="#hours">أوقات العمل</a><a href="#booking">حجز موعد</a><a href="#faq">الأسئلة الشائعة</a></div>
 <div><b>تواصل معنا</b>
@@ -397,8 +389,7 @@ var DEPTS=[
 ["الأنف والأذن والحنجرة","spec","فحص وعلاج التهابات الأذن والجيوب الأنفية والحنجرة ومشكلات السمع.",["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
 ["المختبر والتحاليل","lab","تحاليل طبية شاملة بساعات ممتدة حتى 3 فجرًا، ومتابعة النتيجة مع طبيبك.",["11:00 صباحًا","2:00 ظهرًا","6:00 مساءً","10:00 مساءً"]],
 ["الأشعة","spec","أشعة سينية وبانوراما لتشخيص أدق، دون الحاجة للذهاب لمركز آخر.",["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
-["الصيدلية","spec","صرف الأدوية داخل المجمع بعد زيارتك، مع شرح طريقة الاستخدام.",["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]],
-["الطوارئ","general","استقبال الحالات الطارئة خلال دوام الطب العام الممتد حتى 3 فجرًا.",["9:00 صباحًا","12:00 ظهرًا","5:00 عصرًا","8:00 مساءً","11:00 مساءً"]]];
+["الصيدلية","spec","صرف الأدوية داخل المجمع بعد زيارتك، مع شرح طريقة الاستخدام.",["10:30 صباحًا","11:30 صباحًا","5:00 عصرًا","7:30 مساءً"]]];
 function riyadhHour(){
  try{
   var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Riyadh",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date());
@@ -563,10 +554,9 @@ document.getElementById("confirm").onclick=function(){
   return;
  }
  err.style.display="none";
- var code="KMC-"+Math.floor(1000+Math.random()*9000);
  ticket.style.display="block";
- ticket.innerHTML="<b>تم إنشاء طلب حجز تجريبي</b><div class='code'>"+code+"</div>"+
-  "<span>"+DEPTS[state.dept][0]+" — "+DAYS[state.day]+" — "+state.slot+"<br>باسم: "+name.replace(/</g,"&lt;")+"</span>"+
+ ticket.innerHTML="<b>طلب الحجز التجريبي جاهز</b>"+
+  "<span><br>"+DEPTS[state.dept][0]+" — "+DAYS[state.day]+" — "+state.slot+"<br>باسم: "+name.replace(/</g,"&lt;")+"</span>"+
   "<p>لم تُرسل أي بيانات ولم يُحجز موعد فعلي. عند تفعيل الحجز الحقيقي سيصل التأكيد والتذكير إلى جوالك.</p>";
  ticket.scrollIntoView({behavior:"smooth",block:"nearest"});
 };
