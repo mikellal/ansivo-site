@@ -2219,7 +2219,7 @@
         </div>
 
         <fieldset class="pf-field full" id="pfPreviewField">
-          <legend class="pf-legend">عايز معاينة إيه بالضبط؟ <span class="req" aria-hidden="true">*</span></legend>
+          <legend class="pf-legend">ما الخدمة التي تريد معاينتها؟ <span class="req" aria-hidden="true">*</span></legend>
           <div class="pf-choices">
             <label class="pf-choice">
               <input type="radio" name="preview_choice" value="premium_growth_system" required aria-label="نظام النمو المتكامل">
@@ -3193,7 +3193,7 @@ window.Ansivo = (function () {
     'متجر': 'Store',
     'خدمات منزلية / تكييف': 'Home services / HVAC',
     'أخرى': 'Other',
-    'عايز معاينة إيه بالضبط؟': 'Which preview do you want, exactly?',
+    'ما الخدمة التي تريد معاينتها؟': 'Which service would you like to preview?',
     'موقع + محتوى شهر + متابعة عملاء، في منظومة واحدة':
       'Website + a month of content + client follow-up, in one system',
     'تدقيق الظهور': 'Visibility audit',
@@ -3462,8 +3462,8 @@ window.Ansivo = (function () {
     }
     if (!choice) {
       document.getElementById('pfPreviewField').scrollIntoView({ block: 'center', behavior: 'smooth' });
-      return pfFail(pfText('اختر المعاينة التي تريدها بالضبط — أو «مش متأكد» وسنرشّح لك الأنسب.',
-        'Choose exactly which preview you want — or “Not sure” and we will recommend the best fit.'),
+      return pfFail(pfText('اختر الخدمة التي تريد معاينتها — أو «مش متأكد» وسنرشّح لك الأنسب.',
+        'Choose which service you would like to preview — or “Not sure” and we will recommend the best fit.'),
         pfForm.querySelector('input[name="preview_choice"]'));
     }
     if (url && !/^(https?:\/\/)?[^\s]+\.[^\s]{2,}$/.test(url)) {
