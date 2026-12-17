@@ -2016,15 +2016,10 @@
   .rc-ticket dl{margin:6px 0 0}
   .rc-ticket .rc-row{display:flex;justify-content:space-between;gap:18px;
     padding:7px 0;border-bottom:1px solid var(--line2);font-size:14.5px}
-  .rc-ticket .rc-row dt{color:var(--muted)}
+  .rc-ticket .rc-row dt{color:var(--muted);flex:0 0 auto}
   .rc-ticket .rc-row dd{margin:0;font-weight:600;color:#fff;text-align:end}
   .rc-ticket-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.8}
   .rc-ticket .btn{margin-top:8px;min-height:46px}
-  .rc-chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 18px 0}
-  .rc-chips:empty{display:none}
-  .rc-chips .chip{min-height:44px;padding:6px 16px;font-size:14px;background:#111}
-  .rc-chips.rc-quick{padding-top:12px;border-top:1px solid var(--line2)}
-  .rc-chips.rc-quick .chip{border-color:rgba(232,237,241,.5);color:#fff;font-weight:600}
   .rc-form{display:flex;align-items:flex-end;gap:10px;padding:12px 18px 16px;
     padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .rc-input{flex:1;min-width:0;min-height:50px;padding:11px 14px;border-radius:8px;
@@ -2223,7 +2218,7 @@
             <li>حجز مواعيد وتنظيم الطلبات</li>
             <li>تحويل الحالات المهمة إليك مباشرة</li>
           </ul>
-          <button class="btn rc-inline" type="button" data-rc-open aria-haspopup="dialog">جرّب الاستقبال الذكي بنفسك</button>
+          <button class="btn rc-inline" type="button" data-rc-open aria-haspopup="dialog">تحدث معنا</button>
           <div class="p-foot">
             <div class="p-status">ACTIVE — يعمل 24 ساعة، كل أيام الأسبوع</div>
             <div class="p-buy">
@@ -2881,9 +2876,9 @@
      The chat itself is built lazily on first open (see script at
      the end of the page), so it costs nothing until tried. -->
 <button class="btn btn-noarrow rc-fab" type="button" id="rcFab" data-rc-open
-  aria-haspopup="dialog" aria-expanded="false" aria-label="فتح تجربة الاستقبال الذكي"><span class="rc-dot" aria-hidden="true"></span>جرّب الاستقبال الذكي</button>
+  aria-haspopup="dialog" aria-expanded="false" aria-label="فتح محادثة تحدث معنا"><span class="rc-dot" aria-hidden="true"></span>تحدث معنا</button>
 <div class="rc-backdrop" id="rcBackdrop" hidden></div>
-<section class="rc-panel" id="rcPanel" hidden role="dialog" aria-modal="true" aria-label="تجربة الاستقبال الذكي"></section>
+<section class="rc-panel" id="rcPanel" hidden role="dialog" aria-modal="true" aria-label="تحدث معنا"></section>
 
 <script>
 /* Shared language/currency state. Service prices are a fixed list in
@@ -3576,10 +3571,8 @@ window.Ansivo = (function () {
     'فرصة ظهور': 'Visibility opportunity',
     'نشاطك': 'Your business',
     'موظف الاستقبال الذكي': 'AI Receptionist',
-    'جرّب الاستقبال الذكي': 'Try the AI receptionist',
-    'جرّب الاستقبال الذكي بنفسك': 'Try the AI receptionist yourself',
-    'فتح تجربة الاستقبال الذكي': 'Open the AI receptionist trial',
-    'تجربة الاستقبال الذكي': 'AI receptionist trial',
+    'تحدث معنا': 'Talk to us',
+    'فتح محادثة تحدث معنا': 'Open the Talk to us chat',
     'رد فوري على أسئلة العملاء وحجز المواعيد على مدار الساعة، بالعربية. حتى لا ينتظر عميل، ولا يضيع طلب.':
       'Instant replies to client questions and appointment booking around the clock, in Arabic. So no client waits, and no request is lost.',
     'ردود فورية بالعربية في أي وقت': 'Instant replies in Arabic, at any hour',
@@ -4335,7 +4328,7 @@ window.Ansivo = (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var built = false, isOpen = false, lastFocus = null;
   var els = {};
-  var session = { booking: {}, inBooking: false };
+  var session = { booking: {}, inBooking: false, clarify: null };
   var chain = Promise.resolve();
 
   var SERVICES = [
@@ -4345,21 +4338,21 @@ window.Ansivo = (function () {
       priceEn: 'EGP 20,000 / SAR 1,390 — fixed, one-time, tax included',
       descAr: 'حضور كامل في منظومة واحدة: موقع أو متجر جاهز، محتوى 30 يومًا جاهز للنشر، ظهور أوضح في البحث والذكاء الاصطناعي، نظام عملاء ومتابعة، مكتبة أدوات الأعمال، ودعم إطلاق — مع معاينة قبل الدفع.',
       descEn: 'A complete presence in one system: a ready website or store, 30 days of publish-ready content, clearer visibility in search and AI answers, a client follow-up system, the business tools library, and launch support — with a preview before you pay.',
-      aliases: ['نظام النمو', 'النمو المتكامل', 'النمو', 'منظومة', 'موقع', 'ويب سايت', 'متجر', 'محتوى', 'premium', 'growth system', 'website', 'store', 'content'] },
+      aliases: ['نظام النمو', 'النمو المتكامل', 'النمو', 'منظومه', 'موقع', 'صفحه هبوط', 'متجر', 'محتوى', 'سوشيال ميديا', 'نظام عملاء', 'متابعه عملاء', 'crm', 'premium', 'growth system', 'website', 'store', 'content'] },
     { id: 'audit', ar: 'تدقيق الظهور في الذكاء الاصطناعي', en: 'GEO Audit & Fix',
       form: 'geo_audit',
       priceAr: '4,900 جنيه / 340 ريال — ثابت لمرة واحدة وشامل الضريبة',
       priceEn: 'EGP 4,900 / SAR 340 — fixed, one-time, tax included',
       descAr: 'نفحص كيف يظهر نشاطك عندما يسأل العملاء أدوات الذكاء الاصطناعي ومحركات البحث، ونوضح الفجوات مع خطة إصلاح بالأولويات، وننفّذ الإصلاحات الأساسية للظهور. يبدأ بفحص مجاني لظهورك الحالي.',
       descEn: 'We check how your business appears when clients ask AI tools and search engines, show the gaps with a prioritized fix plan, and implement the core visibility fixes. It starts with a free check of your current visibility.',
-      aliases: ['تدقيق الظهور', 'تدقيق', 'ظهور', 'سيو', 'جوجل', 'شات جي بي تي', 'geo', 'seo', 'audit', 'visibility', 'chatgpt', 'google'] },
+      aliases: ['تدقيق الظهور', 'تدقيق', 'ظهور', 'سيو', 'جوجل', 'شات جي بي تي', 'ذكاء اصطناعي', 'خرائط جوجل', 'ترتيب جوجل', 'بحث جوجل', 'geo', 'seo', 'audit', 'visibility', 'chatgpt', 'google'] },
     { id: 'receptionist', ar: 'موظف الاستقبال الذكي', en: 'AI Receptionist',
       form: 'ai_receptionist',
       priceAr: '6,900 جنيه + 990 جنيهًا شهريًا / 480 ريالًا + 69 ريالًا شهريًا — شامل الضريبة',
       priceEn: 'EGP 6,900 + EGP 990/month / SAR 480 + SAR 69/month — tax included',
       descAr: 'يرد على عملائك في واتساب فورًا بالعربية على مدار الساعة بمعلومات نشاطك، يستقبل الحجوزات وينظّم الطلبات حتى لا يضيع أحد، ويحوّل الحالات المهمة والأسئلة المعقدة إليك مباشرة. الإلغاء في أي وقت.',
       descEn: 'Replies to your clients on WhatsApp instantly, in Arabic, around the clock, using your business information; takes bookings and organizes requests so nobody is lost; and hands important cases and complex questions straight to you. Cancel anytime.',
-      aliases: ['الاستقبال الذكي', 'استقبال', 'واتساب', 'رد تلقائي', 'شات بوت', 'receptionist', 'chatbot', 'whatsapp'] }
+      aliases: ['الاستقبال الذكي', 'استقبال', 'واتساب', 'رد تلقائي', 'شات بوت', 'رد على عملاء', 'حجوزات واتساب', 'مواعيد واتساب', 'سكرتير', 'receptionist', 'chatbot', 'whatsapp'] }
   ];
   var WEEKDAYS = [
     { id: 'sat', ar: 'السبت', en: 'Saturday', aliases: ['السبت', 'saturday'] },
@@ -4372,14 +4365,13 @@ window.Ansivo = (function () {
   ];
   var STR = {
     ar: {
-      title: 'الاستقبال الذكي — انسيفيو برو',
+      title: 'تحدث معنا',
       status: 'متاح الآن — يرد فورًا',
       note: 'اسألني عن خدمات انسيفيو برو وأسعارها وطريقة عملها، أو اطلب معاينة لنشاطك قبل أي دفع.',
-      close: 'إغلاق الاستقبال الذكي',
+      close: 'إغلاق المحادثة',
       placeholder: 'اكتب رسالتك… مثال: كم سعر نظام النمو؟',
       placeholderName: 'اكتب اسمك الكريم…',
-      send: 'إرسال', inputLabel: 'رسالتك إلى الاستقبال الذكي',
-      quick: ['الأسعار', 'الخدمات', 'اطلب معاينة'],
+      send: 'إرسال', inputLabel: 'رسالتك',
       greeting: 'أهلًا بك في انسيفيو برو — حضورٌ يُرى… وثقةٌ تُحجز.\nأقدر أعرّفك بخدماتنا وأسعارنا الثابتة شاملة الضريبة وطريقة عملنا، وأرتّب لك طلب معاينة قبل أي دفع.\nاكتب «اطلب معاينة» للبدء، أو «موظف» ليتواصل معك أحد الفريق.',
       help: 'أهلًا بك في انسيفيو برو. أقدر أساعدك في: الخدمات، الأسعار، طريقة العمل، المعاينة قبل الدفع، وأعمالنا.\nاكتب «اطلب معاينة» لترتيب معاينة لنشاطك، أو «موظف» ليتواصل معك أحد الفريق، أو راسلنا على hello@ansivo.pro.',
       thanks: 'عفوًا، سعيد بخدمتك. هل تريد معرفة الأسعار، أم ترتيب طلب معاينة لنشاطك؟',
@@ -4413,22 +4405,24 @@ window.Ansivo = (function () {
       askTime: 'أي ساعة تناسبك؟ (مثال: ٧ مساءً)',
       today: 'اليوم', tomorrow: 'غدًا', dayAfter: 'بعد غد',
       am: 'صباحًا', pm: 'مساءً', noon: 'ظهرًا',
-      dayChips: ['اليوم', 'غدًا', 'السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'],
-      timeChips: ['10 صباحًا', '12 ظهرًا', '5 مساءً', '7 مساءً'],
+      clarifyNeed: 'أهلًا بك، يسعدنا نساعدك. عشان أرشّح لك الأنسب، هدفك الأقرب لأي واحد؟\n• موقع وحجوزات ومتابعة عملاء\n• ظهور أوضح في جوجل والذكاء الاصطناعي\n• رد واتساب فوري وحجز مواعيد\nاكتب اللي يناسبك بكلماتك، ونرتّب لك معاينة قبل أي دفع.',
+      clarifyBookings: 'تمام، الحجوزات هدف مهم. تقصد حجوزات من موقعك، ولا رد وحجز مواعيد على واتساب؟ اكتب اللي تقصده، ونرتّب لك معاينة قبل أي دفع.',
+      problemReception: 'دي بالضبط المشكلة اللي بيحلّها موظف الاستقبال الذكي: رد فوري على واتساب بالعربية على مدار الساعة، وحجز وتنظيم للطلبات حتى لا يضيع أحد. اكتب «اطلب معاينة» ونرتّبها لك قبل أي دفع.',
+      problemVisibility: 'لو العميل مش بيلاقيك، فالبداية من الظهور: تدقيق الظهور في الذكاء الاصطناعي يفحص حضورك في جوجل وأدوات الذكاء الاصطناعي ويصلح الفجوات الأساسية. اكتب «اطلب معاينة» ونبدأ بفحص مجاني لظهورك الحالي.',
+      problemSite: 'نظام النمو المتكامل بيجمع لك موقعًا أو متجرًا جاهزًا ومحتوى 30 يومًا ونظام عملاء ومتابعة في منظومة واحدة، مع معاينة قبل الدفع. اكتب «اطلب معاينة» ونرتّبها لنشاطك.',
       ticketTitle: 'طلب معاينة جاهز', trial: 'على الموقع',
       fName: 'الاسم', fService: 'الخدمة', fDay: 'اليوم', fTime: 'الساعة', fPrice: 'السعر',
       ticketNote: 'جهّزنا طلب معاينتك هنا داخل المحادثة، لكنه لم يُرسل تلقائيًا. أكمله من نموذج طلب المعاينة بالأسفل أو راسلنا على hello@ansivo.pro، وسيتواصل معك فريق انسيفيو برو في اليوم والوقت اللذين اخترتهما. المعاينة قبل أي دفع، والعقد والفاتورة قبل أي مقدم.',
       cta: 'أكمل طلب المعاينة المجانية'
     },
     en: {
-      title: 'AI Receptionist — Ansivo',
+      title: 'Talk to us',
       status: 'Available now — replies instantly',
       note: 'Ask me about Ansivo services, prices and how we work, or request a preview for your business before any payment.',
-      close: 'Close the AI receptionist',
+      close: 'Close the chat',
       placeholder: 'Type your message… e.g. How much is the Growth System?',
       placeholderName: 'Type your name…',
-      send: 'Send', inputLabel: 'Your message to the AI receptionist',
-      quick: ['Prices', 'Services', 'Request a preview'],
+      send: 'Send', inputLabel: 'Your message',
       greeting: 'Welcome to Ansivo — a presence that is seen, and trust that gets booked.\nI can walk you through our services, our fixed tax-inclusive prices and how we work, and arrange a preview request before any payment.\nType “Request a preview” to start, or “human” to reach our team.',
       help: 'Welcome to Ansivo. I can help with: services, prices, how we work, the preview before payment, and our work.\nType “Request a preview” to arrange a preview for your business, “human” to reach our team, or email hello@ansivo.pro.',
       thanks: 'You are welcome — happy to help. Would you like to see prices, or arrange a preview request for your business?',
@@ -4462,8 +4456,11 @@ window.Ansivo = (function () {
       askTime: 'What time suits you? (e.g. 7 PM)',
       today: 'Today', tomorrow: 'Tomorrow', dayAfter: 'Day after tomorrow',
       am: 'AM', pm: 'PM', noon: 'PM',
-      dayChips: ['Today', 'Tomorrow', 'Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      timeChips: ['10 AM', '12 PM', '5 PM', '7 PM'],
+      clarifyNeed: 'Welcome — happy to help. So I can point you to the right fit, which goal is closest?\n• A website with bookings and client follow-up\n• Clearer visibility on Google and in AI answers\n• Instant WhatsApp replies and appointment booking\nType whichever fits, in your own words, and we will arrange a preview before any payment.',
+      clarifyBookings: 'Bookings are a great goal. Do you mean bookings through your website, or replies and appointment booking on WhatsApp? Type which one you mean, and we will arrange a preview before any payment.',
+      problemReception: 'That is exactly what the AI Receptionist solves: instant Arabic replies on WhatsApp around the clock, with bookings and requests organized so nobody is lost. Type “Request a preview” and we will arrange it before any payment.',
+      problemVisibility: 'If clients cannot find you, visibility is the place to start: the GEO Audit & Fix checks your presence on Google and in AI answers and fixes the core gaps. Type “Request a preview” and we will start with a free check of your current visibility.',
+      problemSite: 'The Premium Growth System brings you a ready website or store, 30 days of content, and a client follow-up system in one system, with a preview before you pay. Type “Request a preview” and we will arrange it for your business.',
       ticketTitle: 'Preview request ready', trial: 'On this site',
       fName: 'Name', fService: 'Service', fDay: 'Day', fTime: 'Time', fPrice: 'Price',
       ticketNote: 'We prepared your preview request here in the chat, but it was not sent automatically. Complete it in the preview request form below or email hello@ansivo.pro, and the Ansivo team will contact you on the day and time you chose. The preview comes before any payment, and the contract and invoice before any deposit.',
@@ -4484,21 +4481,87 @@ window.Ansivo = (function () {
 
   /* --- knowledge + booking logic, mirrored from the WhatsApp
      receptionist (ansivo.config.js) --- */
+  /* Deep NLU, client-side: Arabic letters/diacritics/numbers are
+     normalized, Egyptian/Saudi dialect and mixed English are mapped
+     to canonical words, and near-miss spellings are corrected by
+     fuzzy token matching — so messy free typing still lands on the
+     right intent. Nothing here invents facts; replies come from the
+     knowledge strings above. */
   function normalize(text) {
-    return String(text || '')
+    var n = String(text || '')
       .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); })
-      .replace(/[ً-ٰٟ]/g, '')
-      .replace(/[إأآ]/g, 'ا')
-      .replace(/ى/g, 'ي')
-      .replace(/ة/g, 'ه')
-      .trim().toLowerCase();
+      .replace(/[۰-۹]/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d); })
+      .replace(/[ً-ٰٟـ]/g, '')
+      .replace(/[إأآٱ]/g, 'ا').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي')
+      .replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+      .toLowerCase()
+      .replace(/[؟?!.،,؛;:()«»"'“”]/g, ' ')
+      .replace(/(.)\1{2,}/g, '$1')
+      .replace(/\s+/g, ' ').trim();
+    /* dialect + synonyms -> canonical */
+    n = n
+      .replace(/شات\s*جي\s*بي\s*تي|تشات\s*جي\s*بي\s*تي|جي\s*بي\s*تي|chat\s*gpt|chatgpt/g, 'شات جي بي تي')
+      .replace(/واتس\s*اب|وتساب|واتساب|whats\s*app|whatsapp/g, 'واتساب')
+      .replace(/ويب\s*سايت|ويبسايت|سايت|website|web\s*site|landing\s*page|لاندنج/g, 'موقع')
+      .replace(/قوقل|google/g, 'جوجل').replace(/\bseo\b/g, 'سيو')
+      .replace(/\bbookings?\b/g, 'حجوزات').replace(/\bpreview\b/g, 'معاينه')
+      .replace(/\bservices?\b/g, 'خدمات').replace(/\bdiscount\b/g, 'خصم')
+      .replace(/how\s*much|\bprice\b|\bcost\b/g, 'سعر')
+      .replace(/زباين|زبائن|\bclients?\b/g, 'عملاء')
+      .replace(/عاوز|ابغى|ابغي|ابي|ودي|نفسي|محتاج|احتاج|يلزمني|\bwant\b|\bneed\b/g, 'عايز')
+      .replace(/ازاي|شلون|كيفاش/g, 'كيف').replace(/امتى/g, 'متى')
+      .replace(/فين|وين/g, 'وين').replace(/ليش/g, 'ليه')
+      .replace(/ايش|وش|شنو|شو/g, 'ايه')
+      .replace(/النهارده/g, 'اليوم').replace(/بكره|باجر/g, 'غدا')
+      .replace(/سعركم|اسعاركم|التكلفه|تكلفه|الثمن|بكم|بكام|قديش|شقد/g, 'سعر')
+      .replace(/(^|\s)كام(\s|$)/g, '$1سعر$2')
+      .replace(/تخفيض|تنزيلات/g, 'خصم')
+      .replace(/\s+/g, ' ').trim();
+    return n;
   }
+  var KEYWORDS = ['سعر','اسعار','خدمات','معاينه','موقع','متجر','محتوى','ظهور','جوجل','واتساب',
+    'حجوزات','حجز','مواعيد','استقبال','خصم','عرض','دفع','عقد','فاتوره','مقدم','ضريبه',
+    'استرداد','الغاء','اعمال','نماذج','نتائج','ضمان','مده','تنفيذ','تسليم','دعم','متابعه',
+    'مؤسس','فريق','تواصل','ايميل','عنوان','عياده','عيادات','عملاء','تسويق','مبيعات','موظف'];
+  function editDist(a, b) {
+    var i, j, prev = [], cur = [];
+    for (j = 0; j <= b.length; j++) prev[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      cur[0] = i;
+      for (j = 1; j <= b.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1,
+          prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[b.length];
+  }
+  function correctTypos(n) {
+    return n.split(' ').map(function (tok) {
+      if (tok.length < 4 || /^\d+$/.test(tok)) return tok;
+      var prefix = '', core = tok;
+      if (core.indexOf('ال') === 0 && core.length > 5) { prefix = 'ال'; core = core.slice(2); }
+      if (KEYWORDS.indexOf(core) !== -1) return tok;
+      var stem = core.replace(/(كو|كم|نا)$/, '');
+      if (stem !== core && KEYWORDS.indexOf(stem) !== -1) return prefix + stem;
+      var best = null, bestD = 99;
+      KEYWORDS.forEach(function (k) {
+        if (Math.abs(k.length - core.length) > 2) return;
+        var d = editDist(core, k);
+        if (d < bestD) { bestD = d; best = k; }
+      });
+      var limit = core.length >= 8 ? 2 : 1;
+      return (best && bestD <= limit) ? prefix + best : tok;
+    }).join(' ');
+  }
+  function understood(text) { return correctTypos(normalize(text)); }
   function extractBooking(text, awaiting) {
-    var n = normalize(text), out = {}, i, j;
+    var n = understood(text), out = {}, i, j;
     var nameMatch = text.match(/(?:اسمي|الاسم|أنا|انا)\s+([\u0600-\u06FF]{2,}(?:\s+[\u0600-\u06FF]{2,})?)/) ||
       text.match(/(?:my name is|i am|i'm|name is)\s+([A-Za-z]{2,}(?:\s+[A-Za-z]{2,})?)/i);
     if (nameMatch && !/^(عايز|عاوز|ابغي|أبغي|اريد|أريد|محتاج|booking|looking|interested|here|requesting)/i.test(nameMatch[1])) {
-      out.name = nameMatch[1].trim().replace(/[،,.]+$/, '');
+      out.name = nameMatch[1].trim().replace(/[،,.]+$/, '')
+        .replace(/\s+(من|في|عند|صاحب|مدير)$/, '');
     }
     var best = null, bestLen = 0;
     SERVICES.forEach(function (s) {
@@ -4508,8 +4571,8 @@ window.Ansivo = (function () {
       });
     });
     if (best) out.service = best.id;
-    if (/(بعد بكره|بعد بكرة|بعد غد|day after tomorrow)/.test(n)) out.day = 'dayAfter';
-    else if (/(بكره|بكرة|غدا|باكر|tomorrow)/.test(n)) out.day = 'tomorrow';
+    if (/(بعد غدا|بعد غد|day after tomorrow)/.test(n)) out.day = 'dayAfter';
+    else if (/(غدا|باكر|tomorrow)/.test(n)) out.day = 'tomorrow';
     else if (/(اليوم|النهارده|النهاردة|today)/.test(n)) out.day = 'today';
     else {
       for (i = 0; i < WEEKDAYS.length; i++) {
@@ -4519,10 +4582,21 @@ window.Ansivo = (function () {
         if (out.day) break;
       }
     }
-    var timeMatch = n.match(/(\d{1,2})(?::(\d{2}))?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|مغربا|مغرب|am|pm)?/);
+    var wordHours = { 'واحده':1,'واحد':1,'اتنين':2,'اثنين':2,'تلاته':3,'ثلاثه':3,'اربعه':4,'خمسه':5,
+      'سته':6,'سبعه':7,'تمانيه':8,'ثمانيه':8,'تسعه':9,'عشره':10,'حداشر':11,'اتناشر':12,
+      'one':1,'two':2,'three':3,'four':4,'five':5,'six':6,'seven':7,'eight':8,'nine':9,'ten':10,'eleven':11,'twelve':12 };
+    var wh = n.match(/(?:الساعه\s+)?(واحده|واحد|اتنين|اثنين|تلاته|ثلاثه|اربعه|خمسه|سته|سبعه|تمانيه|ثمانيه|تسعه|عشره|حداشر|اتناشر|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(\s+ونص|\s+وربع)?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|am|pm)?/);
+    if (wh && (awaiting === 'time' || /(الساعه|صباح|مساء|ظهر|عصر|am|pm)/.test(n))) {
+      var wap = wh[3] || '';
+      out.time = { h: wordHours[wh[1]], m: wh[2] ? (wh[2].indexOf('نص') !== -1 ? '30' : '15') : '00',
+        ap: /صباح|am/.test(wap) ? 'am' : /ظهر/.test(wap) ? 'noon' : wap ? 'pm' : '' };
+    }
+    var timeMatch = out.time ? null : n.match(/(\d{1,2})(?::(\d{2}))?(\s+ونص|\s+وربع)?\s*(صباحا|صباح|مساء|ظهرا|ظهر|عصرا|عصر|مغربا|مغرب|am|pm)?/);
     var hasTimeContext = /(ساعه|صباح|مساء|ظهر|عصر|مغرب|\bam\b|\bpm\b|:)/.test(n);
     if (timeMatch && (hasTimeContext || awaiting === 'time')) {
-      var h = parseInt(timeMatch[1], 10), m = timeMatch[2] || '00', ap = timeMatch[3] || '';
+      var h = parseInt(timeMatch[1], 10),
+        m = timeMatch[2] || (timeMatch[3] ? (timeMatch[3].indexOf('نص') !== -1 ? '30' : '15') : '00'),
+        ap = timeMatch[4] || '';
       if (h >= 0 && h <= 23 && parseInt(m, 10) <= 59) {
         var apKey = /صباح|am/.test(ap) ? 'am' : /ظهر/.test(ap) ? 'noon' : ap ? 'pm' : '';
         out.time = { h: h, m: m, ap: apKey };
@@ -4567,16 +4641,16 @@ window.Ansivo = (function () {
       /(خدمه العملاء|اكلم حد|اتكلم مع حد|عايز موظف|ابغي موظف|اريد موظف|human|real person|talk to someone|speak to someone)/.test(n);
   }
   function handleMessage(text) {
-    var n = normalize(text), s = S();
+    var n = understood(text), s = S();
     if (wantsHandoff(n)) {
-      session.booking = {}; session.inBooking = false;
+      session.booking = {}; session.inBooking = false; session.clarify = null;
       return { reply: s.handoff, cta: 'mail' };
     }
     var awaitingBefore = awaitingField();
     var found = extractBooking(text, awaitingBefore);
-    var bookingVerb = /(اطلب معاينه|طلب معاينه|عايز معاينه|ابغي معاينه|ابغى معاينه|اريد معاينه|احجز معاينه|حجز معاينه|^معاينه$|^preview$|request a preview|request preview|book a preview|preview request)/.test(n);
-    var wantsVerb = /(عايز|عاوز|ابغي|ابغى|اريد|محتاج|want|need|interested)/.test(n);
-    var priceIntent = /(سعر|اسعار|بكام|(^|\s)كم(\s|$)|price|cost|how much)/.test(n);
+    var bookingVerb = /(اطلب معاينه|طلب معاينه|عايز معاينه|اريد معاينه|احجز معاينه|حجز معاينه|^معاينه$|request a preview|request preview|book a preview|preview request)/.test(n);
+    var wantsVerb = /(عايز|اريد|interested|looking for)/.test(n);
+    var priceIntent = /(سعر|اسعار|(^|\s)كم(\s|$))/.test(n) && !/(كم يوم|كم مده)/.test(n);
     var fillsAwaiting = awaitingBefore && found[awaitingBefore];
 
     /* The launch offer is mentioned only when a discount is asked for. */
@@ -4585,8 +4659,48 @@ window.Ansivo = (function () {
       if (session.inBooking && awaitingBefore) offer += '\n\n' + askFor(awaitingBefore);
       return { reply: offer };
     }
-    if (/^(السلام عليكم|مرحبا|مرحبًا|هلا|اهلا|أهلا|hello|hi|hey)[\s!.،]*$/.test(n) && !session.inBooking) {
+    if (/^(السلام عليكم|مرحبا|هلا|اهلا|hello|hi|hey)$/.test(n) && !session.inBooking) {
       return { reply: s.greeting };
+    }
+    /* Ambiguous need -> one warm clarifying question (typed answer,
+       no chips); the next message resolves it into a service. */
+    if (session.clarify && !session.inBooking) {
+      var clarified = found.service ||
+        (/(واتساب|رد|مواعيد)/.test(n) ? 'receptionist' :
+         /(موقع|متجر|حجوزات)/.test(n) ? 'growth' :
+         /(جوجل|ظهور|بحث)/.test(n) ? 'audit' : null);
+      if (clarified) {
+        session.clarify = null;
+        session.inBooking = true;
+        session.booking.service = clarified;
+        if (found.name) session.booking.name = found.name;
+        var csv = serviceById(clarified);
+        return { reply: csv[lang()] + ' — ' + priceOf(csv) + '\n' + askFor('name') };
+      }
+      if (!priceIntent && !bookingVerb) return { reply: s.clarifyNeed };
+      session.clarify = null;
+    }
+    if (!session.inBooking && !priceIntent && !bookingVerb) {
+      if (/(بنرد متاخر|رد متاخر|رسايل كتير|رسائل كتير|حجوزات ضايعه|طلبات ضايعه|بنخسر عملاء|عملاء بيضيعوا|محدش بيرد|ما نلحق نرد|الرد بطيء)/.test(n)) {
+        return { reply: s.problemReception };
+      }
+      if (/(محدش بيلاقينا|مش بيلاقونا|مش ظاهرين|ما نظهر|مش بنظهر|ظهورنا ضعيف|ما احد يلقانا|لا يجدنا)/.test(n)) {
+        return { reply: s.problemVisibility };
+      }
+      if (/(معندناش موقع|ما عندنا موقع|موقعنا قديم|موقعنا بطيء|موقع بطيء|بدون موقع)/.test(n)) {
+        return { reply: s.problemSite };
+      }
+      if (/(حجوزات|مواعيد)/.test(n) && wantsVerb && !found.service) {
+        session.clarify = 'bookings';
+        return { reply: s.clarifyBookings };
+      }
+      if ((/(عملاء اكتر|عملاء اكثر|ازود عملاء|زياده عملاء|اجيب عملاء|تسويق|مبيعات اكتر|حضور اقوي|حضور اقوى)/.test(n) ||
+           /(مش عارف ابدا|ما اعرف ابدا|ابدا منين|من وين ابدا|ساعدوني|عايز حاجه|عايز شي)/.test(n) ||
+           (/^(عندي|انا صاحب|صاحب)/.test(n) && /(عياده|نشاط|شركه|متجر|مطعم|مكتب)/.test(n) && !found.service)) &&
+          !found.service) {
+        session.clarify = 'need';
+        return { reply: s.clarifyNeed };
+      }
     }
 
     var faqReply = null;
@@ -4596,7 +4710,7 @@ window.Ansivo = (function () {
       faqReply = s.refund;
     } else if (/(الغاء|إلغاء|cancel)/.test(n)) {
       faqReply = s.cancel;
-    } else if (/(معاينه.*قبل|قبل.*دفع|اشوف.*قبل|هل.*معاينه|فيه معاينه|في معاينه|يوجد معاينه|preview before|before.*pay|see.*before)/.test(n)) {
+    } else if (/(معاينه.*قبل|قبل.*دفع|اشوف.*قبل|هل.*معاينه|فيه معاينه|في معاينه|يوجد معاينه|معاينه مجانيه|preview before|before.*pay|see.*before)/.test(n)) {
       faqReply = s.preview;
     } else if (/(دفع|ادفع|مقدم|عقد|فاتوره|تقسيط|payment|deposit|contract|invoice|installment|pay)/.test(n)) {
       faqReply = s.payment;
@@ -4620,11 +4734,11 @@ window.Ansivo = (function () {
         : s.pricesIntro + '\n' + SERVICES.map(function (sv) {
             return '• ' + sv[lang()] + ': ' + priceOf(sv);
           }).join('\n') + '\n' + s.pricesOutro;
-    } else if (/(خدماتكم|الخدمات|ايه الخدمات|ماذا تقدمون|services|what do you offer|what do you do)/.test(n)) {
+    } else if (/(خدماتكم|الخدمات|(^|\s)خدمات(\s|$)|ايه الخدمات|ماذا تقدمون|what do you offer|what do you do)/.test(n)) {
       faqReply = s.servicesIntro + '\n' + SERVICES.map(function (sv) {
         return '• ' + sv[lang()] + ' — ' + descOf(sv) + '\n' + priceOf(sv);
       }).join('\n') + '\n' + s.servicesOutro;
-    } else if (/(واتساب|whatsapp)/.test(n) && !bookingVerb) {
+    } else if (/(واتساب)/.test(n) && !bookingVerb && !wantsVerb) {
       faqReply = s.whatsapp;
     } else if (/(ايميل|بريد|تواصل|اتصل|رقمكم|email|contact|phone)/.test(n)) {
       faqReply = s.contact;
@@ -4650,6 +4764,7 @@ window.Ansivo = (function () {
     var wantsBooking = bookingVerb || (wantsVerb && found.service) ||
       /^(ابدأ|ابدا|start|lets start|let's start)$/.test(n) || session.inBooking;
     if (wantsBooking) {
+      var freshServiceAsk = !session.inBooking && !bookingVerb && wantsVerb && found.service;
       session.inBooking = true;
       Object.keys(found).forEach(function (k) { session.booking[k] = found[k]; });
       if (awaitingBefore === 'name' && !session.booking.name) {
@@ -4660,7 +4775,15 @@ window.Ansivo = (function () {
         }
       }
       var next = awaitingField();
-      if (next) return { reply: askFor(next) };
+      if (next) {
+        if (freshServiceAsk && next === 'name') {
+          var fsv = serviceById(session.booking.service);
+          return { reply: fsv[lang()] + ' — ' + priceOf(fsv) +
+            (lang() === 'en' ? '\nWe start with a preview before any payment. ' : '\nنبدأ بمعاينة قبل أي دفع. ') +
+            s.askName };
+        }
+        return { reply: askFor(next) };
+      }
       var booking = session.booking;
       session.booking = {}; session.inBooking = false;
       return { ticket: booking };
@@ -4710,20 +4833,9 @@ window.Ansivo = (function () {
     els.log.appendChild(box);
     scrollLog();
   }
-  function chipButton(label) {
-    var b = el('button', 'chip', label);
-    b.type = 'button';
-    b.setAttribute('data-rc-send', label);
-    return b;
-  }
-  function renderContextual() {
-    els.contextual.innerHTML = '';
-    var awaiting = awaitingField(), s = S(), labels = [];
-    if (awaiting === 'service') labels = SERVICES.map(function (sv) { return sv[lang()]; });
-    else if (awaiting === 'day') labels = s.dayChips;
-    else if (awaiting === 'time') labels = s.timeChips;
-    labels.forEach(function (label) { els.contextual.appendChild(chipButton(label)); });
-    els.input.placeholder = awaiting === 'name' ? s.placeholderName : s.placeholder;
+  function updatePlaceholder() {
+    var s = S();
+    els.input.placeholder = awaitingField() === 'name' ? s.placeholderName : s.placeholder;
   }
   function refreshLabels() {
     var s = S();
@@ -4733,9 +4845,7 @@ window.Ansivo = (function () {
     els.close.setAttribute('aria-label', s.close);
     els.send.textContent = s.send;
     els.inputLabel.textContent = s.inputLabel;
-    els.quick.innerHTML = '';
-    s.quick.forEach(function (label) { els.quick.appendChild(chipButton(label)); });
-    renderContextual();
+    updatePlaceholder();
   }
   function botTurn(text) {
     var typing = el('div', 'rc-msg bot rc-typing');
@@ -4763,7 +4873,7 @@ window.Ansivo = (function () {
             scrollLog();
           }
         }
-        renderContextual();
+        updatePlaceholder();
         resolve();
       }, reduced ? 0 : 420);
     });
@@ -4801,11 +4911,6 @@ window.Ansivo = (function () {
     els.log.setAttribute('aria-live', 'polite');
     panel.appendChild(els.log);
 
-    els.contextual = el('div', 'rc-chips');
-    panel.appendChild(els.contextual);
-    els.quick = el('div', 'rc-chips rc-quick');
-    panel.appendChild(els.quick);
-
     var form = el('form', 'rc-form');
     els.inputLabel = el('label', 'rc-sr');
     els.inputLabel.htmlFor = 'rcInput';
@@ -4828,8 +4933,6 @@ window.Ansivo = (function () {
     panel.appendChild(form);
 
     panel.addEventListener('click', function (e) {
-      var chip = e.target.closest('[data-rc-send]');
-      if (chip) { send(chip.getAttribute('data-rc-send')); return; }
       var ctaBtn = e.target.closest('[data-rc-cta]');
       if (ctaBtn) {
         var formId = ctaBtn.getAttribute('data-rc-cta');
