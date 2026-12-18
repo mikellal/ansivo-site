@@ -6,6 +6,7 @@
 <title>VELORA CLINIC — عيادة فيلورا | أسنان · جلدية · طب وقائي · تأهيل</title>
 <meta name="description" content="عيادة فيلورا: زراعة وتجميل الأسنان، الجلدية والتجميل، الطب الوقائي، والعلاج الطبيعي والتأهيل. احجز موعدك مع طبيبك في دقائق.">
 <link rel="canonical" href="https://ansivo.pro/velora/">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Marcellus&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
@@ -423,6 +424,50 @@ footer ul a:hover{color:var(--gold)}
   *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ---------- photographic sections ---------- */
+.photo-banner{position:relative;overflow:hidden;border-radius:30px;min-height:420px;display:flex;align-items:flex-end;color:var(--ivory);box-shadow:var(--sh)}
+.photo-banner>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.photo-banner:hover>img{transform:scale(1.05)}
+.photo-banner:after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(16,28,23,.92),rgba(16,28,23,.25) 55%,transparent)}
+.photo-banner .pb-in{position:relative;z-index:2;padding:44px;max-width:680px}
+.photo-banner h2,.photo-banner h3{font-size:clamp(26px,3.6vw,42px);margin:10px 0 10px}
+.photo-banner p{color:#e2e7da;font-size:16px}
+.banner-sec{padding:0 0 104px}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:230px;gap:18px}
+.g-item{position:relative;border-radius:22px;overflow:hidden;border:0;padding:0;background:var(--ink);text-align:start}
+.g-item.tall{grid-row:span 2}
+.g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.g-item:hover img,.g-item:focus-visible img{transform:scale(1.08)}
+.g-item .g-cap{position:absolute;inset:auto 0 0;padding:44px 20px 16px;color:#fff;font-weight:600;font-size:15px;
+  background:linear-gradient(to top,rgba(16,28,23,.9),transparent)}
+.g-item .g-cap small{display:block;font-weight:400;color:#d5dccf;font-size:13px}
+.panel-photo{width:calc(100% + 84px);max-width:none;margin:-42px -42px 30px;height:250px;object-fit:cover}
+.panel{overflow:hidden}
+.faq-photo{width:100%;height:380px;object-fit:cover;border-radius:26px;margin-top:34px;box-shadow:var(--sh)}
+.journey-photo{margin-bottom:56px;min-height:340px}
+.contact-photo{margin-bottom:26px;min-height:360px}
+.book-sec{background:linear-gradient(rgba(16,28,23,.93),rgba(16,28,23,.96)),url('img/booking-bg.webp') center/cover no-repeat var(--ink)}
+.cta-band{background:linear-gradient(120deg,rgba(28,53,43,.94),rgba(36,70,58,.82)),url('img/contact-bg.webp') center/cover no-repeat}
+.summary .sum-photo{width:100%;height:170px;object-fit:cover;border-radius:18px;margin-bottom:20px}
+.hero-card .hc-photo{width:100%;height:120px;object-fit:cover;border-radius:14px;margin-bottom:16px}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(10,18,14,.94);display:none;place-items:center;padding:24px}
+.lightbox.open{display:grid}
+.lightbox figure{max-width:min(1020px,94vw);text-align:center}
+.lightbox img{max-width:100%;max-height:78svh;width:auto;height:auto;margin-inline:auto;border-radius:20px;object-fit:contain}
+.lightbox figcaption{color:var(--ivory);margin-top:16px;font-size:16px}
+.lb-close{position:absolute;top:20px;inset-inline-end:20px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(247,242,232,.5);
+  background:transparent;color:#fff;font-size:24px}
+@media(max-width:1080px){.gallery-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:820px){
+  .banner-sec{padding-bottom:72px}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px;gap:12px}
+  .photo-banner{min-height:340px}.photo-banner .pb-in{padding:28px 22px}
+  .panel-photo{width:calc(100% + 48px);margin:-30px -24px 24px;height:210px}
+  .faq-photo{height:300px}
+}
+@media(max-width:420px){.gallery-grid{grid-auto-rows:150px}.g-item .g-cap{font-size:13.5px;padding:36px 14px 12px}}
+
 @media print{
   header,.mobile-cta,.summary,.book-nav,.success .acts,footer,.marquee{display:none!important}
   body{padding:0}.book-sec{background:#fff;color:#000;padding:20px 0}
@@ -442,6 +487,7 @@ footer ul a:hover{color:var(--gold)}
       <a href="#specialties">التخصصات</a>
       <a href="#services">الخدمات والأسعار</a>
       <a href="#doctors">الأطباء</a>
+      <a href="#gallery">معرض العيادة</a>
       <a href="#journey">رحلة العلاج</a>
       <a href="#insurance">التأمين</a>
       <a href="#faq">الأسئلة الشائعة</a>
@@ -459,6 +505,7 @@ footer ul a:hover{color:var(--gold)}
   <a href="#specialties">التخصصات<small>أسنان · جلدية · طب وقائي · تأهيل</small></a>
   <a href="#services">الخدمات والأسعار<small>أسعار واضحة قبل ما تبدأ</small></a>
   <a href="#doctors">الأطباء<small>تعرّف على فريقك العلاجي</small></a>
+  <a href="#gallery">معرض العيادة<small>جولة مصورة داخل فيلورا</small></a>
   <a href="#booking">حجز موعد<small>اختر طبيبك وموعدك في دقائق</small></a>
   <a href="#faq">الأسئلة الشائعة<small>كل اللي محتاج تعرفه قبل الزيارة</small></a>
   <a href="#contact">تواصل معنا<small>العنوان وساعات العمل</small></a>
@@ -468,7 +515,7 @@ footer ul a:hover{color:var(--gold)}
 <!-- ================= HERO ================= -->
 <section class="hero" id="top">
   <div class="hero-media" id="heroMedia">
-    <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=2000&q=80" alt="طبيب يستشير مريضة داخل عيادة فيلورا" fetchpriority="high">
+    <img src="img/hero.webp" alt="غرفة علاج أسنان فاخرة داخل عيادة فيلورا" width="1400" height="875" fetchpriority="high" decoding="async">
   </div>
   <div class="wrap">
     <div class="hero-in">
@@ -487,6 +534,7 @@ footer ul a:hover{color:var(--gold)}
     </div>
   </div>
   <aside class="hero-card rv in d3" aria-label="حجز سريع">
+    <img class="hc-photo" src="img/gallery-8.webp" alt="طبيبة من فريق عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
     <h3>موعدك القادم يبدأ هنا</h3>
     <p>اختر طبيبك والخدمة والوقت المناسب، واستلم تأكيد الحجز فورًا.</p>
     <div class="row"><span>أقرب المواعيد</span><b id="heroNext">جارٍ التحقق…</b></div>
@@ -503,8 +551,8 @@ footer ul a:hover{color:var(--gold)}
 <section class="sec">
   <div class="wrap about">
     <div class="about-media rv">
-      <img class="main-img" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=80" alt="غرفة علاج أسنان حديثة داخل العيادة" loading="lazy">
-      <img class="small-img" src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80" alt="جلسة عناية بالبشرة" loading="lazy">
+      <img class="main-img" src="img/about-main.webp" alt="طبيب أسنان يعالج مريضًا داخل عيادة فيلورا" width="853" height="1067" loading="lazy" decoding="async">
+      <img class="small-img" src="img/about-small.webp" alt="جلسة عناية بالبشرة داخل عيادة فيلورا" width="800" height="600" loading="lazy" decoding="async">
       <div class="badge"><b>4 تخصصات</b><span>فريق واحد · ملف طبي واحد</span></div>
     </div>
     <div class="rv d1">
@@ -522,6 +570,19 @@ footer ul a:hover{color:var(--gold)}
   </div>
 </section>
 
+
+<!-- ================= PHOTO BANNER ================= -->
+<section class="banner-sec"><div class="wrap">
+  <div class="photo-banner rv">
+    <img src="img/about-wide.webp" alt="استشارة طبية داخل عيادة فيلورا" width="1400" height="599" loading="lazy" decoding="async">
+    <div class="pb-in">
+      <p class="eyebrow" style="color:var(--gold)">تجربة فيلورا</p>
+      <h2>مكان صُمم ليُشعرك بالهدوء…<br>قبل أن يبدأ العلاج</h2>
+      <p>غرف علاج خاصة، وإضاءة طبيعية، وفريق يستقبلك بالاسم. لأن راحتك النفسية جزء من خطة العلاج، لا تفصيلًا جانبيًا.</p>
+    </div>
+  </div>
+</div></section>
+
 <!-- ================= SPECIALTIES ================= -->
 <section class="sec spec-sec" id="specialties">
   <div class="wrap">
@@ -538,7 +599,7 @@ footer ul a:hover{color:var(--gold)}
     </div>
 
     <div class="spec-panel on" id="spec-dental">
-      <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80" alt="طبيب أسنان يعالج مريضًا" loading="lazy">
+      <img src="img/spec-dental.webp" alt="طبيب أسنان يعالج مريضًا" width="1000" height="750" loading="lazy" decoding="async">
       <div>
         <h3>ابتسامة مصممة على ملامحك، لا على قالب جاهز</h3>
         <p>نبدأ بتصوير رقمي ومسح ثلاثي الأبعاد، ونريك النتيجة المتوقعة قبل أي إجراء. زراعة بتخطيط جراحي رقمي، وقشرة تجميلية بسماكة مدروسة تحافظ على أسنانك الطبيعية قدر الإمكان.</p>
@@ -547,13 +608,13 @@ footer ul a:hover{color:var(--gold)}
           <li>تقويم شفاف غير مرئي</li><li>علاج جذور بالمجهر</li>
           <li>تبييض ليزر آمن على المينا</li><li>تركيبات زيركون وإيماكس</li>
         </ul>
-        <div class="spec-doc"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80" alt="د. عمر فاروق"><div><b>د. عمر فاروق</b>استشاري زراعة وجراحة الفم — رئيس قسم الأسنان</div></div>
+        <div class="spec-doc"><img src="img/doc-omar.webp" alt="د. عمر فاروق" width="700" height="875" loading="lazy" decoding="async"><div><b>د. عمر فاروق</b>استشاري زراعة وجراحة الفم — رئيس قسم الأسنان</div></div>
         <button class="btn gold" onclick="bookDoctor('omar')">احجز مع قسم الأسنان</button>
       </div>
     </div>
 
     <div class="spec-panel" id="spec-derma">
-      <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=80" alt="جلسة علاج بشرة احترافية" loading="lazy">
+      <img src="img/spec-derma.webp" alt="جلسة علاج بشرة احترافية" width="1000" height="750" loading="lazy" decoding="async">
       <div>
         <h3>جمال طبيعي… بيد طبيبة، لا بيد «ترند»</h3>
         <p>كل إجراء تجميلي يسبقه تشخيص طبي لنوع البشرة وتاريخها. نستخدم منتجات مسجلة ومعتمدة، بجرعات محافظة تحافظ على ملامحك، مع خطة عناية منزلية مكتوبة بعد كل جلسة.</p>
@@ -562,13 +623,13 @@ footer ul a:hover{color:var(--gold)}
           <li>علاج حب الشباب وآثاره</li><li>تقشير كيميائي طبي</li>
           <li>ليزر إزالة شعر وتفتيح</li><li>علاج تساقط الشعر بالبلازما</li>
         </ul>
-        <div class="spec-doc"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=200&q=80" alt="د. ليلى الشاذلي"><div><b>د. ليلى الشاذلي</b>استشاري الأمراض الجلدية والتجميل</div></div>
+        <div class="spec-doc"><img src="img/doc-layla.webp" alt="د. ليلى الشاذلي" width="700" height="875" loading="lazy" decoding="async"><div><b>د. ليلى الشاذلي</b>استشاري الأمراض الجلدية والتجميل</div></div>
         <button class="btn gold" onclick="bookDoctor('layla')">احجز مع قسم الجلدية</button>
       </div>
     </div>
 
     <div class="spec-panel" id="spec-preventive">
-      <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80" alt="طبيب يراجع نتائج فحوصات مع مريض" loading="lazy">
+      <img src="img/spec-preventive.webp" alt="طبيب يراجع نتائج فحوصات مع مريض" width="1000" height="750" loading="lazy" decoding="async">
       <div>
         <h3>اكتشف مبكرًا… تعالج أبسط</h3>
         <p>باقات فحص شامل مصممة حسب عمرك وتاريخك العائلي، لا قائمة تحاليل واحدة للجميع. تصلك النتائج مشروحة بلغة بسيطة، مع خطة متابعة وتذكير بمواعيد إعادة الفحص.</p>
@@ -577,13 +638,13 @@ footer ul a:hover{color:var(--gold)}
           <li>فحص فيتامينات وهرمونات</li><li>تقييم مخاطر القلب</li>
           <li>برامج إنقاص وزن طبية</li><li>تطعيمات وفحص ما قبل الزواج</li>
         </ul>
-        <div class="spec-doc"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80" alt="د. كريم ناصر"><div><b>د. كريم ناصر</b>استشاري الطب الطبيعي والتأهيل والطب الوقائي</div></div>
+        <div class="spec-doc"><img src="img/doc-karim.webp" alt="د. كريم ناصر" width="700" height="875" loading="lazy" decoding="async"><div><b>د. كريم ناصر</b>استشاري الطب الطبيعي والتأهيل والطب الوقائي</div></div>
         <button class="btn gold" onclick="bookDoctor('karim')">احجز فحصك الشامل</button>
       </div>
     </div>
 
     <div class="spec-panel" id="spec-physio">
-      <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1200&q=80" alt="تمارين تأهيل وعلاج طبيعي" loading="lazy">
+      <img src="img/spec-physio.webp" alt="تمارين تأهيل وعلاج طبيعي" width="1000" height="750" loading="lazy" decoding="async">
       <div>
         <h3>عد إلى حركتك… بخطة مقاسة بالتقدم</h3>
         <p>تقييم وظيفي كامل قبل أول جلسة، وأهداف مكتوبة تُقاس كل أسبوعين. علاج يدوي، وأجهزة موجات وصدمات، وتمارين منزلية مصورة تصلك على هاتفك.</p>
@@ -592,7 +653,7 @@ footer ul a:hover{color:var(--gold)}
           <li>إصابات الملاعب والرباط الصليبي</li><li>علاج طبيعي للحوامل</li>
           <li>تأهيل كبار السن والتوازن</li><li>برامج وضعية الجسم للمكتب</li>
         </ul>
-        <div class="spec-doc"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=200&q=80" alt="د. كريم ناصر"><div><b>د. كريم ناصر</b>استشاري الطب الطبيعي والتأهيل</div></div>
+        <div class="spec-doc"><img src="img/doc-karim.webp" alt="د. كريم ناصر" width="700" height="875" loading="lazy" decoding="async"><div><b>د. كريم ناصر</b>استشاري الطب الطبيعي والتأهيل</div></div>
         <button class="btn gold" onclick="bookDoctor('karim')">احجز جلسة تقييم</button>
       </div>
     </div>
@@ -624,12 +685,63 @@ footer ul a:hover{color:var(--gold)}
   </div>
 </section>
 
+<!-- ================= GALLERY ================= -->
+<section class="sec" id="gallery" style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow">معرض العيادة</p>
+      <h2>جولة مصورة…<br>داخل فيلورا</h2>
+      <p>صور من أجواء العيادة وأقسامها العلاجية. اضغط أي صورة لتكبيرها.</p>
+    </div>
+    <div class="gallery-grid">
+      <button class="g-item rv" data-full="img/gallery-1.webp" data-cap="غرف علاج الأسنان — تجهيزات رقمية وتعقيم مركزي" aria-label="تكبير صورة: غرف علاج الأسنان">
+        <img src="img/gallery-1.webp" alt="غرف علاج الأسنان في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">غرف علاج الأسنان<small>تجهيزات رقمية وتعقيم مركزي</small></span>
+      </button>
+      <button class="g-item tall rv" data-full="img/gallery-2.webp" data-cap="الجلدية والتجميل — جلسات بيد طبيبة مختصة" aria-label="تكبير صورة: الجلدية والتجميل">
+        <img src="img/gallery-2.webp" alt="الجلدية والتجميل في عيادة فيلورا" width="800" height="1067" loading="lazy" decoding="async">
+        <span class="g-cap">الجلدية والتجميل<small>جلسات بيد طبيبة مختصة</small></span>
+      </button>
+      <button class="g-item rv" data-full="img/gallery-3.webp" data-cap="تصميم الابتسامة — معاينة رقمية قبل التنفيذ" aria-label="تكبير صورة: تصميم الابتسامة">
+        <img src="img/gallery-3.webp" alt="تصميم الابتسامة في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">تصميم الابتسامة<small>معاينة رقمية قبل التنفيذ</small></span>
+      </button>
+      <button class="g-item rv" data-full="img/gallery-4.webp" data-cap="عناية البشرة — نضارة دون فترة نقاهة" aria-label="تكبير صورة: عناية البشرة">
+        <img src="img/gallery-4.webp" alt="عناية البشرة في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">عناية البشرة<small>نضارة دون فترة نقاهة</small></span>
+      </button>
+      <button class="g-item tall rv" data-full="img/gallery-5.webp" data-cap="التأهيل والحركة — خطط مقاسة بالتقدم" aria-label="تكبير صورة: التأهيل والحركة">
+        <img src="img/gallery-5.webp" alt="التأهيل والحركة في عيادة فيلورا" width="800" height="1067" loading="lazy" decoding="async">
+        <span class="g-cap">التأهيل والحركة<small>خطط مقاسة بالتقدم</small></span>
+      </button>
+      <button class="g-item rv" data-full="img/gallery-6.webp" data-cap="الطب الوقائي — فحص شامل ومتابعة دورية" aria-label="تكبير صورة: الطب الوقائي">
+        <img src="img/gallery-6.webp" alt="الطب الوقائي في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">الطب الوقائي<small>فحص شامل ومتابعة دورية</small></span>
+      </button>
+      <button class="g-item rv" data-full="img/gallery-7.webp" data-cap="أجواء الاسترخاء — راحة قبل الجلسة وبعدها" aria-label="تكبير صورة: أجواء الاسترخاء">
+        <img src="img/gallery-7.webp" alt="أجواء الاسترخاء في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">أجواء الاسترخاء<small>راحة قبل الجلسة وبعدها</small></span>
+      </button>
+      <button class="g-item rv" data-full="img/gallery-8.webp" data-cap="فريقنا الطبي — أطباء تحجز معهم بالاسم" aria-label="تكبير صورة: فريقنا الطبي">
+        <img src="img/gallery-8.webp" alt="فريقنا الطبي في عيادة فيلورا" width="900" height="675" loading="lazy" decoding="async">
+        <span class="g-cap">فريقنا الطبي<small>أطباء تحجز معهم بالاسم</small></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <!-- ================= JOURNEY ================= -->
 <section class="sec" id="journey">
   <div class="wrap">
     <div class="sec-head rv" style="margin-inline:auto;text-align:center">
       <p class="eyebrow">رحلة العلاج</p>
       <h2>من الحجز إلى المتابعة…<br>خمس خطوات واضحة</h2>
+    </div>
+    <div class="photo-banner journey-photo rv">
+      <img src="img/journey-bg.webp" alt="طبيب يستمع إلى مريضه في عيادة فيلورا" width="1400" height="599" loading="lazy" decoding="async">
+      <div class="pb-in"><p class="eyebrow" style="color:var(--gold)">رحلتك معنا</p>
+      <h3>نستمع أولًا… ثم نعالج</h3>
+      <p>كل خطة علاج تبدأ بحوار حقيقي حول ما يزعجك وما تتمناه، لا بقائمة إجراءات جاهزة.</p></div>
     </div>
     <div class="journey">
       <div class="step rv"><div class="num">01</div><h3>احجز في دقائق</h3><p>اختر الطبيب والخدمة والموعد من الموقع، واستلم تأكيدًا فوريًا برقم حجزك وتعليمات التحضير.</p></div>
@@ -645,6 +757,7 @@ footer ul a:hover{color:var(--gold)}
 <section class="sec" id="insurance" style="padding-top:20px">
   <div class="wrap split">
     <div class="panel dark rv">
+      <img class="panel-photo" src="img/insurance-bg.webp" alt="طبيب يراجع ملف مريض وتغطيته التأمينية" width="1000" height="750" loading="lazy" decoding="async">
       <p class="eyebrow">التأمين والدفع</p>
       <h3>تغطيتك التأمينية… نتولاها عنك</h3>
       <p>نتعامل مع كبرى شركات التأمين الطبي وشبكات الرعاية في مصر. أرسل صورة كارنيه التأمين قبل زيارتك، وسنتحقق من التغطية ونطلب الموافقة المسبقة نيابة عنك.</p>
@@ -657,6 +770,7 @@ footer ul a:hover{color:var(--gold)}
     </div>
 
     <div class="panel light rv d1">
+      <img class="panel-photo" src="img/care-bg.webp" alt="يد الطبيب تطمئن مريضًا قبل الجلسة" width="1000" height="750" loading="lazy" decoding="async">
       <p class="eyebrow">تعليمات المريض</p>
       <h3>قبل الجلسة وبعدها… كن مستعدًا</h3>
       <p>تعليمات مختصرة لأهم الإجراءات. ستصلك التعليمات الخاصة بخدمتك مكتوبة مع تأكيد الحجز وبعد الجلسة.</p>
@@ -808,6 +922,7 @@ footer ul a:hover{color:var(--gold)}
       </div>
 
       <aside class="summary rv d1" aria-label="ملخص الحجز">
+        <img class="sum-photo" src="img/about-small.webp" alt="جلسة عناية بالبشرة في عيادة فيلورا" width="800" height="600" loading="lazy" decoding="async">
         <h3>ملخص حجزك</h3>
         <p class="sub">يتحدث تلقائيًا أثناء اختيارك</p>
         <div class="s-row"><span>الطبيب</span><b class="empty" id="sumDoctor">لم يُختر بعد</b></div>
@@ -835,6 +950,7 @@ footer ul a:hover{color:var(--gold)}
       <h2 style="font-size:clamp(30px,4.2vw,46px);margin:12px 0 16px">أسئلة مرضانا…<br>وإجابات صريحة</h2>
       <p style="color:var(--mut);margin-bottom:28px">لم تجد إجابة سؤالك؟ اتصل بنا على <a href="tel:+201000000000" style="font-weight:700;color:var(--pine)"><span dir="ltr">0100 000 0000</span></a> في ساعات العمل، أو أرسل سؤالك مع حجزك في خانة الملاحظات وسيرد عليك فريقنا قبل الزيارة.</p>
       <a class="btn" href="#booking">احجز موعدك</a>
+      <img class="faq-photo" src="img/faq-bg.webp" alt="طبيبة من فريق عيادة فيلورا" width="853" height="1067" loading="lazy" decoding="async">
     </div>
     <div class="rv d1" id="faqList"></div>
   </div>
@@ -846,6 +962,12 @@ footer ul a:hover{color:var(--gold)}
     <div class="sec-head rv">
       <p class="eyebrow">زورونا</p>
       <h2>العنوان وساعات العمل</h2>
+    </div>
+    <div class="photo-banner contact-photo rv">
+      <img src="img/contact-bg.webp" alt="غرفة علاج فاخرة في عيادة فيلورا بالتجمع الخامس" width="1400" height="599" loading="lazy" decoding="async">
+      <div class="pb-in"><p class="eyebrow" style="color:var(--gold)">التجمع الخامس</p>
+      <h3>في قلب شارع التسعين</h3>
+      <p>موقع يسهل الوصول إليه، وجراج خاص للمرضى أسفل المبنى، ومدخل مهيأ لذوي الهمم.</p></div>
     </div>
     <div class="contact-grid">
       <div class="contact-card rv">
@@ -920,6 +1042,11 @@ footer ul a:hover{color:var(--gold)}
   </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="عرض الصورة مكبرة">
+  <button class="lb-close" id="lbClose" aria-label="إغلاق">✕</button>
+  <figure><img id="lbImg" src="img/gallery-1.webp" alt="صورة مكبرة من معرض عيادة فيلورا" width="900" height="675"><figcaption id="lbCap"></figcaption></figure>
+</div>
+
 <div class="mobile-cta">
   <a class="call" href="tel:+201000000000" aria-label="اتصل بالعيادة">✆</a>
   <a class="btn gold" href="#booking">احجز موعدك الآن</a>
@@ -929,22 +1056,22 @@ footer ul a:hover{color:var(--gold)}
 /* ================= DATA ================= */
 const DOCTORS = {
   omar:  {id:'omar', name:'د. عمر فاروق', title:'استشاري زراعة وجراحة الفم والأسنان', spec:'طب الأسنان التجميلي',
-    img:'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=700&q=80',
+    img:'img/doc-omar.webp',
     exp:'خبرة 14 عامًا', days:'السبت · الاثنين · الأربعاء',
     cred:['ماجستير جراحة الفم والوجه والفكين — جامعة القاهرة','زمالة زراعة الأسنان — جامعة فرانكفورت، ألمانيا','عضو الجمعية المصرية لزراعة الأسنان','أكثر من 3,000 زرعة ناجحة بتخطيط رقمي'],
     slots:['10:00','11:30','13:00','16:00','17:30','19:00','20:30']},
   sara:  {id:'sara', name:'د. سارة منصور', title:'استشاري تقويم وتجميل الأسنان', spec:'طب الأسنان التجميلي',
-    img:'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=700&q=80',
+    img:'img/doc-sara.webp',
     exp:'خبرة 11 عامًا', days:'الأحد · الثلاثاء · الخميس',
     cred:['ماجستير تقويم الأسنان — جامعة عين شمس','معتمدة في التقويم الشفاف Invisalign','دبلوم تصميم الابتسامة الرقمي DSD','عضو الجمعية الأمريكية لتقويم الأسنان'],
     slots:['10:00','11:00','12:30','15:00','16:30','18:00','19:30']},
   layla: {id:'layla', name:'د. ليلى الشاذلي', title:'استشاري الأمراض الجلدية والتجميل', spec:'الجلدية والتجميل',
-    img:'https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=700&q=80',
+    img:'img/doc-layla.webp',
     exp:'خبرة 12 عامًا', days:'السبت · الثلاثاء · الخميس',
     cred:['دكتوراه الأمراض الجلدية — جامعة القاهرة','زمالة التجميل الطبي — دبي','معتمدة في حقن البوتوكس والفيلر العلاجي','عضو الأكاديمية الأوروبية للجلدية والتجميل'],
     slots:['11:00','12:30','14:00','16:00','17:30','19:00','20:30']},
   karim: {id:'karim', name:'د. كريم ناصر', title:'استشاري الطب الطبيعي والتأهيل والطب الوقائي', spec:'الطب الوقائي والتأهيل',
-    img:'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=700&q=80',
+    img:'img/doc-karim.webp',
     exp:'خبرة 15 عامًا', days:'الأحد · الاثنين · الأربعاء',
     cred:['دكتوراه الطب الطبيعي والتأهيل — جامعة القاهرة','زمالة تأهيل إصابات الملاعب — برشلونة','معتمد في برامج الفحص الوقائي الشامل','عضو الجمعية المصرية للطب الطبيعي والتأهيل'],
     slots:['10:00','11:30','13:00','15:30','17:00','18:30','20:00']}
@@ -952,35 +1079,35 @@ const DOCTORS = {
 
 const SERVICES = [
   {id:'implant', name:'زراعة الأسنان الرقمية', cat:'أسنان', doc:'omar', price:45000, priceNote:'للزرعة الواحدة شامل التاج', dur:'60 دقيقة',
-   img:'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-implant.webp',
    desc:'زرعة سويسرية بتخطيط جراحي ثلاثي الأبعاد، وتاج زيركون، وضمان مكتوب على الزرعة.',
    prep:'أخبرنا بأدوية السيولة أو السكر قبل الجلسة، وتناول وجبة خفيفة قبل الحضور.'},
   {id:'smile', name:'تصميم الابتسامة (قشرة تجميلية)', cat:'أسنان', doc:'sara', price:6500, priceNote:'للسن الواحدة', dur:'جلستان',
-   img:'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-smile.webp',
    desc:'قشرة إيماكس رفيعة بتصميم رقمي يريك ابتسامتك قبل التنفيذ، وبأقل برد ممكن لأسنانك.',
    prep:'سيتم تصوير ابتسامتك رقميًا في أول جلسة — لا حاجة لأي تحضير خاص.'},
   {id:'aligner', name:'التقويم الشفاف', cat:'أسنان', doc:'sara', price:32000, priceNote:'للحالة الكاملة بالتقسيط', dur:'استشارة 45 دقيقة',
-   img:'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-aligner.webp',
    desc:'قوالب شفافة غير مرئية وقابلة للإزالة، مع محاكاة رقمية لحركة أسنانك حتى النتيجة النهائية.',
    prep:'أحضر أي أشعة أو قوالب سابقة إن وجدت، وسيتم عمل مسح رقمي ثلاثي الأبعاد.'},
   {id:'whitening', name:'تنظيف وتبييض الأسنان بالليزر', cat:'أسنان', doc:'sara', price:1800, priceNote:'جلسة واحدة', dur:'45 دقيقة',
-   img:'https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-whitening.webp',
    desc:'إزالة جير وتلميع، ثم تبييض ليزر آمن على المينا يفتح لون أسنانك حتى 6 درجات.',
    prep:'تجنب القهوة والشاي قبل الجلسة بساعتين إن أمكن.'},
   {id:'botox', name:'حقن البوتوكس والفيلر', cat:'جلدية وتجميل', doc:'layla', price:4500, priceNote:'يبدأ من — حسب المنطقة', dur:'30 دقيقة',
-   img:'https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-botox.webp',
    desc:'منتجات معتمدة ومسجلة، بجرعات محافظة تحافظ على ملامحك الطبيعية دون مبالغة.',
    prep:'تجنب أدوية السيولة والمسكنات قبل الجلسة بـ 48 ساعة إن أمكن، واحضر دون مكياج.'},
   {id:'hydra', name:'هيدرافيشال ونضارة البشرة', cat:'جلدية وتجميل', doc:'layla', price:1600, priceNote:'جلسة واحدة', dur:'50 دقيقة',
-   img:'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-hydra.webp',
    desc:'تنظيف عميق وترطيب وتغذية للبشرة في جلسة واحدة، بنتيجة نضارة فورية دون فترة نقاهة.',
    prep:'احضر دون مكياج، وتجنب التقشير المنزلي قبل الجلسة بثلاثة أيام.'},
   {id:'checkup', name:'الفحص الطبي الشامل', cat:'طب وقائي', doc:'karim', price:2500, priceNote:'باقة كاملة بالتحاليل', dur:'90 دقيقة',
-   img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-checkup.webp',
    desc:'تحاليل وفحوصات مصممة لعمرك وتاريخك العائلي، مع تقرير مشروح وخطة متابعة مكتوبة.',
    prep:'صيام 8 ساعات عن الطعام قبل الحضور (الماء مسموح)، وأحضر نتائج تحاليلك السابقة.'},
   {id:'physio', name:'العلاج الطبيعي والتأهيل', cat:'تأهيل', doc:'karim', price:700, priceNote:'للجلسة الواحدة', dur:'45 دقيقة',
-   img:'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80',
+   img:'img/svc-physio.webp',
    desc:'تقييم وظيفي وعلاج يدوي وتمارين تأهيلية مخصصة، مع قياس تقدمك كل أسبوعين.',
    prep:'ارتدِ ملابس مريحة تسمح بالحركة، وأحضر أشعاتك وتقاريرك السابقة.'}
 ];
@@ -1011,7 +1138,7 @@ const state = {step:1, doctor:null, service:null, date:null, time:null};
 /* ================= RENDER SERVICES ================= */
 $('svcGrid').innerHTML = SERVICES.map((s,i)=>`
   <article class="svc rv ${i%4===1?'d1':i%4===2?'d2':i%4===3?'d3':''}">
-    <div class="ph"><img src="${s.img}" alt="${s.name}" loading="lazy"><span class="cat">${s.cat}</span></div>
+    <div class="ph"><img src="${s.img}" alt="${s.name} في عيادة فيلورا" width="900" height="599" loading="lazy" decoding="async"><span class="cat">${s.cat}</span></div>
     <div class="body">
       <h3>${s.name}</h3><p>${s.desc}</p>
       <div class="meta">
@@ -1025,7 +1152,7 @@ $('svcGrid').innerHTML = SERVICES.map((s,i)=>`
 /* ================= RENDER DOCTORS ================= */
 $('docGrid').innerHTML = Object.values(DOCTORS).map((d,i)=>`
   <article class="doc rv ${i===1?'d1':i===2?'d2':i===3?'d3':''}">
-    <div class="ph"><img src="${d.img}" alt="${d.name}" loading="lazy"><span class="exp">${d.exp}</span></div>
+    <div class="ph"><img src="${d.img}" alt="صورة ${d.name}" width="700" height="875" loading="lazy" decoding="async"><span class="exp">${d.exp}</span></div>
     <div class="body">
       <h3>${d.name}</h3><p class="title">${d.title}</p>
       <ul>${d.cred.map(c=>'<li>'+c+'</li>').join('')}</ul>
@@ -1081,7 +1208,7 @@ function renderDoctorPicks(){
       <span class="tick">${state.doctor==='any'?'✓':''}</span></button>`;
   $('doctorPicks').innerHTML = any + Object.values(DOCTORS).map(d=>`
     <button class="pick ${state.doctor===d.id?'on':''}" onclick="pickDoctor('${d.id}')">
-      <img src="${d.img}" alt="${d.name}">
+      <img src="${d.img}" alt="صورة ${d.name}" width="700" height="875" loading="lazy" decoding="async">
       <span><b>${d.name}</b><span>${d.title}</span><span>${d.days}</span></span>
       <span class="tick">${state.doctor===d.id?'✓':''}</span>
     </button>`).join('');
@@ -1317,6 +1444,19 @@ const io = new IntersectionObserver(entries=>{
   entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
 },{threshold:.12, rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* gallery lightbox */
+(function(){
+  const lb=$('lightbox'), img=$('lbImg'), cap=$('lbCap');
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  document.querySelectorAll('.g-item').forEach(b=>b.addEventListener('click',()=>{
+    img.src=b.dataset.full; img.alt=b.dataset.cap; cap.textContent=b.dataset.cap;
+    lb.classList.add('open'); document.body.style.overflow='hidden';
+  }));
+  $('lbClose').addEventListener('click',close);
+  lb.addEventListener('click',e=>{ if(e.target===lb) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+})();
 
 /* init */
 renderDoctorPicks(); renderServicePicks(); renderDates(); updateSummary(); goStep(1);
