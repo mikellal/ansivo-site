@@ -1,0 +1,55 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARVANT ESTATES — Concept Project | ANSIVO</title><meta name="description" content="مشروع تجريبي غير تابع لعميل حقيقي: عقارات فاخرة بطلب معاينة وحاسبة قسط من ANSIVO.">
+<link rel="canonical" href="https://ansivo.pro/arvant/"><meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#14120f;color:#efe8da;line-height:1.7}
+a{color:inherit}.concept{background:#b08a4f;color:#14120f;text-align:center;padding:10px 16px;font-size:14px;font-weight:700}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}.logo{font-size:26px;letter-spacing:.3em}.logo b{color:#b08a4f}
+.btn{display:inline-block;background:#b08a4f;color:#14120f;border:0;padding:13px 26px;border-radius:4px;cursor:pointer;font-size:16px;font-weight:800;text-decoration:none;min-height:48px}
+.hero{padding:8vh 6vw}.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.12;margin:0 0 16px;font-weight:300}.hero h1 b{color:#b08a4f}
+section{padding:56px 6vw}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.chip{background:transparent;color:#efe8da;border:1px solid #efe8da55;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px;font-size:15px}.chip.on{background:#b08a4f;color:#14120f;font-weight:800;border-color:#b08a4f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
+.card{border:1px solid #efe8da2a;border-radius:6px;overflow:hidden;background:#1d1a15}.ph{height:200px;position:relative}
+.ph span{position:absolute;bottom:14px;inset-inline-start:16px;font-size:30px;letter-spacing:.2em;color:#ffffffa0;font-weight:800}
+.card .in{padding:22px}.price{color:#b08a4f;font-weight:800;font-size:20px}
+label{display:block;margin:14px 0 6px}input,select{width:100%;padding:14px;border-radius:6px;border:1px solid #efe8da44;font-size:16px;background:#1d1a15;color:#efe8da}
+.calc,.view{border:1px solid #efe8da2a;border-radius:6px;padding:32px;background:#1d1a15}
+#result,#done{margin-top:20px;font-size:19px}#done{display:none;background:#efe8da;color:#14120f;padding:22px;border-radius:6px}
+.err{color:#ffb4a2;min-height:24px}footer{padding:36px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid #efe8da2a}
+@media(max-width:800px){header .btn{display:none}}
+</style></head><body>
+<div class="concept">Concept Project — مشروع تجريبي غير تابع لعميل حقيقي · من تنفيذ ANSIVO · الوحدات والأسعار توضيحية</div>
+<header><div class="logo">ARVANT <b>ESTATES</b></div><nav><a href="#units">الوحدات</a> &nbsp; <a href="#view">اطلب معاينة</a></nav><a class="btn" href="#view">اطلب معاينة</a></header>
+<div class="hero"><p>عقارات فاخرة — نموذج تجريبي</p><h1>بيتٌ يُقتنى مرة،<br><b>ويُروى عمرًا.</b></h1><p>تصفح الوحدات، احسب قسطك، واطلب معاينتك في خطوات واضحة — بلا وسطاء ولا غموض.</p><a class="btn" href="#units">تصفح الوحدات ←</a></div>
+<section id="units"><h2>الوحدات المتاحة (توضيحية)</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+<section><div class="calc"><h2>حاسبة القسط</h2>
+<label>سعر الوحدة (ر.س)<input id="amt" type="number" value="1850000" min="0"></label>
+<label>الدفعة الأولى ٪<input id="down" type="number" value="20" min="0" max="90"></label>
+<label>عدد السنوات<input id="yrs" type="number" value="20" min="1" max="30"></label>
+<p id="result"></p></div></section>
+<section><div class="view" id="view"><h2>اطلب معاينة</h2>
+<label>الوحدة<select id="unit"></select></label>
+<label>الاسم<input id="name" placeholder="اسمك الكريم"></label>
+<label>رقم الجوال<input id="phone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<label>اليوم المفضل<select id="day"><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></label>
+<p class="err" id="err"></p><button class="btn" id="send">إرسال طلب المعاينة التجريبي</button><div id="done"></div></div></section>
+<footer><span>ARVANT ESTATES — Concept Project</span><a href="/">صُنع بواسطة ANSIVO — اطلب معاينتك المجانية ←</a></footer>
+<script>
+const units=[["فيلا النرجس","فلل","الرياض — حي النرجس",1850000,"٥ غرف · ٤٢٠م²","linear-gradient(140deg,#3a3428,#6b5a38)"],
+["شقة الياسمين","شقق","الرياض — حي الياسمين",780000,"٣ غرف · ١٦٥م²","linear-gradient(140deg,#2c2f33,#55606b)"],
+["بنتهاوس الملقا","شقق","الرياض — حي الملقا",2400000,"٤ غرف · ٣١٠م²","linear-gradient(140deg,#33262b,#6b4552)"],
+["فيلا حطين","فلل","الرياض — حي حطين",3200000,"٦ غرف · ٥٥٠م²","linear-gradient(140deg,#26332b,#456b52)"]];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("ar-SA")+" ر.س";
+function render(f){$("grid").innerHTML=units.filter(u=>f==="الكل"||u[1]===f).map(u=>`<article class="card"><div class="ph" style="background:${u[5]}"><span>ARVANT</span></div><div class="in"><h3>${u[0]}</h3><p>${u[2]}<br>${u[4]}</p><p class="price">${fmt(u[3])}</p><button class="btn" onclick="pick('${u[0]}')">اطلب معاينة</button></div></article>`).join("")}
+["الكل","فلل","شقق"].forEach((f,i)=>{const b=document.createElement("button");b.className="chip"+(i?"":" on");b.textContent=f;b.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");render(f)};$("filters").appendChild(b)});
+render("الكل");
+$("unit").innerHTML=units.map(u=>`<option>${u[0]}</option>`).join("");
+function pick(u){$("unit").value=u;$("view").scrollIntoView({behavior:"smooth"})}
+function calc(){const a=+$("amt").value||0,d=+$("down").value||0,y=+$("yrs").value||1,loan=a*(1-d/100);
+$("result").innerHTML=`مبلغ التمويل: <b>${fmt(Math.round(loan))}</b> · القسط الشهري التقريبي بدون فوائد: <b>${fmt(Math.round(loan/(y*12)))}</b>`}
+["amt","down","yrs"].forEach(i=>$(i).oninput=calc);calc();
+$("send").onclick=()=>{const n=$("name").value.trim(),p=$("phone").value.trim();
+if(!n||p.replace(/\D/g,"").length<9){$("err").textContent="اكتب الاسم ورقم جوال صحيح.";return}$("err").textContent="";
+const d=$("done");d.style.display="block";d.innerHTML=`<h3>✓ تم استلام طلب المعاينة التجريبي</h3><p>${n} — ${$("unit").value} · يوم ${$("day").value}</p><p>في الموقع الحقيقي يصلك تأكيد بالموعد ويصل طلبك لفريق المبيعات مؤهلًا فورًا. هذا نموذج تجريبي، لا يُرسل أي بيانات.</p>`;d.scrollIntoView({behavior:"smooth"})};
+</script></body></html>

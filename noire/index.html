@@ -1,0 +1,50 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIRÉ — Concept Project | ANSIVO</title><meta name="description" content="مشروع تجريبي غير تابع لعميل حقيقي: متجر عناية بالبشرة بسلة شراء تفاعلية من ANSIVO.">
+<link rel="canonical" href="https://ansivo.pro/noire/"><meta name="robots" content="index,follow">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#fbf7f2;color:#241d1a;line-height:1.7}
+a{color:inherit}.concept{background:#241d1a;color:#fbf7f2;text-align:center;padding:10px 16px;font-size:14px}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw;position:sticky;top:0;background:#fbf7f2ee;z-index:5}
+.logo{font-size:30px;letter-spacing:.25em;font-weight:300}.btn{display:inline-block;background:#241d1a;color:#fff;border:0;padding:13px 26px;border-radius:999px;cursor:pointer;font-size:16px;text-decoration:none;min-height:48px}
+.hero{padding:7vh 6vw;text-align:center}.hero h1{font-size:clamp(40px,7vw,80px);line-height:1.15;margin:0 0 14px;font-weight:300}.hero h1 b{color:#b76e79}
+section{padding:50px 6vw}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid #eadfd2;border-radius:22px;padding:24px;text-align:center}
+.bottle{height:190px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;letter-spacing:.25em;color:#fff;font-weight:800;margin-bottom:16px}
+.price{color:#b76e79;font-weight:800;font-size:19px}
+#cartBtn{position:relative}#count{background:#b76e79;color:#fff;border-radius:999px;padding:1px 9px;font-size:14px}
+.drawer{display:none;background:#fff;border:1px solid #eadfd2;border-radius:22px;padding:30px;max-width:760px;margin:0 auto}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0e6d8}
+.qty button{width:38px;height:38px;border-radius:999px;border:1px solid #d8c9b8;background:#fff;cursor:pointer;font-size:18px}
+label{display:block;margin:14px 0 6px;text-align:start}input{width:100%;padding:14px;border-radius:12px;border:1px solid #d8c9b8;font-size:16px}
+#done{display:none;background:#241d1a;color:#fbf7f2;padding:24px;border-radius:16px;margin-top:20px}.err{color:#b3261e;min-height:24px}
+footer{padding:36px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid #eadfd2}
+</style></head><body>
+<div class="concept">Concept Project — مشروع تجريبي غير تابع لعميل حقيقي · من تنفيذ ANSIVO · المنتجات والأسعار توضيحية</div>
+<header><div class="logo">NOIRÉ</div><nav><a href="#shop">المتجر</a></nav><button class="btn" id="cartBtn">السلة <span id="count">٠</span></button></header>
+<div class="hero"><p>عناية بالبشرة — نموذج تجريبي</p><h1>بشرة تُروى،<br><b>لا تُخفى.</b></h1><p>روتين بسيط بمكونات واضحة. أضف للسلة وأكمل طلبك التجريبي في ثوانٍ.</p><a class="btn" href="#shop">تسوّق الآن ←</a></div>
+<section id="shop"><h2>المنتجات</h2><div class="grid" id="grid"></div></section>
+<section><div class="drawer" id="drawer"><h2>سلة الشراء</h2><div id="rows"></div>
+<p id="total" style="font-size:20px;font-weight:800"></p>
+<label>الاسم<input id="name" placeholder="اسمك الكريم"></label>
+<label>رقم الجوال<input id="phone" inputmode="tel" placeholder="05xxxxxxxx"></label>
+<p class="err" id="err"></p><button class="btn" id="checkout">إتمام الطلب التجريبي</button><div id="done"></div></div></section>
+<footer><span>NOIRÉ — Concept Project</span><a href="/">صُنع بواسطة ANSIVO — اطلب معاينتك المجانية ←</a></footer>
+<script>
+const products=[["سيروم فيتامين C","إشراقة وتوحيد لون · ٣٠مل",189,"linear-gradient(150deg,#e8b4a0,#b76e79)"],
+["مرطب السيراميد","ترطيب عميق بلا دهون · ٥٠مل",149,"linear-gradient(150deg,#d9c7a7,#a98a5b)"],
+["غسول لطيف","تنظيف يومي للبشرة الحساسة · ١٥٠مل",99,"linear-gradient(150deg,#a8bfb2,#5f7d6b)"],
+["واقي شمس SPF50","حماية خفيفة بلا أثر أبيض · ٥٠مل",129,"linear-gradient(150deg,#e5cf9e,#c29a4a)"]];
+const cart={};const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("ar-SA")+" ر.س";
+$("grid").innerHTML=products.map((p,i)=>`<article class="card"><div class="bottle" style="background:${p[3]}">NOIRÉ</div><h3>${p[0]}</h3><p>${p[1]}</p><p class="price">${fmt(p[2])}</p><button class="btn" onclick="add(${i})">أضف للسلة</button></article>`).join("");
+function add(i){cart[i]=(cart[i]||0)+1;render();$("drawer").style.display="block"}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];render()}
+function render(){const keys=Object.keys(cart);$("count").textContent=keys.reduce((s,k)=>s+cart[k],0).toLocaleString("ar-SA");
+$("rows").innerHTML=keys.length?keys.map(k=>`<div class="row"><span>${products[k][0]}</span><span class="qty"><button onclick="ch(${k},-1)">−</button> ${cart[k].toLocaleString("ar-SA")} <button onclick="ch(${k},1)">+</button></span><b>${fmt(products[k][2]*cart[k])}</b></div>`).join(""):"<p>السلة فارغة — أضف منتجًا من الأعلى.</p>";
+$("total").textContent="الإجمالي: "+fmt(keys.reduce((s,k)=>s+products[k][2]*cart[k],0))}
+render();
+$("cartBtn").onclick=()=>{$("drawer").style.display="block";$("drawer").scrollIntoView({behavior:"smooth"})};
+$("checkout").onclick=()=>{const n=$("name").value.trim(),p=$("phone").value.trim();
+if(!Object.keys(cart).length){$("err").textContent="السلة فارغة.";return}
+if(!n||p.replace(/\D/g,"").length<9){$("err").textContent="اكتب الاسم ورقم جوال صحيح.";return}$("err").textContent="";
+const d=$("done");d.style.display="block";d.innerHTML=`<h3>✓ تم استلام طلبك التجريبي يا ${n}</h3><p>${$("total").textContent}</p><p>في المتجر الحقيقي يصلك تأكيد ورابط متابعة للطلب حتى بابك. هذا نموذج تجريبي، لا دفع ولا إرسال بيانات.</p>`;d.scrollIntoView({behavior:"smooth"})};
+</script></body></html>
