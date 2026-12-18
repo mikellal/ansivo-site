@@ -356,6 +356,17 @@ section[id],.calc[id]{scroll-margin-top:84px}
  *,*::before,*::after{animation:none!important;transition:none!important}
  .js .rv{opacity:1;transform:none}
 }
+
+/* shrink header on scroll — stays visible, takes less room */
+header .nav,header .logo,header .logo small,header .burger,header .btn.sm,header nav.links{transition:all .45s ease}
+header .logo small{max-height:16px;overflow:hidden}
+header.scrolled .nav{padding:9px 0}
+header.scrolled .logo{font-size:18px}
+header.scrolled .logo small{max-height:0;opacity:0;margin-top:0}
+header.scrolled .burger{width:40px;height:40px}
+header.scrolled .btn.sm{padding:7px 20px;min-height:40px;font-size:14px}
+header.scrolled nav.links{font-size:14px}
+@media(prefers-reduced-motion:reduce){header .nav,header .logo,header .logo small{transition:none}}
 </style>
 </head>
 <body>
@@ -948,7 +959,7 @@ var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* header solid on scroll + mobile nav */
 var header=$("#siteHeader");
-function onScrollHeader(){header.classList.toggle("scrolled",window.scrollY>40)}
+function onScrollHeader(){if(window.scrollY>80)header.classList.add("scrolled");else if(window.scrollY<30)header.classList.remove("scrolled")}
 window.addEventListener("scroll",onScrollHeader,{passive:true});onScrollHeader();
 var burger=$("#burger"),nav=$("#navLinks");
 burger.addEventListener("click",function(){nav.classList.toggle("open")});

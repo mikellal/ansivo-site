@@ -438,6 +438,17 @@ footer ul a:hover{color:var(--gold)}
   body{padding:0}.book-sec{background:#fff;color:#000;padding:20px 0}
   .book-card{border:1px solid #ccc}
 }
+
+/* shrink header on scroll — stays visible, takes less room */
+header .logo .name,header .logo .sub,header .burger,header .head-cta .btn,header nav.main{transition:all .45s ease}
+header .logo .sub{max-height:16px;overflow:hidden}
+header.scrolled .bar{padding:8px 0}
+header.scrolled .logo .name{font-size:18px;letter-spacing:.36em}
+header.scrolled .logo .sub{max-height:0;opacity:0;margin-top:0}
+header.scrolled .burger{width:40px;height:40px}
+header.scrolled .head-cta .btn{padding:7px 20px;min-height:38px;font-size:13.5px}
+header.scrolled nav.main{font-size:14px}
+@media(prefers-reduced-motion:reduce){header .bar,header .logo .name,header .logo .sub{transition:none}}
 </style>
 </head>
 <body>
@@ -1387,12 +1398,13 @@ let ticking = false;
 window.addEventListener('scroll', ()=>{
   if(ticking) return; ticking = true;
   requestAnimationFrame(()=>{
-    header.classList.toggle('scrolled', window.scrollY > 40);
+    if(window.scrollY>80)header.classList.add('scrolled');else if(window.scrollY<30)header.classList.remove('scrolled');
     if(window.scrollY < window.innerHeight)
       heroMedia.style.transform = 'translateY(' + window.scrollY * 0.28 + 'px)';
     ticking = false;
   });
 },{passive:true});
+header.classList.toggle('scrolled', window.scrollY > 80);
 
 const burger = $('burger'), drawer = $('drawer');
 function toggleDrawer(force){

@@ -346,6 +346,18 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
  .rv{opacity:1;transform:none}
  html{scroll-behavior:auto}
 }
+
+/* shrink header on scroll — stays visible, takes less room */
+header .nav,header .logo,header .logo small,header .iconbtn,header .links{transition:all .45s ease}
+header .logo small{max-height:16px;overflow:hidden}
+header.scrolled .nav{padding-block:10px}
+header.scrolled .logo{font-size:24px}
+header.scrolled .logo small{max-height:0;opacity:0;margin-top:0}
+header.scrolled .iconbtn{padding:7px 16px;font-size:13.5px}
+header.scrolled .links{font-size:14px}
+@media(max-width:600px){header.scrolled .nav{padding-block:5px}header.scrolled .logo{font-size:18px}header.scrolled .iconbtn{padding:6px 12px;font-size:13px;line-height:1.2}body.scrolled .cat-nav{top:46px}}
+body.scrolled .cat-nav{top:70px}
+@media(prefers-reduced-motion:reduce){header .nav,header .logo,header .logo small{transition:none}}
 </style>
 </head>
 <body>
@@ -699,6 +711,11 @@ document.querySelectorAll(".shop-cat").forEach(c=>io.observe(c))})();
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
 var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
 els.forEach(function(e){io.observe(e)})})();
+</script>
+<script>/* shrink header on scroll — stays visible, takes less room */
+(function(){var h=document.querySelector('header');if(!h)return;var t=false;
+function u(){var y=window.scrollY;if(y>80){h.classList.add('scrolled');document.body.classList.add('scrolled')}else if(y<30){h.classList.remove('scrolled');document.body.classList.remove('scrolled')}t=false}
+window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});u()})();
 </script>
 </body>
 </html>

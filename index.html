@@ -2033,6 +2033,24 @@
     .rc-fab .rc-dot,.rc-status::before,.rc-msg.bot.rc-typing i,
     .rc-msg.bot.rc-streaming::after{animation:none}
   }
+
+  /* shrink header on scroll — stays visible, takes less room */
+  header .header-in,header .brand img,header .brand .wordmark,header nav.main a,header .seg button,header .header-cta{transition:all .4s ease}
+  header.scrolled .header-in{min-height:44px}
+  header.scrolled .brand img{width:30px}
+  header.scrolled .brand .wordmark{font-size:12.5px}
+  header.scrolled nav.main a{font-size:13px;padding:4px 0}
+  header.scrolled .header-cta{min-height:36px;font-size:13px}
+  header.scrolled .seg button{font-size:12px;padding:3px 8px;min-height:28px}
+  @media(max-width:760px){
+    header.scrolled .header-in{padding-block:6px;gap:6px 10px;min-height:0}
+    header.scrolled .brand img{width:28px}
+    header.scrolled .brand .wordmark{font-size:12px}
+    header.scrolled nav.main{padding-top:2px}
+    header.scrolled nav.main a{font-size:12.5px;padding:3px 0}
+    header.scrolled .seg button{font-size:12.5px;padding:2px 1px 7px;min-height:0}
+  }
+  @media(prefers-reduced-motion:reduce){header .header-in,header .brand img,header .brand .wordmark{transition:none}}
 </style>
 </head>
 <body>
@@ -4078,5 +4096,10 @@ window.Ansivo = (function () {
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "13f1adc944f040d09331d7f306881ed2"}'></script><!-- End Cloudflare Web Analytics -->
+<script>/* shrink header on scroll — stays visible, takes less room */
+(function(){var h=document.querySelector('header');if(!h)return;var t=false;
+function u(){var y=window.scrollY;if(y>80)h.classList.add('scrolled');else if(y<30)h.classList.remove('scrolled');t=false}
+window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});u()})();
+</script>
 </body>
 </html>
