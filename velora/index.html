@@ -29,8 +29,8 @@ button{font-family:inherit;cursor:pointer;color:inherit}
 .eyebrow .lat{font-family:Marcellus,serif;letter-spacing:.34em}
 @keyframes breathe-line{0%,100%{transform:scaleX(.55);opacity:.5}50%{transform:scaleX(1);opacity:1}}
 h1,h2,h3{line-height:1.3;font-weight:600;letter-spacing:-.01em}
-.sec{padding:168px 0}
-.sec-head{max-width:640px;margin-bottom:84px}
+.sec{padding:120px 0}
+.sec-head{max-width:640px;margin-bottom:52px}
 .sec-head h2{font-size:clamp(34px,4.6vw,54px);font-weight:500;margin:22px 0 20px}
 .sec-head p{color:var(--mut);font-size:17.5px;font-weight:300}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--pine);color:var(--ivory);border:1px solid var(--pine);padding:16px 38px;border-radius:999px;font-size:15.5px;font-weight:600;min-height:56px;transition:background .5s,border-color .5s,transform .5s}
@@ -137,39 +137,51 @@ nav.main a:hover:after{width:100%}
 .spec-doc b{color:#fff;display:block;line-height:1.5;font-weight:600}
 
 /* services — two per row, room to breathe */
-.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px 56px}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px 48px}
 .svc{display:flex;flex-direction:column;background:transparent}
-.svc .ph{height:300px;overflow:hidden;position:relative;border-radius:6px}
+.svc .ph{height:188px;overflow:hidden;position:relative;border-radius:6px}
 .svc .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,.7,.2,1)}
 .svc:hover .ph img{transform:scale(1.05)}
 .svc .cat{position:absolute;top:18px;inset-inline-start:18px;background:rgba(22,36,30,.86);color:var(--ivory);font-size:12.5px;font-weight:600;padding:6px 16px;border-radius:999px}
-.svc .body{padding:32px 4px 0;display:flex;flex-direction:column;flex:1}
+.svc .body{padding:22px 4px 0;display:flex;flex-direction:column;flex:1}
 .svc h3{font-size:23px;font-weight:600;margin-bottom:12px}
 .svc p{font-size:15.5px;color:var(--mut);font-weight:300;flex:1}
-.svc .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--line);padding-top:22px;margin-top:28px;font-size:14px;color:var(--mut);line-height:1.7}
+.svc .meta{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px;font-size:14px;color:var(--mut);line-height:1.7}
 .svc .price{font-size:24px;font-weight:700;color:var(--pine);text-align:end;white-space:nowrap}
 .svc .price small{font-size:12px;color:var(--gold2);font-weight:600;display:block;line-height:1.4}
-.svc .book-btn{margin-top:26px;align-self:flex-start;padding:13px 34px;min-height:50px;font-size:14.5px}
-.note-line{margin:88px auto 0;max-width:640px;color:var(--mut);font-size:14.5px;font-weight:300;text-align:center;border-top:1px solid var(--line);padding-top:34px}
+.svc .book-btn{margin-top:18px;align-self:flex-start;padding:13px 34px;min-height:50px;font-size:14.5px}
+.note-line{margin:48px auto 0;max-width:640px;color:var(--mut);font-size:14.5px;font-weight:300;text-align:center;border-top:1px solid var(--line);padding-top:24px}
+
+/* sub-sections inside long sections — clear breaks, anchor nav */
+.sub-nav{display:flex;gap:10px;flex-wrap:wrap;margin:-20px 0 8px}
+.sub-nav a{border:1px solid #cfc4ab;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:600;color:var(--pine);transition:background .4s,color .4s,border-color .4s}
+.sub-nav a:hover{background:var(--pine);border-color:var(--pine);color:var(--ivory)}
+.sub-sec{scroll-margin-top:14px;padding-top:40px;margin-top:40px;border-top:1px solid var(--line)}
+.sub-sec:first-of-type{padding-top:32px;margin-top:16px}
+.sub-head{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap;margin-bottom:26px}
+.sub-head .no{font-family:Marcellus,serif;font-size:15px;letter-spacing:.3em;color:var(--gold2)}
+.sub-head h3{font-size:clamp(23px,3vw,31px);font-weight:500}
+.sub-head .cnt{margin-inline-start:auto;font-size:13.5px;color:var(--mut);font-weight:300;white-space:nowrap}
+.doc-sec .sub-sec{border-top-color:#d5dcd2}
 
 /* doctors — two editorial profiles per row */
 .doc-sec{background:var(--mist)}
-.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
-.doc{background:var(--paper);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:40% 60%;min-height:460px}
+.doc-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.doc{background:var(--paper);border-radius:6px;overflow:hidden;display:grid;grid-template-columns:40% 60%;min-height:356px}
 .doc .ph{position:relative;overflow:hidden;min-height:100%}
 .doc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:transform 1.6s cubic-bezier(.16,.7,.2,1)}
 .doc:hover .ph img{transform:scale(1.04)}
 .doc .exp{position:absolute;bottom:16px;inset-inline-start:16px;background:var(--gold);color:#221a0c;font-size:12.5px;font-weight:700;padding:5px 14px;border-radius:999px;z-index:2}
-.doc .body{padding:38px 34px;display:flex;flex-direction:column}
+.doc .body{padding:26px 28px;display:flex;flex-direction:column}
 .doc h3{font-size:21px;line-height:1.45}
-.doc .title{color:var(--gold2);font-weight:600;font-size:14px;margin:8px 0 22px}
+.doc .title{color:var(--gold2);font-weight:600;font-size:14px;margin:6px 0 14px}
 .doc ul{list-style:none;font-size:13.5px;color:var(--mut);flex:1;line-height:1.7}
-.doc ul li{padding:9px 0;border-top:1px solid var(--line)}
-.doc .days{font-size:13.5px;color:var(--pine);font-weight:600;margin:20px 0 18px}
+.doc ul li{padding:5px 0;border-top:1px solid var(--line)}
+.doc .days{font-size:13.5px;color:var(--pine);font-weight:600;margin:14px 0 14px}
 .doc .btn{padding:12px 26px;min-height:50px;font-size:14.5px;align-self:flex-start}
 
 /* gallery — fewer, larger */
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:300px;gap:22px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:240px;gap:22px}
 .g-item{position:relative;border-radius:6px;overflow:hidden;border:0;padding:0;background:var(--ink);text-align:start}
 .g-item.tall{grid-row:span 2}
 .g-item img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,.7,.2,1)}
@@ -364,16 +376,18 @@ footer ul a:hover{color:var(--gold)}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:820px){
-  .sec{padding:104px 0}
-  .sec-head{margin-bottom:56px}
+  .sec{padding:76px 0}
+  .sec-head{margin-bottom:40px}
   .about,.spec-panel,.split,.faq-wrap{grid-template-columns:1fr;gap:56px}
   .about-media .main-img{height:440px}
   .about-media .small-img{inset-inline-end:8px;height:190px}
   .spec-panel>img{height:340px}
   .tabs{gap:28px;margin-bottom:48px;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
   .tab{white-space:nowrap}
-  .svc-grid{grid-template-columns:1fr;gap:64px}
-  .svc .ph{height:260px}
+  .sub-sec{padding-top:30px;margin-top:30px}
+  .sub-head{margin-bottom:22px}
+  .svc-grid{grid-template-columns:1fr;gap:36px}
+  .svc .ph{height:152px}
   .contact-grid{grid-template-columns:1fr;gap:44px}
   .panel{padding:44px 28px}
   .book-card{padding:36px 22px}
@@ -385,7 +399,7 @@ footer ul a:hover{color:var(--gold)}
   .hero-meta span{padding-inline-end:18px;margin-inline-end:18px;margin-bottom:12px}
   .scroll-hint{display:none}
   .faq-side{position:static}
-  .gallery-grid{grid-auto-rows:220px;gap:14px}
+  .gallery-grid{grid-auto-rows:190px;gap:14px}
   .step{grid-template-columns:72px 1fr;gap:6px 24px;padding:34px 0}
   .step .num{font-size:30px}
   .mobile-cta{display:flex;position:fixed;bottom:0;inset-inline:0;z-index:55;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(22,36,30,.95);backdrop-filter:blur(12px);gap:12px}
@@ -395,8 +409,8 @@ footer ul a:hover{color:var(--gold)}
 }
 @media(max-width:560px){
   .doc{grid-template-columns:1fr;min-height:0}
-  .doc .ph{height:320px}
-  .doc .body{padding:32px 26px}
+  .doc .ph{height:204px}
+  .doc .body{padding:26px 24px}
   .doc .btn{align-self:stretch}
   .svc .book-btn{align-self:stretch}
   .values{margin-top:36px}
@@ -591,7 +605,32 @@ footer ul a:hover{color:var(--gold)}
       <h2>أسعار معلنة…<br>قبل أن تجلس على الكرسي</h2>
       <p>كل خدمة بسعرها ومدتها وطبيبها المسؤول. الأسعار النهائية تُؤكَّد في خطة العلاج بعد التشخيص، وأي تغيير يصلك مكتوبًا قبل التنفيذ.</p>
     </div>
-    <div class="svc-grid" id="svcGrid"></div>
+    <nav class="sub-nav rv" aria-label="أقسام الخدمات">
+      <a href="#svc-dental">الأسنان: الزراعة والابتسامة</a>
+      <a href="#svc-dental-2">الأسنان: التقويم والتبييض</a>
+      <a href="#svc-derma">الجلدية والتجميل</a>
+      <a href="#svc-preventive">الطب الوقائي والتأهيل</a>
+    </nav>
+
+    <div class="sub-sec" id="svc-dental">
+      <div class="sub-head rv"><span class="no">01</span><h3>طب الأسنان — الزراعة وتصميم الابتسامة</h3><span class="cnt">خدمتان</span></div>
+      <div class="svc-grid" id="svcGridDental"></div>
+    </div>
+
+    <div class="sub-sec" id="svc-dental-2">
+      <div class="sub-head rv"><span class="no">02</span><h3>طب الأسنان — التقويم والتبييض</h3><span class="cnt">خدمتان</span></div>
+      <div class="svc-grid" id="svcGridDental2"></div>
+    </div>
+
+    <div class="sub-sec" id="svc-derma">
+      <div class="sub-head rv"><span class="no">03</span><h3>الجلدية والتجميل</h3><span class="cnt">خدمتان</span></div>
+      <div class="svc-grid" id="svcGridDerma"></div>
+    </div>
+
+    <div class="sub-sec" id="svc-preventive">
+      <div class="sub-head rv"><span class="no">04</span><h3>الطب الوقائي والتأهيل</h3><span class="cnt">خدمتان</span></div>
+      <div class="svc-grid" id="svcGridPreventive"></div>
+    </div>
     <p class="note-line rv">جميع الأسعار بالجنيه المصري وتشمل الكشف والمتابعة الأولى بعد الإجراء. تتوفر خطط تقسيط بنكية وتغطية تأمينية لمعظم الخدمات العلاجية.</p>
   </div>
 </section>
@@ -604,7 +643,20 @@ footer ul a:hover{color:var(--gold)}
       <h2>فريق طبي تعرف مؤهلاته…<br>وتحجز معه بالتخصص</h2>
       <p>لا «أول طبيب متاح». تختار التخصص والطبيب المسؤول عنه، وترى المؤهلات والخبرة وأيام العمل، ويتابعك الفريق نفسه من أول زيارة حتى اكتمال العلاج.</p>
     </div>
-    <div class="doc-grid" id="docGrid"></div>
+    <nav class="sub-nav rv" aria-label="أقسام الفريق الطبي">
+      <a href="#doc-dental-team">قسم طب الأسنان</a>
+      <a href="#doc-derma-team">الجلدية والطب الوقائي والتأهيل</a>
+    </nav>
+
+    <div class="sub-sec" id="doc-dental-team">
+      <div class="sub-head rv"><span class="no">01</span><h3>قسم طب الأسنان التجميلي</h3><span class="cnt">استشاريان</span></div>
+      <div class="doc-grid" id="docGridDental"></div>
+    </div>
+
+    <div class="sub-sec" id="doc-derma-team">
+      <div class="sub-head rv"><span class="no">02</span><h3>الجلدية والطب الوقائي والتأهيل</h3><span class="cnt">استشاريان</span></div>
+      <div class="doc-grid" id="docGridDerma"></div>
+    </div>
   </div>
 </section>
 
@@ -1040,9 +1092,9 @@ const state = {step:1, doctor:null, service:null, date:null, time:null};
   const mt = $('marqueeTrack'); if(mt) mt.innerHTML = half + half;
 })();
 
-/* ================= RENDER SERVICES ================= */
-$('svcGrid').innerHTML = SERVICES.map((s,i)=>`
-  <article class="svc rv ${i%4===1?'d1':i%4===2?'d2':i%4===3?'d3':''}">
+/* ================= RENDER SERVICES (grouped sub-sections) ================= */
+const svcCard = (s,i)=>`
+  <article class="svc rv ${i%2===1?'d1':''}">
     <div class="ph"><img src="${s.img}" alt="${s.name} في عيادة فيلورا" width="900" height="599" loading="lazy" decoding="async"><span class="cat">${s.cat}</span></div>
     <div class="body">
       <h3>${s.name}</h3><p>${s.desc}</p>
@@ -1052,11 +1104,16 @@ $('svcGrid').innerHTML = SERVICES.map((s,i)=>`
       </div>
       <button class="btn light book-btn" onclick="bookService('${s.id}')">احجز هذه الخدمة</button>
     </div>
-  </article>`).join('');
+  </article>`;
+const svcGroup = ids => ids.map(id=>SERVICES.find(s=>s.id===id)).map(svcCard).join('');
+$('svcGridDental').innerHTML     = svcGroup(['implant','smile']);
+$('svcGridDental2').innerHTML    = svcGroup(['aligner','whitening']);
+$('svcGridDerma').innerHTML      = svcGroup(['botox','hydra']);
+$('svcGridPreventive').innerHTML = svcGroup(['checkup','physio']);
 
-/* ================= RENDER DOCTORS ================= */
-$('docGrid').innerHTML = Object.values(DOCTORS).map((d,i)=>`
-  <article class="doc rv ${i===1?'d1':i===2?'d2':i===3?'d3':''}">
+/* ================= RENDER DOCTORS (grouped sub-sections) ================= */
+const docCard = (d,i)=>`
+  <article class="doc rv ${i%2===1?'d1':''}">
     <div class="ph"><img src="${d.img}" alt="صورة ${d.name}" width="700" height="875" loading="lazy" decoding="async"><span class="exp">${d.exp}</span></div>
     <div class="body">
       <h3>${d.name}</h3><p class="title">${d.title}</p>
@@ -1064,7 +1121,9 @@ $('docGrid').innerHTML = Object.values(DOCTORS).map((d,i)=>`
       <p class="days">◷ أيام العيادة: ${d.days}</p>
       <button class="btn book-btn" onclick="bookDoctor('${d.id}')">احجز مع هذا القسم</button>
     </div>
-  </article>`).join('');
+  </article>`;
+$('docGridDental').innerHTML = [DOCTORS.omar, DOCTORS.sara].map(docCard).join('');
+$('docGridDerma').innerHTML  = [DOCTORS.layla, DOCTORS.karim].map(docCard).join('');
 
 /* ================= RENDER FAQ ================= */
 $('faqList').innerHTML = FAQS.map(f=>`

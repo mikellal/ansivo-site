@@ -13,7 +13,7 @@
  --gold:#b0824f;--gold2:#d3ab77;--mut:#8a7767;--line:#e6d9c8;--white:#fffdfa;
  --serif:"Amiri",serif;--sans:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--latin:"Marcellus",serif;
 }
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{font-family:var(--sans);font-weight:300;background:
  radial-gradient(1100px 620px at 88% -6%,#f7e2cf 0%,transparent 60%),
  radial-gradient(900px 560px at -10% 22%,#f3e4da 0%,transparent 55%),
@@ -35,8 +35,13 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .btn.ghost:hover{background:var(--ink);color:#f7ecdd}
 .btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#fff}
 .btn.gold:hover{filter:brightness(1.07)}
-section{padding:150px 0}
-.sec-head{max-width:680px;margin-bottom:72px;position:relative}
+section{padding:110px 0}
+main>section{position:relative}
+main>section:before{content:"✦";position:absolute;top:38px;inset-inline:0;text-align:center;color:var(--gold);font-size:14px;line-height:1;background-image:linear-gradient(90deg,transparent,var(--line)),linear-gradient(90deg,var(--line),transparent);background-size:calc(50% - 42px) 1px,calc(50% - 42px) 1px;background-position:left center,right center;background-repeat:no-repeat}
+main>section.dark:before{background-image:linear-gradient(90deg,transparent,#574433),linear-gradient(90deg,#574433,transparent);color:var(--gold2)}
+#shop{padding-top:64px}
+#shop:before{top:20px}
+.sec-head{max-width:680px;margin-bottom:48px;position:relative}
 .sec-head.center{margin-inline:auto;text-align:center}
 .sec-head p{color:var(--mut);font-size:17px}
 .sec-num{font-family:var(--latin);font-size:15px;letter-spacing:.35em;color:var(--gold2)}
@@ -98,28 +103,37 @@ h1{font-size:clamp(52px,6.4vw,88px);margin:22px 0 24px}
 .checks li:before{content:"✦";color:var(--gold);font-size:13px}
 
 /* shop */
-.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:84px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--line)}
 .chip{border:1px solid transparent;border-radius:999px;padding:9px 22px;font-weight:400;font-size:15px;color:#6d5844;transition:.3s}
 .chip:hover{color:var(--ink)}
 .chip.on{background:var(--ink);color:#f7ecdd}
 select,input,textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--white);font:inherit;font-weight:300;color:var(--ink)}
 select:focus,input:focus,textarea:focus{outline:1px solid var(--gold2);border-color:var(--gold2)}
 .filters select{width:auto;margin-inline-start:auto;border:0;border-bottom:1px solid #d9c4a6;border-radius:0;background:transparent;padding:9px 4px;cursor:pointer}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:110px 72px;max-width:1020px;margin:auto}
+.cat-nav{position:sticky;top:92px;z-index:40;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:8px;border:1px solid var(--line);border-radius:999px;background:rgba(250,245,238,.92);backdrop-filter:blur(14px);box-shadow:0 18px 40px -24px #6b4a2a66}
+.cat-nav::-webkit-scrollbar{display:none}
+.cat-nav a{flex:none;border-radius:999px;padding:9px 20px;font-weight:500;font-size:14.5px;color:#6d5844;transition:.3s;white-space:nowrap}
+.cat-nav a:hover{color:var(--ink)}
+.cat-nav a.on{background:var(--ink);color:#f7ecdd}
+.shop-cat{scroll-margin-top:64px;padding-top:40px}
+.shop-cat+.shop-cat{margin-top:52px;border-top:1px solid var(--line)}
+.cat-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px 40px;flex-wrap:wrap;margin-bottom:28px}
+.cat-head h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1.35;margin-top:8px}
+.cat-head>p{color:var(--mut);font-size:15.5px;max-width:440px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:52px 48px;max-width:1020px;margin:auto}
 .card{display:flex;flex-direction:column}
-.card:nth-child(even){margin-top:96px}
-.card .ph{aspect-ratio:4/4.7;border-radius:28px;position:relative;box-shadow:0 40px 80px -40px #8a5f3366}
+.card .ph{aspect-ratio:4/2.9;border-radius:28px;position:relative;box-shadow:0 40px 80px -40px #8a5f3366}
 .tag{position:absolute;top:20px;inset-inline-start:20px;background:rgba(23,18,16,.82);backdrop-filter:blur(6px);color:#f0dfbd;padding:6px 16px;border-radius:999px;font-size:12.5px;font-weight:500;z-index:2}
-.card-body{padding:34px 8px 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body{padding:22px 8px 0;display:flex;flex-direction:column;gap:7px;flex:1}
 .skin{font-size:12.5px;color:var(--gold);letter-spacing:.14em;font-weight:500}
-.card h3{font-family:var(--serif);font-weight:400;font-size:31px;line-height:1.45}
-.card p{color:var(--mut);font-size:15.5px;max-width:420px}
-.card label{font-size:13.5px;font-weight:500;color:#6d5844;margin-top:14px}
-.card select{border:0;border-bottom:1px solid #d9c4a6;border-radius:0;background:transparent;padding:10px 2px;cursor:pointer}
-.meta{display:flex;align-items:baseline;gap:16px;margin-top:18px}
-.price{font-family:var(--serif);font-size:30px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.4}
+.card p{color:var(--mut);font-size:15.5px;line-height:1.75;max-width:420px}
+.card label{font-size:13.5px;font-weight:500;color:#6d5844;margin-top:8px}
+.card select{border:0;border-bottom:1px solid #d9c4a6;border-radius:0;background:transparent;padding:7px 2px;cursor:pointer}
+.meta{display:flex;align-items:baseline;gap:16px;margin-top:8px}
+.price{font-family:var(--serif);font-size:26px}
 .old{color:#bda488;text-decoration:line-through;font-size:15px}
-.add{margin-top:22px;align-self:flex-start;padding:14px 44px}
+.add{margin-top:10px;align-self:flex-start;padding:11px 34px}
 
 /* routine (dark) */
 .dark{background:radial-gradient(900px 520px at 85% -10%,#3d2b1e 0%,transparent 60%),radial-gradient(800px 500px at 0% 110%,#33241c 0%,transparent 55%),var(--noir);color:#f3e9d7;border-radius:56px;margin:0 18px}
@@ -245,7 +259,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
  .burger{display:block;padding:10px 16px}
  .nav{grid-template-columns:auto 1fr auto}
  .logo{font-size:26px}
- section{padding:104px 0}
+ section{padding:88px 0}
  .hero-grid{grid-template-columns:1fr;gap:80px}
  .hero-copy{padding-top:56px;text-align:center}
  .hero-copy .eyebrow{justify-content:center}
@@ -268,8 +282,11 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 }
 @media(max-width:600px){
  .wrap{padding:0 20px}
- section{padding:84px 0}
- .sec-head{margin-bottom:52px}
+ section{padding:72px 0}
+ main>section:before{top:26px}
+ #shop{padding-top:52px}
+ #shop:before{top:16px}
+ .sec-head{margin-bottom:36px}
  .top{font-size:12px}
  .logo{font-size:21px;letter-spacing:.32em;text-indent:.32em}
  .logo small{display:none}
@@ -286,11 +303,23 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
  .hero-points{gap:14px;margin-top:70px;padding-top:30px}
  .hero-points b{font-size:23px}
  .hero-points span{font-size:12.5px}
- .grid{grid-template-columns:1fr;gap:84px}
- .card:nth-child(even){margin-top:0}
- .card .ph{aspect-ratio:4/4.4}
- .add{align-self:stretch}
- .filters{margin-bottom:60px}
+ .cat-nav{top:48px;padding:6px}
+ .cat-nav a{padding:8px 11px;font-size:12.5px}
+ .shop-cat{scroll-margin-top:56px;padding-top:38px}
+ .shop-cat+.shop-cat{margin-top:48px}
+ .cat-head{margin-bottom:26px}
+ .cat-head>p{font-size:14.5px}
+ .grid{grid-template-columns:1fr 1fr;gap:36px 14px}
+ .card .ph{aspect-ratio:4/4.2;border-radius:20px}
+ .tag{top:10px;inset-inline-start:10px;padding:4px 10px;font-size:11px}
+ .card-body{padding:16px 2px 0;gap:5px}
+ .skin{font-size:11px;letter-spacing:.06em}
+ .card h3{font-size:20px}
+ .card p{font-size:13.5px;line-height:1.7}
+ .card select{padding:8px 2px;font-size:13.5px}
+ .price{font-size:21px}
+ .old{font-size:13px}
+ .add{align-self:stretch;padding:11px 10px;font-size:14px}
  .filters select{margin-inline-start:0;width:100%}
  .steps{grid-template-columns:1fr;gap:64px;max-width:400px;margin:auto}
  .builder{padding:40px 24px;border-radius:32px}
@@ -369,17 +398,22 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <a class="btn ghost" href="#ingredients">اكتشفي المكونات</a></div>
 </div></section>
 
-<section id="shop" style="padding-top:30px"><div class="wrap">
+<section id="shop"><div class="wrap">
 <div class="sec-head center rv"><p class="eyebrow center">02 — المجموعة الكاملة</p>
 <h2>ثمانية منتجات،<br>روتين واحد <em>متكامل</em></h2>
-<p>اختاري حسب نوع بشرتك، وحددي الحجم أو الدرجة قبل الإضافة للسلة.</p></div>
+<p>اختاري حسب نوع بشرتك، أو تنقّلي بين الأقسام الأربعة بالأسفل، وحددي الحجم أو الدرجة قبل الإضافة للسلة.</p></div>
 <div class="filters" id="filters">
 <button class="chip on" data-skin="all">كل الأنواع</button><button class="chip" data-skin="dry">جافة</button>
 <button class="chip" data-skin="oily">دهنية</button><button class="chip" data-skin="combo">مختلطة</button>
 <button class="chip" data-skin="sensitive">حساسة</button>
 <select id="sort" aria-label="ترتيب المنتجات"><option value="feat">الأبرز أولًا</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select>
 </div>
-<div class="grid" id="grid"></div>
+<nav class="cat-nav" id="catNav" aria-label="أقسام المنتجات"><a href="#cat-cleanse">التنظيف والتحضير</a><a href="#cat-serum">السيرومات والزيوت</a><a href="#cat-moist">الترطيب والعناية</a><a href="#cat-protect">الحماية والقناع</a></nav>
+<div class="shop-cat" id="cat-cleanse"><div class="cat-head"><div><p class="eyebrow">الخطوة الأولى</p><h3>التنظيف والتحضير</h3></div><p>غسول لطيف وتونر منعش يجهّزان البشرة لباقي الروتين.</p></div><div class="grid" data-cat="cleanse"></div></div>
+<div class="shop-cat" id="cat-serum"><div class="cat-head"><div><p class="eyebrow">الخطوة الثانية</p><h3>السيرومات والزيوت</h3></div><p>قطرات مركزة وزيت ذهبي للإشراق والنعومة.</p></div><div class="grid" data-cat="serum"></div></div>
+<div class="shop-cat" id="cat-moist"><div class="cat-head"><div><p class="eyebrow">الخطوة الثالثة</p><h3>الترطيب والعناية المركزة</h3></div><p>كريم ليلي مرمم وعناية لطيفة بمحيط العين.</p></div><div class="grid" data-cat="moist"></div></div>
+<div class="shop-cat" id="cat-protect"><div class="cat-head"><div><p class="eyebrow">الخطوة الرابعة</p><h3>الحماية والقناع</h3></div><p>واقي شمس خفيف للنهار، وقناع أسبوعي منعش.</p></div><div class="grid" data-cat="protect"></div></div>
+<p class="empty" id="gridEmpty" style="display:none">لا توجد منتجات مطابقة حاليًا.</p>
 </div></section>
 
 <section class="dark" id="routine"><div class="wrap">
@@ -412,7 +446,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <div class="result" id="result"></div>
 </div></div></div></section>
 
-<section style="padding-top:20px"><div class="wrap">
+<section><div class="wrap">
 <div class="sec-head center rv"><p class="eyebrow center">05 — صباحًا ومساءً</p>
 <h2>طقسان… لبشرة <em>متوازنة</em></h2></div>
 <div class="ampm">
@@ -420,7 +454,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <article class="rv"><img src="img/pm.webp" alt="جلسة استرخاء مسائية بأحجار دافئة وورود بيضاء" loading="lazy"><div class="ov"><p class="eyebrow">المساء PM</p><h2>إصلاح وهدوء قبل النوم</h2><ul><li>تنظيف مزدوج عند وضع المكياج</li><li>سيروم مرمم أو قناع أسبوعي</li><li>كريم ليلي وزيت وجه عند الحاجة</li></ul></div></article>
 </div></div></section>
 
-<section id="ingredients" style="padding-top:20px"><div class="wrap">
+<section id="ingredients"><div class="wrap">
 <div class="sec-head rv"><p class="eyebrow">06 — داخل التركيبة</p>
 <h2>مكونات نعرفها…<br>ونشرحها <em>ببساطة</em></h2>
 <p>كل مكون له دور واضح، من غير أسماء رنانة بلا معنى.</p></div>
@@ -433,7 +467,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <article class="ing rv"><div class="ph"><img src="img/ing-melon.webp" alt="ثمرة بطيخ كاملة وشريحة حمراء نضرة" loading="lazy"></div><div><h3>مستخلص البطيخ</h3><p>مكون مرطب ومنعش في القناع الأسبوعي لإحساس فوري بالانتعاش.</p></div></article>
 </div></div></section>
 
-<section style="padding-top:20px"><div class="wrap split">
+<section><div class="wrap split">
 <div class="copy rv"><p class="sec-num">07 — القوام أولًا</p>
 <h2>ملمس يخليكي<br><em>تلتزمي</em> كل يوم</h2>
 <p>أفضل روتين هو اللي تقدري تكمليه. عشان كده اهتمينا بالقوام والرائحة وسهولة التوزيع قد اهتمامنا بالمكونات نفسها.</p>
@@ -448,7 +482,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 </div>
 </div></section>
 
-<section id="gallery" style="padding-top:20px"><div class="wrap">
+<section id="gallery"><div class="wrap">
 <div class="sec-head center rv"><p class="eyebrow center">08 — من عالم نوار</p>
 <h2>لقطات من <em>الطقس اليومي</em></h2></div>
 <div class="gallery">
@@ -458,7 +492,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <figure class="rv"><div class="ph"><img src="img/gal-3.webp" alt="لقطة قريبة لمكياج عيون وشفاه أنيق" loading="lazy"></div><figcaption>اللمسة الأخيرة</figcaption></figure>
 </div></div></section>
 
-<section id="shipping" style="padding-top:20px"><div class="wrap">
+<section id="shipping"><div class="wrap">
 <div class="banner rv"><img src="img/shipping.webp" alt="عبوات منتجات عناية جاهزة للتغليف والشحن" loading="lazy">
 <div class="ov"><p class="eyebrow">09 — الشحن والاستبدال</p><h2>يوصلك مغلفًا بعناية،<br>زي ما يليق بيكي</h2>
 <p>تغليف آمن يحمي العبوات الزجاجية، وشحن مجاني للطلبات فوق ١٥٠٠ جنيه داخل مصر.</p></div></div>
@@ -468,7 +502,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <div class="info rv"><h3>الدفع</h3><p>الدفع عند الاستلام أو بالبطاقة عند تأكيد الطلب. لا تُخصم أي مبالغ إضافية غير الموضحة في السلة.</p></div>
 </div></div></section>
 
-<section id="faq" style="padding-top:20px"><div class="wrap">
+<section id="faq"><div class="wrap">
 <div class="sec-head center rv"><p class="eyebrow center">10 — أسئلة شائعة</p>
 <h2>كل اللي محتاجة <em>تعرفيه</em></h2></div>
 <div class="faq">
@@ -479,7 +513,7 @@ footer{background:radial-gradient(800px 420px at 90% -20%,#3a2a1f 0%,transparent
 <details><summary>إزاي أتابع طلبي؟</summary><p>بعد تأكيد الطلب يصلك رقم الطلب، ونتواصل معك لتأكيد العنوان وموعد التسليم قبل الشحن.</p></details>
 </div></div></section>
 
-<section style="padding-top:20px;padding-bottom:60px"><div class="wrap">
+<section style="padding-bottom:60px"><div class="wrap">
 <div class="banner rv"><img src="img/contact.webp" alt="جلسة تدليك واسترخاء في أجواء سبا هادئة" loading="lazy">
 <div class="ov"><p class="eyebrow">تواصلي معنا</p><h2>محتارة تبدأي منين؟</h2>
 <p>ابعتي لنا نوع بشرتك وهدفك، وهنرشح لك روتينًا بسيطًا من غير ضغط شراء.</p>
@@ -551,18 +585,26 @@ const PRODUCTS=[
 let cart=[],promo=false,filter="all",sortMode="feat";
 const $=s=>document.querySelector(s),fmt=n=>n.toLocaleString("ar-EG")+" جنيه";
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600)}
-function renderGrid(){
- let list=PRODUCTS.filter(p=>filter==="all"||p.skins.includes(filter));
- if(sortMode==="low")list=[...list].sort((a,b)=>a.price-b.price);
- if(sortMode==="high")list=[...list].sort((a,b)=>b.price-a.price);
- $("#grid").innerHTML=list.length?list.map(p=>`
+const CATS=[["cleanse",[3,4]],["serum",[1,5]],["moist",[2,8]],["protect",[7,6]]];
+function cardHTML(p){return `
  <article class="card"><div class="ph">${p.tag?`<span class="tag">${p.tag}</span>`:""}<img src="${p.img}" alt="${p.alt}" loading="lazy"></div>
  <div class="card-body"><span class="skin">${p.skinLabel}</span><h3>${p.name}</h3><p>${p.desc}</p>
  <label style="font-size:13px;font-weight:700">الحجم / الدرجة
  <select id="var-${p.id}" onchange="updatePrice(${p.id})">${p.variants.map((v,i)=>`<option value="${i}">${v[0]}${v[1]?" (+"+fmt(v[1])+")":""}</option>`).join("")}</select></label>
  <div class="meta"><span class="price" id="price-${p.id}">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span>`:""}</div>
- <button class="btn add" onclick="addToCart(${p.id})">أضيفي للسلة</button></div></article>`).join("")
- :'<p class="empty">لا توجد منتجات مطابقة حاليًا.</p>';
+ <button class="btn add" onclick="addToCart(${p.id})">أضيفي للسلة</button></div></article>`}
+function renderGrid(){
+ let any=false;
+ CATS.forEach(([cat,ids])=>{
+  let list=ids.map(id=>PRODUCTS.find(p=>p.id===id)).filter(p=>filter==="all"||p.skins.includes(filter));
+  if(sortMode==="low")list.sort((a,b)=>a.price-b.price);
+  if(sortMode==="high")list.sort((a,b)=>b.price-a.price);
+  const grid=document.querySelector('[data-cat="'+cat+'"]');
+  grid.innerHTML=list.map(cardHTML).join("");
+  grid.closest(".shop-cat").style.display=list.length?"":"none";
+  if(list.length)any=true;
+ });
+ $("#gridEmpty").style.display=any?"none":"block";
 }
 function variantOf(id){const p=PRODUCTS.find(x=>x.id===id),sel=$("#var-"+id);const i=sel?+sel.value:0;return{label:p.variants[i][0],price:p.price+p.variants[i][1]}}
 function updatePrice(id){$("#price-"+id).textContent=fmt(variantOf(id).price)}
@@ -649,6 +691,9 @@ $("#contactForm").addEventListener("submit",e=>{e.preventDefault();$("#contactOk
 $("#newsForm").addEventListener("submit",e=>{e.preventDefault();$("#newsOk").style.display="block";e.target.reset();toast("تم الاشتراك في نشرة نوار ✓")});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeDrawer();$("#modal").classList.remove("open")}});
 renderGrid();renderCart();
+(function(){const links=document.querySelectorAll("#catNav a");if(!("IntersectionObserver" in window))return;
+const io=new IntersectionObserver(en=>{en.forEach(x=>{if(x.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id))})},{rootMargin:"-35% 0px -55% 0px"});
+document.querySelectorAll(".shop-cat").forEach(c=>io.observe(c))})();
 </script>
 <script>
 (function(){var els=document.querySelectorAll('.rv');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
