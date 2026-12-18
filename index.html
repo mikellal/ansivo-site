@@ -215,7 +215,7 @@
           "name": "ماذا بعد التسليم؟",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "تستلم منظومة جاهزة للعمل مع دعم إطلاق يرافقك في البداية، وتبقى المتابعة قائمة حتى تتأكد أن كل شيء يعمل كما يجب. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي."
+            "text": "تستلم منظومة جاهزة للعمل على حساباتك وبملكيتك الكاملة، مع دعم إطلاق لمدة 30 يومًا من التسليم، وجولتي تعديلات قبل الإطلاق. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي."
           }
         }
       ]
@@ -575,6 +575,7 @@
   .p-list{list-style:none;margin:0;padding:0}
   .p-list li{padding:12px 0;border-top:1px solid var(--line2);color:var(--soft);font-size:15.5px}
   .p-list li::before{content:"— ";color:var(--silver)}
+  .p-scope-title{margin:26px 0 2px;font-size:13px;letter-spacing:.14em;color:var(--muted)}
   .p-foot{margin-top:auto;padding-top:38px}
   .p-status{border-top:1px solid var(--line);padding-top:20px;display:flex;align-items:center;gap:10px;
     font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.18em;color:var(--muted);direction:ltr}
@@ -2134,8 +2135,16 @@
             <li><b>محتوى 30 يومًا</b><span>محتوى عربي جاهز للنشر لمدة شهر، يشرح خدمتك ويبني الثقة.</span></li>
             <li><b>نظام عملاء ومتابعة</b><span>تنظيم الطلبات والرسائل في مكان واحد حتى لا يضيع أي عميل.</span></li>
             <li><b>مكتبة أدوات الأعمال</b><span>أدوات عملية لإدارة نشاطك اليومي وتنظيم عملك.</span></li>
-            <li><b>دعم إطلاق</b><span>مرافقة عند الإطلاق حتى يعمل كل شيء من اليوم الأول.</span></li>
+            <li><b>دعم إطلاق 30 يومًا</b><span>مرافقة لمدة 30 يومًا من التسليم حتى يعمل كل شيء كما يجب.</span></li>
             <li><b>معاينة قبل الدفع</b><span>ترى تصورًا مخصصًا لنشاطك قبل أن تدفع أي مبلغ.</span></li>
+          </ul>
+          <p class="p-scope-title">نطاق التسليم بدقة</p>
+          <ul class="p-includes p-scope">
+            <li><b>ما يُسلَّم</b><span>موقع أو متجر واحد، محتوى 30 يومًا، نظام عملاء ومتابعة، ومكتبة أدوات الأعمال — ويُثبَّت النطاق النهائي في العقد قبل البدء.</span></li>
+            <li><b>التعديلات</b><span>جولتا تعديلات على التصميم والمحتوى قبل الإطلاق.</span></li>
+            <li><b>الاستضافة والدومين</b><span>على حساب العميل وبملكيته، وتكلفتهما تُدفع مباشرة لمزوّد الخدمة — ونرشدك في الإعداد خطوة بخطوة.</span></li>
+            <li><b>ملكية الحسابات</b><span>كل الحسابات — الدومين والاستضافة والمتجر وأدوات المتابعة — تُنشأ باسم العميل وتبقى ملكه بالكامل.</span></li>
+            <li><b>مدة الدعم</b><span>دعم إطلاق لمدة 30 يومًا من تاريخ التسليم.</span></li>
           </ul>
           <div class="p-foot">
             <div class="p-status">ACTIVE — عقد وفاتورة · استرداد 14 يومًا وفق العقد</div>
@@ -2401,7 +2410,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-q" type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">ماذا بعد التسليم؟<span class="plus" aria-hidden="true">+</span></button>
-          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>تستلم منظومة جاهزة للعمل مع دعم إطلاق يرافقك في البداية، وتبقى المتابعة قائمة حتى تتأكد أن كل شيء يعمل كما يجب. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.</p></div></div>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>تستلم منظومة جاهزة للعمل على حساباتك وبملكيتك الكاملة، مع دعم إطلاق لمدة 30 يومًا من التسليم، وجولتي تعديلات قبل الإطلاق. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.</p></div></div>
         </div>
       </div>
     </div>
@@ -2844,9 +2853,25 @@ window.Ansivo = (function () {
     'مكتبة أدوات الأعمال': 'Business tools library',
     'أدوات عملية لإدارة نشاطك اليومي وتنظيم عملك.':
       'Practical tools to run your day-to-day business and organise your work.',
-    'دعم إطلاق': 'Launch support',
-    'مرافقة عند الإطلاق حتى يعمل كل شيء من اليوم الأول.':
-      'We stand beside you at launch, so everything works from day one.',
+    'دعم إطلاق 30 يومًا': '30 days of launch support',
+    'مرافقة لمدة 30 يومًا من التسليم حتى يعمل كل شيء كما يجب.':
+      'We stand beside you for 30 days from delivery, so everything runs as it should.',
+    'نطاق التسليم بدقة': 'Delivery scope, precisely',
+    'ما يُسلَّم': 'What is delivered',
+    'موقع أو متجر واحد، محتوى 30 يومًا، نظام عملاء ومتابعة، ومكتبة أدوات الأعمال — ويُثبَّت النطاق النهائي في العقد قبل البدء.':
+      'One website or store, 30 days of content, a lead and follow-up system, and the business tools library — with the final scope fixed in the contract before we start.',
+    'التعديلات': 'Revisions',
+    'جولتا تعديلات على التصميم والمحتوى قبل الإطلاق.':
+      'Two revision rounds on design and content before launch.',
+    'الاستضافة والدومين': 'Hosting & domain',
+    'على حساب العميل وبملكيته، وتكلفتهما تُدفع مباشرة لمزوّد الخدمة — ونرشدك في الإعداد خطوة بخطوة.':
+      'On the client’s own account and ownership, paid directly to the provider — and we guide you through setup step by step.',
+    'ملكية الحسابات': 'Account ownership',
+    'كل الحسابات — الدومين والاستضافة والمتجر وأدوات المتابعة — تُنشأ باسم العميل وتبقى ملكه بالكامل.':
+      'Every account — domain, hosting, store and follow-up tools — is created in the client’s name and remains fully theirs.',
+    'مدة الدعم': 'Support duration',
+    'دعم إطلاق لمدة 30 يومًا من تاريخ التسليم.':
+      'Launch support for 30 days from the delivery date.',
     'ترى تصورًا مخصصًا لنشاطك قبل أن تدفع أي مبلغ.':
       'See a concept tailored to your business before you pay anything.',
     'ACTIVE — عقد وفاتورة · استرداد 14 يومًا وفق العقد':
@@ -2934,8 +2959,8 @@ window.Ansivo = (function () {
     'نعم، بالكامل. المحتوى والدعم والتواصل كلها بالعربية الفصيحة البسيطة المفهومة في كل الدول العربية، لأن جمهورك عربي أولًا. وهذا الموقع متاح بالإنجليزية أيضًا.':
       'Yes, fully. Content, support and communication are all in clear, simple Arabic understood across the Arab world, because your audience is Arabic first. This site is also available in English.',
     'ماذا بعد التسليم؟': 'What happens after delivery?',
-    'تستلم منظومة جاهزة للعمل مع دعم إطلاق يرافقك في البداية، وتبقى المتابعة قائمة حتى تتأكد أن كل شيء يعمل كما يجب. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.':
-      'You receive a system ready to work, with launch support beside you at the start, and follow-up continues until you are sure everything runs as it should. Later, if you wish, you can add the visibility audit or the AI receptionist.',
+    'تستلم منظومة جاهزة للعمل على حساباتك وبملكيتك الكاملة، مع دعم إطلاق لمدة 30 يومًا من التسليم، وجولتي تعديلات قبل الإطلاق. وإذا رغبت لاحقًا، يمكنك إضافة تدقيق الظهور أو موظف الاستقبال الذكي.':
+      'You receive a system ready to work, on your own accounts and fully owned by you, with 30 days of launch support from delivery and two revision rounds before launch. Later, if you wish, you can add the visibility audit or the AI receptionist.',
     'جاهز أن يجدك': 'Ready for your next',
     'عميلك القادم؟': 'client to find you?',
     'ابدأ بمعاينة مجانية مخصصة لنشاطك. تراها أولًا، ثم تقرر. بعقد وفاتورة، ودعم بالعربية من أول خطوة.':
