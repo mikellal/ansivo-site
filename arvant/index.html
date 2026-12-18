@@ -1,55 +1,831 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ARVANT ESTATES — Concept Project | ANSIVO</title><meta name="description" content="مشروع تجريبي غير تابع لعميل حقيقي: عقارات فاخرة بطلب معاينة وحاسبة قسط من ANSIVO.">
-<link rel="canonical" href="https://ansivo.pro/arvant/"><meta name="robots" content="index,follow">
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARVANT ESTATES — عقارات فاخرة | فلل وبنتهاوس وشقق</title>
+<meta name="description" content="ARVANT ESTATES: فلل وبنتهاوس وشقق فاخرة في حطين والنرجس والملقا والياسمين وأبحر. مواصفات كاملة، خطط سداد، حاسبة تمويل وعائد، وحجز معاينة مع مستشار متخصص.">
+<link rel="canonical" href="https://ansivo.pro/arvant/">
+<meta name="robots" content="index,follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=Amiri:wght@400;700&family=Marcellus&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:#14120f;color:#efe8da;line-height:1.7}
-a{color:inherit}.concept{background:#b08a4f;color:#14120f;text-align:center;padding:10px 16px;font-size:14px;font-weight:700}
-header{display:flex;justify-content:space-between;align-items:center;padding:20px 6vw}.logo{font-size:26px;letter-spacing:.3em}.logo b{color:#b08a4f}
-.btn{display:inline-block;background:#b08a4f;color:#14120f;border:0;padding:13px 26px;border-radius:4px;cursor:pointer;font-size:16px;font-weight:800;text-decoration:none;min-height:48px}
-.hero{padding:8vh 6vw}.hero h1{font-size:clamp(40px,7vw,84px);line-height:1.12;margin:0 0 16px;font-weight:300}.hero h1 b{color:#b08a4f}
-section{padding:56px 6vw}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.chip{background:transparent;color:#efe8da;border:1px solid #efe8da55;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px;font-size:15px}.chip.on{background:#b08a4f;color:#14120f;font-weight:800;border-color:#b08a4f}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px}
-.card{border:1px solid #efe8da2a;border-radius:6px;overflow:hidden;background:#1d1a15}.ph{height:200px;position:relative}
-.ph span{position:absolute;bottom:14px;inset-inline-start:16px;font-size:30px;letter-spacing:.2em;color:#ffffffa0;font-weight:800}
-.card .in{padding:22px}.price{color:#b08a4f;font-weight:800;font-size:20px}
-label{display:block;margin:14px 0 6px}input,select{width:100%;padding:14px;border-radius:6px;border:1px solid #efe8da44;font-size:16px;background:#1d1a15;color:#efe8da}
-.calc,.view{border:1px solid #efe8da2a;border-radius:6px;padding:32px;background:#1d1a15}
-#result,#done{margin-top:20px;font-size:19px}#done{display:none;background:#efe8da;color:#14120f;padding:22px;border-radius:6px}
-.err{color:#ffb4a2;min-height:24px}footer{padding:36px 6vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;border-top:1px solid #efe8da2a}
-@media(max-width:800px){header .btn{display:none}}
-</style></head><body>
-<div class="concept">Concept Project — مشروع تجريبي غير تابع لعميل حقيقي · من تنفيذ ANSIVO · الوحدات والأسعار توضيحية</div>
-<header><div class="logo">ARVANT <b>ESTATES</b></div><nav><a href="#units">الوحدات</a> &nbsp; <a href="#view">اطلب معاينة</a></nav><a class="btn" href="#view">اطلب معاينة</a></header>
-<div class="hero"><p>عقارات فاخرة — نموذج تجريبي</p><h1>بيتٌ يُقتنى مرة،<br><b>ويُروى عمرًا.</b></h1><p>تصفح الوحدات، احسب قسطك، واطلب معاينتك في خطوات واضحة — بلا وسطاء ولا غموض.</p><a class="btn" href="#units">تصفح الوحدات ←</a></div>
-<section id="units"><h2>الوحدات المتاحة (توضيحية)</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
-<section><div class="calc"><h2>حاسبة القسط</h2>
-<label>سعر الوحدة (ر.س)<input id="amt" type="number" value="1850000" min="0"></label>
-<label>الدفعة الأولى ٪<input id="down" type="number" value="20" min="0" max="90"></label>
-<label>عدد السنوات<input id="yrs" type="number" value="20" min="1" max="30"></label>
-<p id="result"></p></div></section>
-<section><div class="view" id="view"><h2>اطلب معاينة</h2>
-<label>الوحدة<select id="unit"></select></label>
-<label>الاسم<input id="name" placeholder="اسمك الكريم"></label>
-<label>رقم الجوال<input id="phone" inputmode="tel" placeholder="05xxxxxxxx"></label>
-<label>اليوم المفضل<select id="day"><option>السبت</option><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select></label>
-<p class="err" id="err"></p><button class="btn" id="send">إرسال طلب المعاينة التجريبي</button><div id="done"></div></div></section>
-<footer><span>ARVANT ESTATES — Concept Project</span><a href="/">صُنع بواسطة ANSIVO — اطلب معاينتك المجانية ←</a></footer>
+:root{--bg:#0c0b09;--bg2:#14120e;--card:#1a1712;--line:rgba(239,232,218,.14);--ivory:#efe8da;--muted:#b8ae9c;--gold:#c6a15b;--gold2:#e3c98f;--err:#ffb4a2;--ok:#a8d8b9;--r:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,Tahoma,sans-serif;background:var(--bg);color:var(--ivory);line-height:1.75;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+.wrap{width:min(1240px,92vw);margin-inline:auto}
+h1,h2,.serif{font-family:'Amiri',serif;font-weight:700;line-height:1.25}
+h2{font-size:clamp(30px,4.4vw,48px)}
+.eyebrow{color:var(--gold);letter-spacing:.14em;font-size:13px;font-weight:700;text-transform:uppercase}
+.lead{color:var(--muted);max-width:720px}
+section{padding:88px 0}
+.sec-head{margin-bottom:38px}
+.sec-head h2{margin:8px 0 10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#171310;border:1px solid var(--gold);padding:13px 28px;border-radius:999px;font-size:16px;font-weight:700;min-height:50px;transition:.25s}
+.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ivory);border-color:rgba(239,232,218,.4)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold2);background:rgba(198,161,91,.08)}
+.btn.sm{padding:9px 20px;min-height:44px;font-size:14.5px}
+/* header */
+header{position:fixed;inset-inline:0;top:0;z-index:60;background:linear-gradient(180deg,rgba(12,11,9,.92),rgba(12,11,9,.75));backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0}
+.logo{font-family:'Marcellus',serif;font-size:23px;letter-spacing:.32em;direction:ltr;white-space:nowrap}
+.logo b{color:var(--gold);font-weight:400}
+.logo small{display:block;font-family:'IBM Plex Sans Arabic';font-size:10.5px;letter-spacing:.28em;color:var(--muted);text-align:center}
+nav.links{display:flex;gap:26px;font-size:15px}
+nav.links a{color:var(--muted);transition:.2s}
+nav.links a:hover{color:var(--gold2)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--ivory);border-radius:10px;width:46px;height:46px;font-size:20px}
+/* hero */
+.hero{min-height:100svh;display:flex;align-items:flex-end;position:relative;padding:150px 0 0}
+.hero-bg{position:absolute;inset:0;overflow:hidden}
+.hero-bg img{width:100%;height:112%;object-fit:cover;animation:heroZoom 14s ease-out both}
+@keyframes heroZoom{from{transform:scale(1.14)}to{transform:scale(1.02)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,11,9,.55),rgba(12,11,9,.25) 40%,rgba(12,11,9,.88) 82%,var(--bg))}
+.hero-in{position:relative;z-index:2;width:min(1240px,92vw);margin-inline:auto;padding-bottom:56px}
+.hero h1{font-size:clamp(42px,7.2vw,88px);max-width:900px;text-shadow:0 4px 40px rgba(0,0,0,.6)}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero p.sub{font-size:clamp(16px,2vw,20px);color:#e6ddcb;max-width:680px;margin:18px 0 30px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.searchbar{margin-top:44px;background:rgba(20,18,14,.88);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:14px;align-items:end}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;font-weight:600}
+select,input,textarea{width:100%;background:#100e0b;color:var(--ivory);border:1px solid rgba(239,232,218,.22);border-radius:10px;padding:13px 14px;font-size:16px;font-family:inherit;min-height:50px}
+select:focus,input:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--bg2)}
+.stat{padding:30px 18px;text-align:center;border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:0}
+.stat b{display:block;font-size:clamp(26px,3.4vw,40px);color:var(--gold2);font-family:'Amiri',serif}
+.stat span{color:var(--muted);font-size:14px}
+/* districts */
+.districts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.district{position:relative;border-radius:var(--r);overflow:hidden;min-height:320px;border:1px solid var(--line);cursor:pointer;text-align:start;background:none;color:var(--ivory);padding:0;width:100%}
+.district img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.district:hover img{transform:scale(1.08)}
+.district::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,9,7,.92))}
+.district .d-in{position:absolute;z-index:2;bottom:0;padding:22px;width:100%}
+.district h3{font-family:'Amiri',serif;font-size:26px}
+.district p{color:#d8cfba;font-size:14px}
+.district .d-meta{display:flex;justify-content:space-between;gap:10px;margin-top:10px;font-size:13.5px;color:var(--gold2);border-top:1px solid rgba(239,232,218,.25);padding-top:10px}
+/* listings */
+#listings{background:var(--bg2)}
+.toolbar{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin-bottom:18px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.chip{background:transparent;color:var(--ivory);border:1px solid rgba(239,232,218,.3);padding:10px 22px;border-radius:999px;min-height:46px;font-size:15px;transition:.2s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--gold);color:#171310;font-weight:700;border-color:var(--gold)}
+.count{color:var(--muted);font-size:14.5px;margin:14px 0 22px}
+.count b{color:var(--gold2)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:.35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(198,161,91,.55);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.card .ph{position:relative;height:230px;overflow:hidden}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card:hover .ph img{transform:scale(1.07)}
+.badge{position:absolute;top:14px;inset-inline-start:14px;background:rgba(12,11,9,.82);color:var(--gold2);border:1px solid rgba(198,161,91,.5);padding:5px 14px;border-radius:999px;font-size:13px;font-weight:700}
+.badge.yield{inset-inline-start:auto;inset-inline-end:14px;background:var(--gold);color:#171310}
+.card .in{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-family:'Amiri',serif;font-size:24px;line-height:1.35}
+.loc{color:var(--muted);font-size:14.5px}
+.specs{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:#ddd2bc;border-block:1px solid var(--line);padding:12px 0}
+.specs span b{color:var(--ivory)}
+.plan{font-size:14px;color:var(--muted);background:rgba(198,161,91,.07);border:1px dashed rgba(198,161,91,.35);border-radius:10px;padding:10px 14px}
+.plan b{color:var(--gold2)}
+.price-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.price{font-size:23px;font-weight:700;color:var(--gold2)}
+.perm{font-size:13px;color:var(--muted)}
+.card-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.card-actions .full{grid-column:1/-1}
+.empty{display:none;text-align:center;padding:60px 20px;border:1px dashed var(--line);border-radius:var(--r);color:var(--muted)}
+.empty.show{display:block}
+/* plans table */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.plan-card{border:1px solid var(--line);border-radius:var(--r);padding:30px;background:var(--card)}
+.plan-card.hot{border-color:var(--gold);background:linear-gradient(180deg,rgba(198,161,91,.14),var(--card))}
+.plan-card h3{font-family:'Amiri',serif;font-size:25px;margin-bottom:6px}
+.plan-card .big{font-size:34px;color:var(--gold2);font-weight:700}
+.plan-card ul{list-style:none;margin-top:16px;display:grid;gap:9px;color:var(--muted);font-size:15px}
+.plan-card li::before{content:"— ";color:var(--gold)}
+.note{color:var(--muted);font-size:13.5px;margin-top:18px}
+/* calculators */
+#calc{background:var(--bg2)}
+.calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:32px}
+.panel h3{font-family:'Amiri',serif;font-size:27px;margin-bottom:4px}
+.panel .hint{color:var(--muted);font-size:14px;margin-bottom:20px}
+.slider-row{margin-bottom:18px}
+.slider-row .lab{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+.slider-row .lab b{color:var(--gold2)}
+input[type=range]{accent-color:var(--gold);min-height:34px;padding:0;border:0;background:transparent}
+.result{margin-top:22px;background:#100e0b;border:1px solid rgba(198,161,91,.4);border-radius:12px;padding:20px}
+.result .main{font-size:15px;color:var(--muted)}
+.result .main b{display:block;font-size:clamp(28px,3.4vw,38px);color:var(--gold2);line-height:1.3}
+.result dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-top:14px;font-size:14.5px}
+.result dt{color:var(--muted)}
+.result dd{font-weight:700;text-align:end}
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.agent{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card);transition:.35s}
+.agent:hover{transform:translateY(-6px);border-color:rgba(198,161,91,.55)}
+.agent img{height:300px;width:100%;object-fit:cover;object-position:top}
+.agent .in{padding:24px}
+.agent h3{font-family:'Amiri',serif;font-size:25px}
+.agent .role{color:var(--gold2);font-size:14.5px;font-weight:600}
+.agent p{color:var(--muted);font-size:14.5px;margin:10px 0}
+.agent .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tag{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:4px 12px;color:#ddd2bc}
+/* booking + handover */
+#booking{background:var(--bg2)}
+.book-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:24px;align-items:start}
+form.panel{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form.panel h3,form.panel .hint,form.panel .full{grid-column:1/-1}
+.slots{display:flex;gap:9px;flex-wrap:wrap}
+.slot{background:transparent;color:var(--ivory);border:1px solid rgba(239,232,218,.3);border-radius:999px;padding:9px 18px;min-height:44px;font-size:14.5px}
+.slot.on{background:var(--gold);color:#171310;font-weight:700;border-color:var(--gold)}
+.err{color:var(--err);min-height:26px;font-size:14.5px}
+.confirm{display:none;border:1px solid rgba(168,216,185,.5);background:rgba(168,216,185,.07);border-radius:var(--r);padding:30px}
+.confirm.show{display:block;animation:fadeUp .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.confirm .check{width:58px;height:58px;border-radius:50%;background:var(--ok);color:#10241a;display:grid;place-items:center;font-size:28px;font-weight:800;margin-bottom:14px}
+.confirm h3{font-family:'Amiri',serif;font-size:28px}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;margin:18px 0;font-size:15.5px}
+.confirm dt{color:var(--muted)}
+.confirm dd{font-weight:700}
+.ref{display:inline-block;direction:ltr;background:#100e0b;border:1px dashed var(--gold);color:var(--gold2);padding:6px 16px;border-radius:8px;letter-spacing:.12em;font-weight:700}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold2);display:grid;place-items:center;font-family:'Amiri',serif;font-size:19px}
+.step h4{font-size:17px}
+.step p{color:var(--muted);font-size:14.5px}
+/* faq */
+.faq{max-width:860px}
+.faq-item{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq-q{width:100%;background:none;border:0;color:var(--ivory);text-align:start;padding:20px 24px;font-size:17px;font-weight:600;display:flex;justify-content:space-between;gap:16px;min-height:60px;align-items:center}
+.faq-q .ic{color:var(--gold);font-size:22px;transition:.3s;flex-shrink:0}
+.faq-item.open .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 22px;color:var(--muted)}
+/* contact/footer */
+.contact-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+.contact-card{border:1px solid var(--line);border-radius:var(--r);padding:34px;background:var(--card)}
+.contact-card h3{font-family:'Amiri',serif;font-size:28px;margin-bottom:12px}
+.contact-card p{color:var(--muted)}
+.contact-lines{display:grid;gap:14px;margin-top:20px;font-size:16px}
+.contact-lines b{color:var(--gold2)}
+footer{border-top:1px solid var(--line);background:#090807;padding:56px 0 34px}
+.foot{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap;color:var(--muted);font-size:14.5px}
+.concept{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:#7d7462;font-size:12.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.concept a{color:#9a8d72;text-decoration:underline;text-underline-offset:3px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,5,4,.82);backdrop-filter:blur(8px)}
+.modal.open{display:flex}
+.modal-box{background:var(--bg2);border:1px solid rgba(198,161,91,.45);border-radius:18px;max-width:920px;width:100%;max-height:92svh;overflow:auto;animation:fadeUp .4s both}
+.modal-box .m-ph{position:relative;height:320px}
+.modal-box .m-ph img{width:100%;height:100%;object-fit:cover}
+.m-close{position:absolute;top:16px;inset-inline-end:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(12,11,9,.85);color:var(--ivory);font-size:20px}
+.m-in{padding:30px}
+.m-in h3{font-family:'Amiri',serif;font-size:32px}
+.spec-table{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.spec-table div{background:var(--card);padding:14px 16px}
+.spec-table dt{color:var(--muted);font-size:13px}
+.spec-table dd{font-weight:700;font-size:15.5px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){
+ .grid,.agents,.plans{grid-template-columns:repeat(2,1fr)}
+ .districts{grid-template-columns:repeat(2,1fr)}
+ .calc-grid,.book-grid,.contact-grid{grid-template-columns:1fr}
+ .searchbar{grid-template-columns:1fr 1fr}
+}
+@media(max-width:680px){
+ section{padding:60px 0}
+ nav.links{display:none;position:absolute;top:100%;inset-inline:0;background:rgba(12,11,9,.97);flex-direction:column;padding:20px 6vw;gap:16px;border-bottom:1px solid var(--line)}
+ nav.links.open{display:flex}
+ .burger{display:grid;place-items:center}
+ header .btn{display:none}
+ .grid,.agents,.plans,.districts,.toolbar{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .stat:nth-child(2){border-inline-end:0}
+ .searchbar{grid-template-columns:1fr}
+ form.panel{grid-template-columns:1fr}
+ .spec-table{grid-template-columns:repeat(2,1fr)}
+ .hero{padding-top:120px}
+ .district{min-height:240px}
+ .panel{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">ARVANT <b>ESTATES</b><small>عقارات فاخرة</small></a>
+    <nav class="links" id="navLinks" aria-label="التنقل الرئيسي">
+      <a href="#districts">المناطق</a>
+      <a href="#listings">العقارات</a>
+      <a href="#plans">خطط السداد</a>
+      <a href="#calc">التمويل والعائد</a>
+      <a href="#agents">المستشارون</a>
+      <a href="#faq">الأسئلة الشائعة</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <a class="btn sm" href="#booking">احجز معاينة</a>
+    <button class="burger" id="burger" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"><img src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2000&auto=format&fit=crop" alt="فيلا فاخرة مضيئة ليلًا مع مسبح"></div>
+  <div class="hero-in">
+    <p class="eyebrow">ARVANT ESTATES — بيوت تُقتنى، لا تُشترى فقط</p>
+    <h1>عنوانك القادم يليق<br>بما <em>بنيتَه</em> حتى اليوم.</h1>
+    <p class="sub">محفظة مختارة من الفلل والبنتهاوس والشقق الفاخرة في أرقى أحياء الرياض وجدة — بمواصفات موثقة، خطط سداد واضحة، وحساب عائد قبل أن تزور.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#listings">تصفح العقارات</a>
+      <a class="btn ghost" href="#booking">احجز معاينة خاصة</a>
+    </div>
+    <form class="searchbar" id="heroSearch" aria-label="بحث سريع">
+      <div class="field"><label for="hsType">نوع العقار</label>
+        <select id="hsType"><option value="الكل">كل الأنواع</option><option>فيلا</option><option>بنتهاوس</option><option>شقة</option><option>دوبلكس</option></select></div>
+      <div class="field"><label for="hsDistrict">المنطقة</label>
+        <select id="hsDistrict"><option value="الكل">كل المناطق</option><option>حطين</option><option>النرجس</option><option>الملقا</option><option>الياسمين</option><option>أبحر الشمالية</option></select></div>
+      <div class="field"><label for="hsBudget">الحد الأقصى للميزانية</label>
+        <select id="hsBudget"><option value="0">بدون حد</option><option value="1500000">حتى 1.5 مليون ر.س</option><option value="3000000">حتى 3 ملايين ر.س</option><option value="5000000">حتى 5 ملايين ر.س</option></select></div>
+      <button class="btn" type="submit">ابحث</button>
+    </form>
+  </div>
+</div>
+
+<div class="stats" aria-label="أرقام المحفظة">
+  <div class="stat"><b>6</b><span>وحدات مختارة بعناية</span></div>
+  <div class="stat"><b>5</b><span>مناطق راقية</span></div>
+  <div class="stat"><b>3</b><span>مستشارين متخصصين</span></div>
+  <div class="stat"><b>حتى 8٪</b><span>عائد تأجيري سنوي متوقع*</span></div>
+</div>
+
+<!-- DISTRICTS -->
+<section id="districts">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">المناطق</p>
+      <h2>اختر الحيّ قبل البيت</h2>
+      <p class="lead">كل منطقة لها طبعها وسعر مترها ومستقبلها. اضغط على أي منطقة لتصفية العقارات المتاحة فيها مباشرة.</p>
+    </div>
+    <div class="districts" id="districtGrid"></div>
+  </div>
+</section>
+
+<!-- LISTINGS -->
+<section id="listings">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">المحفظة الحالية</p>
+      <h2>عقارات متاحة للمعاينة</h2>
+      <p class="lead">السعر، المساحة، خطة السداد، العائد المتوقع، وموعد الاستلام — كلها أمامك قبل أول زيارة.</p>
+    </div>
+    <div class="chips" id="typeChips" role="group" aria-label="تصفية حسب النوع"></div>
+    <div class="toolbar">
+      <div class="field"><label for="q">بحث بالاسم أو الحي</label><input id="q" type="search" placeholder="مثال: حطين، بنتهاوس، مسبح…"></div>
+      <div class="field"><label for="fDistrict">المنطقة</label>
+        <select id="fDistrict"><option value="الكل">كل المناطق</option><option>حطين</option><option>النرجس</option><option>الملقا</option><option>الياسمين</option><option>أبحر الشمالية</option></select></div>
+      <div class="field"><label for="sort">الترتيب</label>
+        <select id="sort"><option value="featured">الأبرز</option><option value="priceAsc">السعر: من الأقل</option><option value="priceDesc">السعر: من الأعلى</option><option value="areaDesc">المساحة: الأكبر</option><option value="yieldDesc">العائد: الأعلى</option></select></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty">
+      <h3 class="serif" style="font-size:26px;margin-bottom:8px">لا توجد وحدات مطابقة</h3>
+      <p>جرّب توسيع الميزانية أو تغيير المنطقة — أو أخبرنا بما تبحث عنه وسنرشح لك الأقرب.</p>
+      <button class="btn sm" id="resetFilters" style="margin-top:16px">إعادة تعيين الفلاتر</button>
+    </div>
+  </div>
+</section>
+
+<!-- PAYMENT PLANS -->
+<section id="plans">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">خطط السداد</p>
+      <h2>ثلاث طرق للدفع، بلا مفاجآت</h2>
+      <p class="lead">اختر ما يناسب سيولتك: خصم الدفع الكامل، أو تقسيط المطوّر بدون فوائد، أو تمويل بنكي طويل الأجل.</p>
+    </div>
+    <div class="plans">
+      <article class="plan-card reveal">
+        <h3>الدفع الكامل</h3>
+        <p class="big">خصم حتى 7٪</p>
+        <ul><li>خصم فوري من سعر الوحدة</li><li>أولوية اختيار الوحدات المميزة</li><li>إفراغ ونقل ملكية خلال 30 يومًا</li><li>مناسب للوحدات جاهزة التسليم</li></ul>
+      </article>
+      <article class="plan-card hot reveal">
+        <h3>تقسيط المطوّر</h3>
+        <p class="big">0٪ فوائد</p>
+        <ul><li>مقدم يبدأ من 10٪ فقط</li><li>أقساط ربع سنوية حتى 5 سنوات</li><li>دفعة استلام 20٪ عند التسليم</li><li>بدون اشتراطات بنكية أو تحويل راتب</li></ul>
+      </article>
+      <article class="plan-card reveal">
+        <h3>التمويل البنكي</h3>
+        <p class="big">حتى 25 سنة</p>
+        <ul><li>مقدم من 10٪ للمسكن الأول</li><li>قسط شهري ثابت طوال المدة</li><li>نتولى ملف التمويل مع البنوك الشريكة</li><li>إمكانية السداد المبكر في أي وقت</li></ul>
+      </article>
+    </div>
+    <p class="note">* الأرقام تقديرية وتختلف حسب الوحدة وجهة التمويل وملف المشتري. تُثبّت الأرقام النهائية في عرض السعر الرسمي قبل التعاقد.</p>
+  </div>
+</section>
+
+<!-- CALCULATORS -->
+<section id="calc">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">الأرقام أولًا</p>
+      <h2>حاسبة التمويل والعائد الاستثماري</h2>
+      <p class="lead">حرّك المؤشرات وشاهد القسط والعائد لحظيًا. اضغط «احسب» على أي عقار بالأعلى لتنتقل أرقامه إلى هنا.</p>
+    </div>
+    <div class="calc-grid">
+      <div class="panel reveal" aria-label="حاسبة التمويل العقاري">
+        <h3>حاسبة القسط الشهري</h3>
+        <p class="hint">تمويل بنكي بقسط ثابت (أصل + فائدة).</p>
+        <div class="slider-row"><div class="lab"><label for="mPrice">سعر الوحدة</label><b id="mPriceV"></b></div>
+          <input type="range" id="mPrice" min="500000" max="10000000" step="50000" value="2450000"></div>
+        <div class="slider-row"><div class="lab"><label for="mDown">الدفعة الأولى</label><b id="mDownV"></b></div>
+          <input type="range" id="mDown" min="5" max="60" step="1" value="20"></div>
+        <div class="slider-row"><div class="lab"><label for="mRate">نسبة الفائدة السنوية</label><b id="mRateV"></b></div>
+          <input type="range" id="mRate" min="0" max="10" step="0.1" value="4.5"></div>
+        <div class="slider-row"><div class="lab"><label for="mYears">مدة التمويل</label><b id="mYearsV"></b></div>
+          <input type="range" id="mYears" min="5" max="30" step="1" value="20"></div>
+        <div class="result" aria-live="polite">
+          <p class="main">القسط الشهري التقريبي<b id="mMonthly">—</b></p>
+          <dl>
+            <dt>الدفعة الأولى</dt><dd id="mDownAmt">—</dd>
+            <dt>مبلغ التمويل</dt><dd id="mLoan">—</dd>
+            <dt>إجمالي الفوائد</dt><dd id="mInterest">—</dd>
+            <dt>إجمالي ما ستدفعه</dt><dd id="mTotal">—</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="panel reveal" aria-label="حاسبة العائد الاستثماري">
+        <h3>حاسبة العائد التأجيري (ROI)</h3>
+        <p class="hint">للمستثمر: العائد الصافي بعد الشواغر والمصاريف.</p>
+        <div class="slider-row"><div class="lab"><label for="rPrice">سعر الشراء</label><b id="rPriceV"></b></div>
+          <input type="range" id="rPrice" min="500000" max="10000000" step="50000" value="1280000"></div>
+        <div class="slider-row"><div class="lab"><label for="rRent">الإيجار الشهري المتوقع</label><b id="rRentV"></b></div>
+          <input type="range" id="rRent" min="2000" max="60000" step="500" value="8500"></div>
+        <div class="slider-row"><div class="lab"><label for="rOcc">نسبة الإشغال السنوية</label><b id="rOccV"></b></div>
+          <input type="range" id="rOcc" min="50" max="100" step="1" value="92"></div>
+        <div class="slider-row"><div class="lab"><label for="rExp">المصاريف والصيانة من الدخل</label><b id="rExpV"></b></div>
+          <input type="range" id="rExp" min="0" max="40" step="1" value="12"></div>
+        <div class="result" aria-live="polite">
+          <p class="main">العائد الصافي السنوي<b id="rNetYield">—</b></p>
+          <dl>
+            <dt>الدخل السنوي الصافي</dt><dd id="rNetIncome">—</dd>
+            <dt>العائد الإجمالي</dt><dd id="rGrossYield">—</dd>
+            <dt>استرداد رأس المال</dt><dd id="rPayback">—</dd>
+            <dt>صافي الدخل الشهري</dt><dd id="rMonthlyNet">—</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENTS -->
+<section id="agents">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">المستشارون</p>
+      <h2>معاينتك مع من يعرف الحيّ</h2>
+      <p class="lead">كل مستشار متخصص في مناطق محددة — يعرف سعر المتر، والمشاريع القادمة، وما يستحق التفاوض.</p>
+    </div>
+    <div class="agents" id="agentGrid"></div>
+  </div>
+</section>
+
+<!-- BOOKING + HANDOVER -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">حجز معاينة</p>
+      <h2>احجز معاينتك في دقيقة</h2>
+      <p class="lead">اختر العقار والمستشار والموعد — وسيصلك تأكيد فوري برقم مرجعي. المعاينة خاصة، بلا مجموعات وبلا ضغط بيعي.</p>
+    </div>
+    <div class="book-grid">
+      <div>
+        <form class="panel" id="bookForm" novalidate>
+          <h3>بيانات المعاينة</h3>
+          <p class="hint">الحقول المعلّمة بـ * إلزامية.</p>
+          <div class="field full"><label for="bProperty">العقار *</label><select id="bProperty" required></select></div>
+          <div class="field"><label for="bAgent">المستشار *</label><select id="bAgent" required></select></div>
+          <div class="field"><label for="bDate">تاريخ المعاينة *</label><input type="date" id="bDate" required></div>
+          <div class="field full"><label>الوقت المفضل *</label>
+            <div class="slots" id="slots" role="group" aria-label="اختيار وقت المعاينة"></div></div>
+          <div class="field"><label for="bName">الاسم الكامل *</label><input id="bName" autocomplete="name" placeholder="مثال: محمد العتيبي"></div>
+          <div class="field"><label for="bPhone">رقم الجوال *</label><input id="bPhone" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx" dir="ltr" style="text-align:right"></div>
+          <div class="field"><label for="bVisitors">عدد الزوار</label>
+            <select id="bVisitors"><option>شخص واحد</option><option selected>شخصان</option><option>3 – 4 أشخاص</option><option>أكثر من 4</option></select></div>
+          <div class="field"><label for="bPurpose">هدف الشراء</label>
+            <select id="bPurpose"><option>سكن عائلي</option><option>استثمار وتأجير</option><option>سكن + استثمار</option><option>ما زلت أستكشف</option></select></div>
+          <div class="field full"><label for="bNotes">ملاحظات للمستشار (اختياري)</label>
+            <textarea id="bNotes" rows="3" placeholder="مثال: أفضّل وحدة باتجاه شمالي، ومهتم بخطة تقسيط المطوّر…"></textarea></div>
+          <p class="err full" id="bookErr" role="alert"></p>
+          <button class="btn full" type="submit" style="width:100%">تأكيد حجز المعاينة</button>
+        </form>
+        <div class="confirm" id="confirm" aria-live="polite"></div>
+      </div>
+      <aside class="panel reveal" aria-label="مراحل الشراء والاستلام">
+        <h3>من الحجز إلى المفاتيح</h3>
+        <p class="hint">مراحل الشراء والاستلام (Handover) خطوة بخطوة.</p>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><h4>المعاينة والاختيار</h4><p>جولة خاصة مع المستشار، وملف كامل للوحدة: مخططات، مواصفات، ورسوم صيانة.</p></div></div>
+          <div class="step"><span class="n">2</span><div><h4>الحجز وعرض السعر</h4><p>عربون حجز يُخصم من السعر، وعرض رسمي يثبّت السعر وخطة السداد لمدة 7 أيام.</p></div></div>
+          <div class="step"><span class="n">3</span><div><h4>التعاقد والتمويل</h4><p>توقيع العقد، وفتح ملف التمويل البنكي إن اخترته — نتابع مع البنك نيابة عنك.</p></div></div>
+          <div class="step"><span class="n">4</span><div><h4>الدفعات ومتابعة الإنشاء</h4><p>للوحدات تحت الإنشاء: تقارير مصوّرة ربع سنوية، ودفعات مرتبطة بنسبة الإنجاز.</p></div></div>
+          <div class="step"><span class="n">5</span><div><h4>المعاينة النهائية (Snagging)</h4><p>فحص تشطيبات بندًا ببند قبل الاستلام، وتسجيل أي ملاحظات لإصلاحها على حساب المطوّر.</p></div></div>
+          <div class="step"><span class="n">6</span><div><h4>الاستلام والمفاتيح</h4><p>محضر استلام، تشغيل العدادات، بطاقات الدخول والمواقف، ودليل تشغيل المنزل.</p></div></div>
+          <div class="step"><span class="n">7</span><div><h4>الإفراغ وإدارة التأجير</h4><p>نقل الملكية وتسجيل الصك، وبإمكانك تفويضنا بإدارة التأجير والصيانة من أول يوم.</p></div></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="eyebrow">الأسئلة الشائعة</p>
+      <h2>قبل أن تسأل، أجبنا</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--bg2)">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <p class="eyebrow">تواصل</p>
+        <h3>تحدث مع مستشار اليوم</h3>
+        <p>سواء كنت تبحث عن سكن عائلي أو وحدة بعائد تأجيري، أخبرنا بميزانيتك والمنطقة — وسنرسل لك قائمة مختصرة بالوحدات المطابقة مع أرقامها كاملة.</p>
+        <div class="contact-lines">
+          <span>الهاتف: <b dir="ltr">+966 11 000 0000</b></span>
+          <span>واتساب: <b dir="ltr">+966 55 000 0000</b></span>
+          <span>البريد: <b>hello@arvant-estates.example</b></span>
+          <span>المكتب: طريق الملك فهد، الرياض — الأحد إلى الخميس، 9 صباحًا – 9 مساءً</span>
+        </div>
+      </div>
+      <div class="contact-card reveal" style="padding:0;overflow:hidden;min-height:320px">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop" alt="مجلس داخلي فاخر بإضاءة دافئة" style="width:100%;height:100%;object-fit:cover;min-height:320px">
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="logo" href="#top">ARVANT <b>ESTATES</b></a>
+      <nav aria-label="روابط التذييل">
+        <a href="#districts">المناطق</a><a href="#listings">العقارات</a><a href="#plans">خطط السداد</a>
+        <a href="#calc">التمويل والعائد</a><a href="#agents">المستشارون</a><a href="#booking">احجز معاينة</a><a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+    </div>
+    <div class="concept">
+      <span>ARVANT ESTATES — مشروع تجريبي (Concept) من ANSIVO؛ العقارات والأسماء والأسعار توضيحية لعرض تجربة الموقع.</span>
+      <a href="/">اطلب موقعك من ANSIVO ←</a>
+    </div>
+  </div>
+</footer>
+
+<!-- DETAILS MODAL -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <div class="m-ph"><img id="mImg" src="" alt=""><button class="m-close" id="mClose" aria-label="إغلاق التفاصيل">✕</button></div>
+    <div class="m-in" id="mBody"></div>
+  </div>
+</div>
+
 <script>
-const units=[["فيلا النرجس","فلل","الرياض — حي النرجس",1850000,"٥ غرف · ٤٢٠م²","linear-gradient(140deg,#3a3428,#6b5a38)"],
-["شقة الياسمين","شقق","الرياض — حي الياسمين",780000,"٣ غرف · ١٦٥م²","linear-gradient(140deg,#2c2f33,#55606b)"],
-["بنتهاوس الملقا","شقق","الرياض — حي الملقا",2400000,"٤ غرف · ٣١٠م²","linear-gradient(140deg,#33262b,#6b4552)"],
-["فيلا حطين","فلل","الرياض — حي حطين",3200000,"٦ غرف · ٥٥٠م²","linear-gradient(140deg,#26332b,#456b52)"]];
-const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString("ar-SA")+" ر.س";
-function render(f){$("grid").innerHTML=units.filter(u=>f==="الكل"||u[1]===f).map(u=>`<article class="card"><div class="ph" style="background:${u[5]}"><span>ARVANT</span></div><div class="in"><h3>${u[0]}</h3><p>${u[2]}<br>${u[4]}</p><p class="price">${fmt(u[3])}</p><button class="btn" onclick="pick('${u[0]}')">اطلب معاينة</button></div></article>`).join("")}
-["الكل","فلل","شقق"].forEach((f,i)=>{const b=document.createElement("button");b.className="chip"+(i?"":" on");b.textContent=f;b.onclick=()=>{document.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));b.classList.add("on");render(f)};$("filters").appendChild(b)});
-render("الكل");
-$("unit").innerHTML=units.map(u=>`<option>${u[0]}</option>`).join("");
-function pick(u){$("unit").value=u;$("view").scrollIntoView({behavior:"smooth"})}
-function calc(){const a=+$("amt").value||0,d=+$("down").value||0,y=+$("yrs").value||1,loan=a*(1-d/100);
-$("result").innerHTML=`مبلغ التمويل: <b>${fmt(Math.round(loan))}</b> · القسط الشهري التقريبي بدون فوائد: <b>${fmt(Math.round(loan/(y*12)))}</b>`}
-["amt","down","yrs"].forEach(i=>$(i).oninput=calc);calc();
-$("send").onclick=()=>{const n=$("name").value.trim(),p=$("phone").value.trim();
-if(!n||p.replace(/\D/g,"").length<9){$("err").textContent="اكتب الاسم ورقم جوال صحيح.";return}$("err").textContent="";
-const d=$("done");d.style.display="block";d.innerHTML=`<h3>✓ تم استلام طلب المعاينة التجريبي</h3><p>${n} — ${$("unit").value} · يوم ${$("day").value}</p><p>في الموقع الحقيقي يصلك تأكيد بالموعد ويصل طلبك لفريق المبيعات مؤهلًا فورًا. هذا نموذج تجريبي، لا يُرسل أي بيانات.</p>`;d.scrollIntoView({behavior:"smooth"})};
-</script></body></html>
+"use strict";
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString("ar-SA")+" ر.س";
+const num=n=>Math.round(n).toLocaleString("ar-SA");
+
+const AGENTS=[
+ {id:"sara",name:"سارة الحربي",role:"مستشارة الفلل — شمال الرياض",areas:"حطين · الملقا",langs:"العربية · الإنجليزية",img:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=900&auto=format&fit=crop",bio:"متخصصة في فلل شمال الرياض منذ 2016. ترافقك من اختيار الأرض إلى المعاينة النهائية، وتفاوض على السعر وخطة السداد نيابة عنك."},
+ {id:"khaled",name:"خالد الشمري",role:"مستشار الاستثمار والعائد",areas:"النرجس · الياسمين",langs:"العربية · الإنجليزية",img:"https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=900&auto=format&fit=crop",bio:"يركز على الوحدات ذات العائد التأجيري: يحسب لك صافي العائد بعد الشواغر والصيانة، ويدير التأجير بعد الشراء إن رغبت."},
+ {id:"omar",name:"عمر باجابر",role:"مستشار الساحل والبنتهاوس",areas:"أبحر الشمالية · جدة",langs:"العربية · الإنجليزية · الفرنسية",img:"https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=900&auto=format&fit=crop",bio:"خبير وحدات الإطلالة البحرية في أبحر. يعرف مشاريع الواجهة البحرية القادمة وأثرها على سعر متر وحدتك."}
+];
+
+const DISTRICTS=[
+ {name:"حطين",city:"الرياض",desc:"أرقى أحياء شمال الرياض؛ فلل واسعة قرب وادي حنيفة والمدارس العالمية.",perm:9800,img:"https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1200&auto=format&fit=crop"},
+ {name:"النرجس",city:"الرياض",desc:"حي عائلي متنامٍ قرب طريق الملك سلمان؛ طلب تأجيري قوي من الموظفين.",perm:6400,img:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1200&auto=format&fit=crop"},
+ {name:"الملقا",city:"الرياض",desc:"قلب شمال الرياض التجاري؛ بنتهاوس وشقق بإطلالات على طريق أنس بن مالك.",perm:8200,img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1200&auto=format&fit=crop"},
+ {name:"أبحر الشمالية",city:"جدة",desc:"واجهة بحرية هادئة شمال جدة؛ شاليهات ووحدات بإطلالة مباشرة على البحر.",perm:7100,img:"https://images.unsplash.com/photo-1493809842364-78817add7ffb?q=80&w=1200&auto=format&fit=crop"}
+];
+
+const LISTINGS=[
+ {id:"arv-101",title:"فيلا أرفانت — قصر حطين",type:"فيلا",district:"حطين",city:"الرياض",price:6450000,area:620,beds:6,baths:7,parking:4,floor:"أرضي + أول + ملحق",finish:"تشطيب فندقي — رخام إيطالي",view:"إطلالة حديقة خاصة ومسبح",dir:"شمالي شرقي",handover:"تسليم فوري",status:"جاهز للسكن",down:20,years:5,rent:38000,yieldPct:6.4,agent:"sara",img:"https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=1400&auto=format&fit=crop",desc:"فيلا مودرن بمسطحات زجاجية كاملة، مجلس رجال مستقل، جناح رئيسي بغرفة ملابس وحمام سبا، ومسبح خاص مع جلسة خارجية.",feats:"مسبح خاص · مصعد داخلي · نظام منزل ذكي · غرفة سائق وخادمة · قبو ترفيهي"},
+ {id:"arv-102",title:"بنتهاوس الملقا سكاي",type:"بنتهاوس",district:"الملقا",city:"الرياض",price:3850000,area:340,beds:4,baths:5,parking:3,floor:"الدور 18 — الأخير",finish:"تشطيب فاخر — أرضيات خشب طبيعي",view:"إطلالة بانورامية على شمال الرياض",dir:"غربي — غروب",handover:"الربع الثاني 2027",status:"تحت الإنشاء — 70٪",down:10,years:5,rent:24000,yieldPct:6.8,agent:"sara",img:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=1400&auto=format&fit=crop",desc:"بنتهاوس بسقف مزدوج الارتفاع وتراس 80م²، صالة مفتوحة على المطبخ، وجناح رئيسي بإطلالة مزدوجة.",feats:"تراس خاص 80م² · مدخل خاص بالمصعد · نادٍ صحي ومسبح مشترك · كونسيرج 24 ساعة"},
+ {id:"arv-103",title:"شقة النرجس بارك فيو",type:"شقة",district:"النرجس",city:"الرياض",price:1280000,area:165,beds:3,baths:3,parking:2,floor:"الدور 4",finish:"تشطيب راقٍ — مطبخ مجهز بالكامل",view:"إطلالة حديقة الحي",dir:"شمالي",handover:"تسليم فوري",status:"جاهز للسكن",down:10,years:4,rent:8500,yieldPct:7.6,agent:"khaled",img:"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1400&auto=format&fit=crop",desc:"شقة عائلية بإضاءة طبيعية ممتازة قرب المدارس والحدائق، خيار مثالي للسكن أو التأجير بعائد مرتفع.",feats:"بلكونة واسعة · غرفة غسيل · موقفان بقبو · صيانة سنوية منخفضة"},
+ {id:"arv-104",title:"دوبلكس الياسمين جاردن",type:"دوبلكس",district:"الياسمين",city:"الرياض",price:2190000,area:285,beds:4,baths:4,parking:2,floor:"أرضي + أول — مدخل مستقل",finish:"تشطيب حديث — بورسلان إسباني",view:"حديقة خاصة 45م²",dir:"شرقي",handover:"الربع الرابع 2026",status:"تحت الإنشاء — 85٪",down:15,years:5,rent:13500,yieldPct:7.0,agent:"khaled",img:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1400&auto=format&fit=crop",desc:"دوبلكس بمدخل وحديقة مستقلين يجمع خصوصية الفيلا وسعر الشقة، في حي هادئ قريب من طريق الملك فهد.",feats:"حديقة خاصة · مدخل مستقل · مجلس خارجي · تكييف مركزي مخفي"},
+ {id:"arv-105",title:"فيلا أبحر — إطلالة بحرية",type:"فيلا",district:"أبحر الشمالية",city:"جدة",price:4900000,area:480,beds:5,baths:6,parking:3,floor:"أرضي + أول + سطح",finish:"تشطيب ساحلي فاخر",view:"إطلالة بحرية مباشرة",dir:"غربي — على البحر",handover:"تسليم فوري",status:"جاهز للسكن",down:20,years:5,rent:30000,yieldPct:6.9,agent:"omar",img:"https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=1400&auto=format&fit=crop",desc:"فيلا على الكورنيش الشمالي بجلسات خارجية ومسبح إنفينيتي يطل على البحر، مثالية للسكن أو التأجير الموسمي الفاخر.",feats:"مسبح إنفينيتي · سطح بجلسة بحرية · مجلس ضيوف مستقل · مرسى قريب"},
+ {id:"arv-106",title:"شقة حطين ريزيدنس",type:"شقة",district:"حطين",city:"الرياض",price:1980000,area:210,beds:3,baths:4,parking:2,floor:"الدور 9",finish:"تشطيب فندقي — أجهزة مدمجة",view:"إطلالة وادي حنيفة",dir:"جنوبي غربي",handover:"الربع الأول 2027",status:"تحت الإنشاء — 60٪",down:10,years:5,rent:14000,yieldPct:8.0,agent:"sara",img:"https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1400&auto=format&fit=crop",desc:"شقة في برج سكني بخدمات فندقية في قلب حطين؛ طلب تأجيري مرتفع من التنفيذيين والدبلوماسيين.",feats:"كونسيرج وخدمة غرف · نادٍ صحي وسبا · قاعة اجتماعات · تأجير مُدار اختياري"}
+];
+
+const FAQ=[
+ ["هل المعاينة مجانية؟ وكم تستغرق؟","نعم، المعاينة مجانية وخاصة بك وحدك مع المستشار المتخصص في المنطقة. تستغرق عادة 30–45 دقيقة، ويمكن معاينة وحدتين أو ثلاث في الجولة نفسها إن كانت في الحي ذاته."],
+ ["ما الفرق بين تقسيط المطوّر والتمويل البنكي؟","تقسيط المطوّر بدون فوائد وبمقدم من 10٪ وأقساط حتى 5 سنوات، لكن القسط أكبر لقصر المدة. التمويل البنكي يمتد حتى 25 سنة بقسط شهري أصغر مقابل فائدة سنوية. احسب الخيارين في حاسبة التمويل أعلاه وقارن إجمالي ما ستدفعه."],
+ ["كيف يُحسب العائد التأجيري المعلن لكل وحدة؟","نأخذ متوسط إيجارات وحدات مماثلة في الحي نفسه، ثم نخصم نسبة شواغر ومصاريف صيانة وإدارة. الرقم المعروض هو العائد الصافي المتوقع، ويمكنك تعديل الافتراضات بنفسك في حاسبة العائد (ROI)."],
+ ["ماذا يحدث بعد حجز المعاينة؟","يصلك تأكيد فوري برقم مرجعي، ويتواصل معك المستشار قبل الموعد لتأكيد الموقع ونقطة اللقاء. لا التزام بالشراء، ولا تُشارك بياناتك مع أي طرف ثالث."],
+ ["هل يمكنني الشراء وأنا خارج المملكة؟","نعم. نوفر معاينة افتراضية مباشرة بالفيديو، وتوقيعًا إلكترونيًا، وتوكيلًا لإتمام الإفراغ، مع إدارة تأجير كاملة بعد الاستلام وتحويل الإيجار لحسابك."],
+ ["متى أستلم الوحدة تحت الإنشاء؟ وماذا لو تأخر التسليم؟","موعد الاستلام مثبّت في العقد مع غرامة تأخير لصالحك، والدفعات مرتبطة بنسبة الإنجاز الموثقة بتقارير ربع سنوية. قبل الاستلام نجري معك معاينة نهائية (Snagging) لفحص التشطيبات."],
+ ["هل الأسعار شاملة ضريبة التصرفات العقارية ورسوم الإفراغ؟","السعر المعلن هو سعر الوحدة. تُضاف ضريبة التصرفات العقارية (5٪) ورسوم التسجيل عند الإفراغ ما لم يُذكر خلاف ذلك في عرض السعر الرسمي، ويوضحها المستشار لك قبل أي التزام."]
+];
+
+/* ---------- districts ---------- */
+$("districtGrid").innerHTML=DISTRICTS.map(d=>`
+ <button class="district reveal" data-district="${d.name}" aria-label="عرض عقارات ${d.name}">
+  <img src="${d.img}" alt="حي ${d.name} — ${d.city}" loading="lazy">
+  <span class="d-in"><h3>${d.name}</h3><p>${d.desc}</p>
+  <span class="d-meta"><span>${d.city}</span><span>متوسط المتر ${num(d.perm)} ر.س</span></span></span>
+ </button>`).join("");
+document.querySelectorAll(".district").forEach(el=>el.addEventListener("click",()=>{
+  $("fDistrict").value=el.dataset.district;state.district=el.dataset.district;render();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+}));
+
+/* ---------- listings ---------- */
+const state={type:"الكل",district:"الكل",q:"",sort:"featured",budget:0};
+const TYPES=["الكل","فيلا","بنتهاوس","شقة","دوبلكس"];
+$("typeChips").innerHTML=TYPES.map((t,i)=>`<button class="chip${i===0?" on":""}" data-type="${t}">${t==="الكل"?"كل الأنواع":t}</button>`).join("");
+$("typeChips").addEventListener("click",e=>{
+  const b=e.target.closest(".chip");if(!b)return;
+  document.querySelectorAll("#typeChips .chip").forEach(c=>c.classList.remove("on"));
+  b.classList.add("on");state.type=b.dataset.type;render();
+});
+$("q").addEventListener("input",e=>{state.q=e.target.value.trim();render();});
+$("fDistrict").addEventListener("change",e=>{state.district=e.target.value;render();});
+$("sort").addEventListener("change",e=>{state.sort=e.target.value;render();});
+$("resetFilters").addEventListener("click",()=>{
+  Object.assign(state,{type:"الكل",district:"الكل",q:"",sort:"featured",budget:0});
+  $("q").value="";$("fDistrict").value="الكل";$("sort").value="featured";
+  document.querySelectorAll("#typeChips .chip").forEach((c,i)=>c.classList.toggle("on",i===0));
+  render();
+});
+$("heroSearch").addEventListener("submit",e=>{
+  e.preventDefault();
+  state.type=$("hsType").value;state.district=$("hsDistrict").value;state.budget=+$("hsBudget").value;
+  $("fDistrict").value=state.district;
+  document.querySelectorAll("#typeChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.type===state.type));
+  render();
+  document.getElementById("listings").scrollIntoView({behavior:"smooth"});
+});
+
+const agentName=id=>(AGENTS.find(a=>a.id===id)||{}).name||"";
+const devMonthly=l=>l.price*(1-l.down/100)/(l.years*12);
+
+function cardHTML(l){
+  return `<article class="card">
+   <div class="ph"><img src="${l.img}" alt="${l.title} — ${l.district}" loading="lazy">
+     <span class="badge">${l.status}</span><span class="badge yield">عائد ~${l.yieldPct.toLocaleString("ar-SA")}٪</span></div>
+   <div class="in">
+     <h3>${l.title}</h3>
+     <p class="loc">${l.type} · حي ${l.district}، ${l.city} · ${l.view}</p>
+     <div class="specs"><span><b>${num(l.area)}</b> م²</span><span><b>${l.beds}</b> غرف نوم</span><span><b>${l.baths}</b> حمّامات</span><span><b>${l.parking}</b> مواقف</span></div>
+     <p class="plan">خطة السداد: مقدم <b>${l.down}٪</b> (${fmt(l.price*l.down/100)}) ثم <b>${fmt(devMonthly(l))}</b>/شهر تقسيط مطوّر ${l.years} سنوات · الاستلام: <b>${l.handover}</b></p>
+     <div class="price-row"><span class="price">${fmt(l.price)}</span><span class="perm">${num(l.price/l.area)} ر.س / م²</span></div>
+     <div class="card-actions">
+       <button class="btn sm" data-book="${l.id}">احجز معاينة</button>
+       <button class="btn sm ghost" data-details="${l.id}">المواصفات الكاملة</button>
+       <button class="btn sm ghost full" data-calc="${l.id}">احسب القسط والعائد لهذه الوحدة</button>
+     </div>
+   </div></article>`;
+}
+
+function render(){
+  let list=LISTINGS.filter(l=>
+    (state.type==="الكل"||l.type===state.type)&&
+    (state.district==="الكل"||l.district===state.district)&&
+    (!state.budget||l.price<=state.budget)&&
+    (!state.q||(l.title+" "+l.district+" "+l.type+" "+l.feats+" "+l.view).includes(state.q))
+  );
+  const by={priceAsc:(a,b)=>a.price-b.price,priceDesc:(a,b)=>b.price-a.price,areaDesc:(a,b)=>b.area-a.area,yieldDesc:(a,b)=>b.yieldPct-a.yieldPct};
+  if(by[state.sort])list=[...list].sort(by[state.sort]);
+  $("grid").innerHTML=list.map(cardHTML).join("");
+  $("empty").classList.toggle("show",list.length===0);
+  $("count").innerHTML=list.length
+    ?`عرض <b>${list.length}</b> من ${LISTINGS.length} وحدات${state.district!=="الكل"?` في حي ${state.district}`:""}${state.budget?` ضمن ميزانية ${fmt(state.budget)}`:""}`
+    :"لا توجد وحدات مطابقة لبحثك الحالي.";
+}
+render();
+
+$("grid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-book],[data-details],[data-calc]");if(!b)return;
+  const l=LISTINGS.find(x=>x.id===(b.dataset.book||b.dataset.details||b.dataset.calc));if(!l)return;
+  if(b.dataset.book)pickProperty(l.id,true);
+  else if(b.dataset.details)openDetails(l);
+  else loadIntoCalculators(l);
+});
+
+/* ---------- details modal ---------- */
+function openDetails(l){
+  $("mImg").src=l.img;$("mImg").alt=l.title;
+  $("mBody").innerHTML=`
+   <p class="eyebrow">${l.type} · حي ${l.district}، ${l.city}</p>
+   <h3 id="mTitle">${l.title}</h3>
+   <p class="lead" style="margin-top:8px">${l.desc}</p>
+   <dl class="spec-table">
+     <div><dt>السعر</dt><dd>${fmt(l.price)}</dd></div>
+     <div><dt>سعر المتر</dt><dd>${num(l.price/l.area)} ر.س</dd></div>
+     <div><dt>المساحة</dt><dd>${num(l.area)} م²</dd></div>
+     <div><dt>غرف النوم / الحمّامات</dt><dd>${l.beds} / ${l.baths}</dd></div>
+     <div><dt>المواقف</dt><dd>${l.parking}</dd></div>
+     <div><dt>الدور</dt><dd>${l.floor}</dd></div>
+     <div><dt>التشطيب</dt><dd>${l.finish}</dd></div>
+     <div><dt>الإطلالة / الاتجاه</dt><dd>${l.view} · ${l.dir}</dd></div>
+     <div><dt>حالة المشروع</dt><dd>${l.status}</dd></div>
+     <div><dt>موعد الاستلام</dt><dd>${l.handover}</dd></div>
+     <div><dt>خطة السداد</dt><dd>مقدم ${l.down}٪ + ${fmt(devMonthly(l))}/شهر × ${l.years} سنوات</dd></div>
+     <div><dt>العائد التأجيري المتوقع</dt><dd>~${l.yieldPct.toLocaleString("ar-SA")}٪ سنويًا (إيجار ~${fmt(l.rent)}/شهر)</dd></div>
+   </dl>
+   <p style="color:var(--muted)"><b style="color:var(--gold2)">أبرز المزايا:</b> ${l.feats}</p>
+   <p style="color:var(--muted);margin-top:8px">المستشار المسؤول: <b style="color:var(--ivory)">${agentName(l.agent)}</b></p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+     <button class="btn" id="mBook">احجز معاينة مع ${agentName(l.agent)}</button>
+     <button class="btn ghost" id="mCalc">احسب القسط والعائد</button>
+   </div>`;
+  $("modal").classList.add("open");document.body.style.overflow="hidden";
+  $("mClose").focus();
+  $("mBook").addEventListener("click",()=>{closeModal();pickProperty(l.id,true);});
+  $("mCalc").addEventListener("click",()=>{closeModal();loadIntoCalculators(l);});
+}
+function closeModal(){$("modal").classList.remove("open");document.body.style.overflow="";}
+$("mClose").addEventListener("click",closeModal);
+$("modal").addEventListener("click",e=>{if(e.target===$("modal"))closeModal();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+
+/* ---------- calculators ---------- */
+function mortgage(){
+  const price=+$("mPrice").value,downPct=+$("mDown").value,rate=+$("mRate").value,years=+$("mYears").value;
+  $("mPriceV").textContent=fmt(price);
+  $("mDownV").textContent=downPct+"٪ — "+fmt(price*downPct/100);
+  $("mRateV").textContent=rate.toLocaleString("ar-SA")+"٪";
+  $("mYearsV").textContent=years+" سنة";
+  const loan=price*(1-downPct/100),r=rate/100/12,n=years*12;
+  const monthly=r>0?loan*r/(1-Math.pow(1+r,-n)):loan/n;
+  $("mMonthly").textContent=fmt(monthly)+" / شهر";
+  $("mDownAmt").textContent=fmt(price*downPct/100);
+  $("mLoan").textContent=fmt(loan);
+  $("mInterest").textContent=fmt(monthly*n-loan);
+  $("mTotal").textContent=fmt(price*downPct/100+monthly*n);
+}
+function roi(){
+  const price=+$("rPrice").value,rent=+$("rRent").value,occ=+$("rOcc").value,exp=+$("rExp").value;
+  $("rPriceV").textContent=fmt(price);
+  $("rRentV").textContent=fmt(rent)+" / شهر";
+  $("rOccV").textContent=occ+"٪";
+  $("rExpV").textContent=exp+"٪";
+  const gross=rent*12,net=gross*(occ/100)*(1-exp/100);
+  $("rNetYield").textContent=(net/price*100).toLocaleString("ar-SA",{maximumFractionDigits:2})+"٪ سنويًا";
+  $("rNetIncome").textContent=fmt(net);
+  $("rGrossYield").textContent=(gross/price*100).toLocaleString("ar-SA",{maximumFractionDigits:2})+"٪";
+  $("rPayback").textContent=net>0?(price/net).toLocaleString("ar-SA",{maximumFractionDigits:1})+" سنة":"—";
+  $("rMonthlyNet").textContent=fmt(net/12);
+}
+["mPrice","mDown","mRate","mYears"].forEach(id=>$(id).addEventListener("input",mortgage));
+["rPrice","rRent","rOcc","rExp"].forEach(id=>$(id).addEventListener("input",roi));
+mortgage();roi();
+
+function loadIntoCalculators(l){
+  $("mPrice").value=Math.min(10000000,Math.max(500000,l.price));
+  $("mDown").value=l.down;
+  $("rPrice").value=Math.min(10000000,Math.max(500000,l.price));
+  $("rRent").value=Math.min(60000,Math.max(2000,l.rent));
+  mortgage();roi();
+  document.getElementById("calc").scrollIntoView({behavior:"smooth"});
+}
+
+/* ---------- agents ---------- */
+$("agentGrid").innerHTML=AGENTS.map(a=>`
+ <article class="agent reveal">
+  <img src="${a.img}" alt="المستشار ${a.name}" loading="lazy">
+  <div class="in"><h3>${a.name}</h3><p class="role">${a.role}</p><p>${a.bio}</p>
+  <div class="tags"><span class="tag">${a.areas}</span><span class="tag">${a.langs}</span>
+  <span class="tag">${LISTINGS.filter(l=>l.agent===a.id).length} وحدات في المحفظة</span></div>
+  <button class="btn sm" data-agent="${a.id}">احجز معاينة مع ${a.name.split(" ")[0]}</button></div>
+ </article>`).join("");
+$("agentGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-agent]");if(!b)return;
+  $("bAgent").value=b.dataset.agent;
+  const first=LISTINGS.find(l=>l.agent===b.dataset.agent);
+  if(first)$("bProperty").value=first.id;
+  document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+});
+
+/* ---------- booking ---------- */
+$("bProperty").innerHTML=LISTINGS.map(l=>`<option value="${l.id}">${l.title} — حي ${l.district} · ${fmt(l.price)}</option>`).join("");
+$("bAgent").innerHTML=AGENTS.map(a=>`<option value="${a.id}">${a.name} — ${a.role}</option>`).join("");
+const SLOTS=["10:00 صباحًا","12:00 ظهرًا","3:00 عصرًا","5:00 مساءً","7:00 مساءً"];
+let chosenSlot="";
+$("slots").innerHTML=SLOTS.map(s=>`<button type="button" class="slot" data-slot="${s}">${s}</button>`).join("");
+$("slots").addEventListener("click",e=>{
+  const b=e.target.closest(".slot");if(!b)return;
+  document.querySelectorAll(".slot").forEach(s=>s.classList.remove("on"));
+  b.classList.add("on");chosenSlot=b.dataset.slot;
+});
+const today=new Date(),iso=d=>d.toISOString().slice(0,10);
+$("bDate").min=iso(today);
+const def=new Date(today);def.setDate(def.getDate()+2);$("bDate").value=iso(def);
+
+function pickProperty(id,scroll){
+  const l=LISTINGS.find(x=>x.id===id);if(!l)return;
+  $("bProperty").value=id;$("bAgent").value=l.agent;
+  if(scroll)document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+$("bProperty").addEventListener("change",e=>{
+  const l=LISTINGS.find(x=>x.id===e.target.value);
+  if(l)$("bAgent").value=l.agent;
+});
+
+$("bookForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const name=$("bName").value.trim(),phone=$("bPhone").value.replace(/[^\d+]/g,"");
+  const dateVal=$("bDate").value;
+  const errs=[];
+  if(name.length<3)errs.push("اكتب الاسم الكامل");
+  if(phone.replace(/\D/g,"").length<9)errs.push("اكتب رقم جوال صحيح");
+  if(!dateVal)errs.push("اختر تاريخ المعاينة");
+  else if(dateVal<iso(new Date()))errs.push("تاريخ المعاينة لا يمكن أن يكون في الماضي");
+  if(!chosenSlot)errs.push("اختر وقت المعاينة");
+  if(errs.length){$("bookErr").textContent="⚠ "+errs.join(" · ")+".";return;}
+  $("bookErr").textContent="";
+  const l=LISTINGS.find(x=>x.id===$("bProperty").value);
+  const a=AGENTS.find(x=>x.id===$("bAgent").value);
+  const dateTxt=new Date(dateVal+"T12:00:00").toLocaleDateString("ar-SA",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const ref="ARV-"+Math.random().toString(36).slice(2,7).toUpperCase();
+  const c=$("confirm");
+  c.innerHTML=`
+   <div class="check">✓</div>
+   <h3>تم تأكيد حجز معاينتك، ${name.split(" ")[0]}</h3>
+   <p style="color:var(--muted);margin-top:6px">رقمك المرجعي: <span class="ref">${ref}</span></p>
+   <dl>
+     <dt>العقار</dt><dd>${l.title} — حي ${l.district}، ${l.city}</dd>
+     <dt>السعر</dt><dd>${fmt(l.price)} · ${num(l.area)} م² · ${l.beds} غرف</dd>
+     <dt>المستشار</dt><dd>${a.name} (${a.role})</dd>
+     <dt>الموعد</dt><dd>${dateTxt} — ${chosenSlot}</dd>
+     <dt>عدد الزوار</dt><dd>${$("bVisitors").value} · الهدف: ${$("bPurpose").value}</dd>
+     <dt>الجوال</dt><dd dir="ltr" style="text-align:right">${phone}</dd>
+     ${$("bNotes").value.trim()?`<dt>ملاحظاتك</dt><dd>${$("bNotes").value.trim().replace(/</g,"&lt;")}</dd>`:""}
+   </dl>
+   <p style="color:var(--muted)">سيتواصل معك ${a.name.split(" ")[0]} قبل الموعد لتأكيد الموقع ونقطة اللقاء، وسيجهز لك ملف الوحدة كاملًا: المخططات، خطة السداد، وحساب العائد. لإعادة الجدولة يكفي ذكر الرقم المرجعي.</p>
+   <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px">
+     <button class="btn sm" id="againBtn" type="button">حجز معاينة أخرى</button>
+     <a class="btn sm ghost" href="#listings">تصفح عقارات أخرى</a>
+   </div>`;
+  c.classList.add("show");
+  $("bookForm").style.display="none";
+  c.scrollIntoView({behavior:"smooth",block:"center"});
+  $("againBtn").addEventListener("click",()=>{
+    c.classList.remove("show");c.innerHTML="";
+    $("bookForm").style.display="grid";
+    document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+  });
+});
+
+/* ---------- FAQ ---------- */
+$("faqList").innerHTML=FAQ.map(([q,a],i)=>`
+ <div class="faq-item">
+   <button class="faq-q" aria-expanded="false" aria-controls="fa${i}">${q}<span class="ic">+</span></button>
+   <div class="faq-a" id="fa${i}"><p>${a}</p></div>
+ </div>`).join("");
+$("faqList").addEventListener("click",e=>{
+  const btn=e.target.closest(".faq-q");if(!btn)return;
+  const item=btn.parentElement,ans=item.querySelector(".faq-a"),open=item.classList.contains("open");
+  document.querySelectorAll(".faq-item.open").forEach(it=>{
+    it.classList.remove("open");it.querySelector(".faq-a").style.maxHeight="0";
+    it.querySelector(".faq-q").setAttribute("aria-expanded","false");
+  });
+  if(!open){item.classList.add("open");ans.style.maxHeight=ans.scrollHeight+"px";btn.setAttribute("aria-expanded","true");}
+});
+
+/* ---------- nav + reveal ---------- */
+$("burger").addEventListener("click",()=>{
+  const open=$("navLinks").classList.toggle("open");
+  $("burger").setAttribute("aria-expanded",open);
+});
+$("navLinks").addEventListener("click",()=>$("navLinks").classList.remove("open"));
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}
+}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
