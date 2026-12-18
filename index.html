@@ -1958,7 +1958,9 @@
   .rc-fab::before{left:16px;right:16px;bottom:11px}
   .rc-fab .rc-dot{width:8px;height:8px;border-radius:50%;background:#fff;flex:0 0 8px;
     animation:pulse-dot 2s ease-in-out infinite}
-  body.rc-open .rc-fab,body.cm-open .rc-fab,body.cine-open .rc-fab{display:none}
+  .wa-fab{position:fixed;z-index:110;inset-inline-end:20px;bottom:calc(82px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));min-height:52px;padding:10px 16px 17px;border:1px solid rgba(232,237,241,.38);border-radius:12px;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);box-shadow:0 18px 44px rgba(0,0,0,.65);text-decoration:none}
+  .wa-fab::before{left:16px;right:16px;bottom:11px}
+  body.rc-open .rc-fab,body.cm-open .rc-fab,body.cine-open .rc-fab,body.rc-open .wa-fab,body.cm-open .wa-fab,body.cine-open .wa-fab{display:none}
   .rc-inline{align-self:flex-start;margin-top:16px}
   .rc-backdrop{position:fixed;inset:0;z-index:114;background:rgba(0,0,0,.62);
     opacity:0;transition:opacity .25s ease}
@@ -2710,6 +2712,7 @@
     <div class="footer-contact">
       <span class="fc-label">للتواصل وطلب المعاينة المجانية:</span>
       <a class="footer-email" href="mailto:hello@ansivo.pro" dir="ltr" data-contact>hello@ansivo.pro</a>
+      <a class="footer-email" href="https://wa.me/ansivopro" target="_blank" rel="noopener">واتساب</a>
     </div>
     <nav class="footer-nav" aria-label="روابط التذييل">
         <a href="#services">الخدمات</a><a href="#works">أعمالنا</a><a href="#method">كيف نعمل</a><a href="#faq">الأسئلة</a><a class="footer-about" href="#about">من نحن</a>
@@ -2865,6 +2868,7 @@
 <!-- Live receptionist trial: floating entry + panel shell.
      The chat itself is built lazily on first open (see script at
      the end of the page), so it costs nothing until tried. -->
+<a class="btn btn-noarrow wa-fab" href="https://wa.me/ansivopro" target="_blank" rel="noopener" aria-label="راسلنا على واتساب">واتساب</a>
 <button class="btn btn-noarrow rc-fab" type="button" id="rcFab" data-rc-open
   aria-haspopup="dialog" aria-expanded="false" aria-label="فتح محادثة تحدث معنا"><span class="rc-dot" aria-hidden="true"></span>تحدث معنا</button>
 <div class="rc-backdrop" id="rcBackdrop" hidden></div>
@@ -3562,6 +3566,8 @@ window.Ansivo = (function () {
     'نشاطك': 'Your business',
     'موظف الاستقبال الذكي': 'AI Receptionist',
     'تحدث معنا': 'Talk to us',
+    'واتساب': 'WhatsApp',
+    'راسلنا على واتساب': 'Message us on WhatsApp',
     'فتح محادثة تحدث معنا': 'Open the Talk to us chat',
     'رد فوري على أسئلة العملاء وحجز المواعيد على مدار الساعة، بالعربية. حتى لا ينتظر عميل، ولا يضيع طلب.':
       'Instant replies to client questions and appointment booking around the clock, in Arabic. So no client waits, and no request is lost.',
