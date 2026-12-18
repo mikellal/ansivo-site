@@ -2005,6 +2005,10 @@
     animation:tip-live .9s infinite}
   .rc-msg.bot.rc-typing i:nth-child(2){animation-delay:.18s}
   .rc-msg.bot.rc-typing i:nth-child(3){animation-delay:.36s}
+  /* while the reply streams in word by word, a caret rides the last word */
+  .rc-msg.bot.rc-streaming::after{content:"";display:inline-block;width:7px;height:1em;
+    background:#000;margin-inline-start:4px;vertical-align:-.12em;
+    animation:blink 1s steps(1) infinite}
   .rc-form{display:flex;align-items:flex-end;gap:10px;padding:12px 18px 16px;
     padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
   .rc-input{flex:1;min-width:0;min-height:50px;padding:11px 14px;border-radius:8px;
@@ -2024,7 +2028,8 @@
   }
   @media(prefers-reduced-motion:reduce){
     .rc-panel,.rc-backdrop{transition:none}
-    .rc-fab .rc-dot,.rc-status::before,.rc-msg.bot.rc-typing i{animation:none}
+    .rc-fab .rc-dot,.rc-status::before,.rc-msg.bot.rc-typing i,
+    .rc-msg.bot.rc-streaming::after{animation:none}
   }
 </style>
 </head>
@@ -4293,13 +4298,18 @@ window.Ansivo = (function () {
 })();
 </script>
 <script>
-/* «تحدث معنا» — live model chat. Replies come from the Ansivo model
-   endpoint (POST {messages:[{role,content}...history]}); there is no
-   rule-script fallback brain in the page. The panel UI is built
-   lazily on first open; the conversation history lives in memory
-   for the session only. On any error the visitor sees the
+/* «تحدث معنا» — live model chat. Replies stream from the Ansivo model
+   endpoint (POST {messages:[{role,content}...history], stream:true} →
+   SSE `data: {"response":"..."}` chunks, then `data: [DONE]`) and are
+   revealed one word at a time as they are generated, instead of making
+   the visitor wait for the whole reply. There is no rule-script
+   fallback brain in the page. If the stream fails before any word
+   arrives, one plain (non-stream) retry is made; a mid-stream failure
+   keeps the words already shown. On any error the visitor sees the
    endpoint's fallback text when it provides one, otherwise a
-   localized apology with hello@ansivo.pro. */
+   localized apology with hello@ansivo.pro. The panel UI is built
+   lazily on first open; the conversation history lives in memory
+   for the session only. */
 (function () {
   var ENDPOINT = 'https://forgelab-leads.mikellaly1520.workers.dev/ansivo-chat';
   var fab = document.getElementById('rcFab');
@@ -4362,16 +4372,33 @@ window.Ansivo = (function () {
     /* A server fallback sentence, not a bare error code. */
     return !!text && (/\s/.test(text) || /[\u0600-\u06FF]/.test(text));
   }
-  function askModel() {
+  function postChat(stream, timeoutMs) {
     var controller = ('AbortController' in window) ? new AbortController() : null;
-    var timer = controller ? setTimeout(function () { controller.abort(); }, 60000) : null;
+    var timer = controller ? setTimeout(function () { controller.abort(); }, timeoutMs) : null;
     var opts = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ messages: history.slice(-30) })
+      body: JSON.stringify({ messages: history.slice(-30), stream: !!stream })
     };
     if (controller) opts.signal = controller.signal;
-    return fetch(ENDPOINT, opts).then(function (res) {
+    return {
+      promise: fetch(ENDPOINT, opts),
+      done: function () { if (timer) clearTimeout(timer); }
+    };
+  }
+  function fallbackFrom(raw) {
+    var data = null;
+    try { data = JSON.parse(raw); } catch (e) { /* plain-text body */ }
+    var fb = pickText(data, ['fallback', 'fallbackReply', 'errorReply', 'reply', 'message']);
+    if (!fb && data && typeof data.error === 'string' && looksHuman(data.error)) fb = data.error.trim();
+    if (!fb && !data && looksHuman(String(raw || '').trim())) fb = String(raw).trim();
+    return fb || S().fallback;
+  }
+  /* Plain request: the whole reply in one JSON body. Used only as the
+     retry when streaming fails before the first word. */
+  function askModelPlain() {
+    var req = postChat(false, 60000);
+    return req.promise.then(function (res) {
       return res.text().then(function (raw) {
         var data = null;
         try { data = JSON.parse(raw); } catch (e) { /* plain-text body */ }
@@ -4380,17 +4407,115 @@ window.Ansivo = (function () {
             (data ? '' : raw.trim());
           if (reply) return { ok: true, text: reply };
         }
-        var fb = pickText(data, ['fallback', 'fallbackReply', 'errorReply', 'reply', 'message']);
-        if (!fb && data && typeof data.error === 'string' && looksHuman(data.error)) fb = data.error.trim();
-        if (!fb && !data && looksHuman(raw.trim())) fb = raw.trim();
-        return { ok: false, text: fb || S().fallback };
+        return { ok: false, text: fallbackFrom(raw) };
       });
     }).catch(function () {
       return { ok: false, text: S().fallback };
     }).then(function (result) {
-      if (timer) clearTimeout(timer);
+      req.done();
       return result;
     });
+  }
+  /* One SSE payload → the text delta it carries (Workers AI sends
+     {"response":"..."}; tolerate the other common shapes too). */
+  function deltaFrom(payload) {
+    if (!payload || payload === '[DONE]') return '';
+    var data = null;
+    try { data = JSON.parse(payload); } catch (e) { return payload; }
+    if (!data || typeof data !== 'object') return '';
+    if (typeof data.response === 'string') return data.response;
+    if (typeof data.delta === 'string') return data.delta;
+    if (data.delta && typeof data.delta.content === 'string') return data.delta.content;
+    if (Array.isArray(data.choices) && data.choices[0]) {
+      var c = data.choices[0];
+      if (c.delta && typeof c.delta.content === 'string') return c.delta.content;
+      if (typeof c.text === 'string') return c.text;
+    }
+    if (typeof data.content === 'string') return data.content;
+    if (typeof data.text === 'string') return data.text;
+    return '';
+  }
+  /* Streaming request: onDelta(text) fires for every chunk as it
+     arrives. Resolves {ok} on a clean stream; on failure resolves
+     {ok:false, status, fallback, retryable} — retryable only when a
+     plain retry could plausibly succeed (not rate-limit/config). */
+  function askModelStream(onDelta) {
+    var req = postChat(true, 90000);
+    var gotAny = false;
+    function emit(text) { if (text) { gotAny = true; onDelta(text); } }
+    return req.promise.then(function (res) {
+      var type = (res.headers && res.headers.get('content-type')) || '';
+      if (!res.ok) {
+        return res.text().then(function (raw) {
+          return {
+            ok: false, status: res.status, fallback: fallbackFrom(raw),
+            retryable: res.status === 502 || (res.status >= 500 && res.status !== 503)
+          };
+        });
+      }
+      if (type.indexOf('text/event-stream') === -1 || !res.body || !res.body.getReader) {
+        /* Endpoint answered in one piece (older worker): take the
+           reply whole — the word-by-word reveal still applies. */
+        return res.text().then(function (raw) {
+          var data = null;
+          try { data = JSON.parse(raw); } catch (e) { /* plain-text body */ }
+          var reply = pickText(data, ['reply', 'message', 'content', 'text', 'response', 'answer']) ||
+            (data ? '' : raw.trim());
+          if (reply) { emit(reply); return { ok: true }; }
+          return { ok: false, status: res.status, fallback: fallbackFrom(raw), retryable: true };
+        });
+      }
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = '';
+      function drain(final) {
+        var lines = buffer.split('\n');
+        buffer = final ? '' : lines.pop();
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i].replace(/\r$/, '');
+          if (line.indexOf('data:') === 0) emit(deltaFrom(line.slice(5).trim()));
+        }
+      }
+      function pump() {
+        return reader.read().then(function (step) {
+          if (step.done) {
+            buffer += decoder.decode();
+            drain(true);
+            return { ok: true };
+          }
+          buffer += decoder.decode(step.value, { stream: true });
+          drain(false);
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function (err) {
+      var aborted = err && err.name === 'AbortError';
+      return {
+        ok: false, status: 0, fallback: S().fallback,
+        retryable: !gotAny && !aborted
+      };
+    }).then(function (result) {
+      req.done();
+      return result;
+    });
+  }
+  /* The model may think out loud inside <think>…</think>; that part
+     is never shown (the plain path strips it server-side). Works on
+     the raw text accumulated so far, so a tag split across chunks —
+     or a think block still open — simply holds those words back. */
+  function visibleText(raw) {
+    var text = raw.replace(/<think>[\s\S]*?<\/think>/gi, '');
+    var open = text.search(/<think>/i);
+    if (open !== -1) text = text.slice(0, open);
+    text = text.replace(/<\/think>/gi, '');
+    /* hold back a trailing partial tag, e.g. raw ending in "<thi" */
+    var tail = text.match(/<\/?[a-z]*$/i);
+    if (tail && ('<think>'.indexOf(tail[0].toLowerCase()) === 0 ||
+        '</think>'.indexOf(tail[0].toLowerCase()) === 0)) {
+      text = text.slice(0, text.length - tail[0].length);
+    }
+    return text.replace(/^\s+/, '');
   }
 
   /* --- panel UI, built on first open --- */
@@ -4423,23 +4548,102 @@ window.Ansivo = (function () {
     typing.setAttribute('aria-hidden', 'true');
     typing.appendChild(el('i')); typing.appendChild(el('i')); typing.appendChild(el('i'));
     els.log.appendChild(typing);
+    /* aria-busy stays on until the last word lands, so assistive
+       tech hears the finished reply once, not word by word. */
     els.log.setAttribute('aria-busy', 'true');
     scrollLog();
-    return askModel().then(function (result) {
-      typing.remove();
-      els.log.removeAttribute('aria-busy');
-      var shown = result.text;
-      if (!result.ok && shown.indexOf('hello@ansivo.pro') === -1) {
-        shown += '\nhello@ansivo.pro';
+
+    var raw = '';            /* every chunk received so far */
+    var bubble = null;       /* created when the first word shows */
+    var shownWords = 0;
+    var streamDone = false;
+    var reduced = window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function words() {
+      var visible = visibleText(raw);
+      var tokens = visible.match(/\S+\s*/g) || [];
+      /* The last token may still be half a word (chunks split words);
+         hold it until a space — or the end of the reply — completes
+         it, so words appear whole, one at a time. */
+      if (!streamDone && tokens.length && !/\s$/.test(visible)) tokens.pop();
+      return tokens;
+    }
+    function nearBottom() {
+      return els.log.scrollHeight - els.log.scrollTop - els.log.clientHeight < 90;
+    }
+    var finishReveal;
+    var revealed = new Promise(function (resolve) { finishReveal = resolve; });
+    function revealStep() {
+      var tokens = words();
+      if (shownWords < tokens.length) {
+        if (!bubble) {
+          typing.remove();
+          bubble = el('div', 'rc-msg bot rc-streaming');
+          els.log.appendChild(bubble);
+        }
+        shownWords = reduced ? tokens.length : shownWords + 1;
+        var stick = nearBottom();
+        bubble.textContent = tokens.slice(0, shownWords).join('')
+          .replace(/[^\S\n]+$/, '');
+        if (stick) scrollLog();
       }
-      history.push({ role: 'assistant', content: shown });
-      addMsg('bot', shown);
-      if (!result.ok) {
+      if (streamDone && shownWords >= words().length) { finishReveal(); return; }
+      /* One word per tick; the tick shortens as the backlog grows,
+         so a burst never dumps a whole sentence at once and the
+         reveal never lags far behind the model. */
+      var backlog = tokens.length - shownWords;
+      var delay = backlog <= 0 ? 40 :
+        Math.max(14, Math.min(70, Math.round((streamDone ? 420 : 650) / backlog)));
+      setTimeout(revealStep, delay);
+    }
+    revealStep();
+
+    function settle(result) {
+      streamDone = true;
+      return revealed.then(function () {
+        typing.remove();
+        els.log.removeAttribute('aria-busy');
+        var finalText = visibleText(raw).trim();
+        if (result.ok && finalText) {
+          bubble.classList.remove('rc-streaming');
+          bubble.textContent = finalText;
+          history.push({ role: 'assistant', content: finalText });
+          scrollLog();
+          return;
+        }
+        var fallback = result.fallback || S().fallback;
+        if (fallback.indexOf('hello@ansivo.pro') === -1) fallback += '\nhello@ansivo.pro';
+        var shown = finalText ? finalText + '\n\n' + fallback : fallback;
+        if (bubble) {
+          bubble.classList.remove('rc-streaming');
+          bubble.textContent = shown;
+        } else {
+          addMsg('bot', shown);
+        }
+        history.push({ role: 'assistant', content: shown });
         var mail = el('a', 'btn rc-inline', S().mailCta);
         mail.href = 'mailto:hello@ansivo.pro';
         els.log.appendChild(mail);
         scrollLog();
+      });
+    }
+
+    return askModelStream(function (chunk) { raw += chunk; }).then(function (result) {
+      if (result.ok && visibleText(raw).trim()) return settle(result);
+      if (!visibleText(raw).trim() && (result.retryable || result.ok)) {
+        /* Nothing reached the visitor yet: one plain retry, whose
+           reply still reveals word by word. */
+        raw = '';
+        return askModelPlain().then(function (plain) {
+          if (plain.ok) {
+            raw = plain.text;
+            return settle({ ok: true });
+          }
+          return settle({ ok: false, fallback: plain.text });
+        });
       }
+      return settle(result.ok ? { ok: false, fallback: S().fallback } : result);
     });
   }
   function send(text) {
