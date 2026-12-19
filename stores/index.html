@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Ansivo Stores — متجرك الإلكتروني مجانًا</title>
+<meta name="description" content="اعمل متجرك الإلكتروني مجانًا مع Ansivo Stores، استقبل طلبات الدفع عند الاستلام، وادفع 2 جنيه بس على كل أوردر بعد أول 10 أوردرات مجانًا.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../assets/ansivo-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--panel:#0b0b0d;--panel2:#121216;--line:#26262c;--text:#f4f4f5;--muted:#a1a1aa;--silver:#d4d4d8;--accent:#e4e4e7;--good:#4ade80;--warn:#fbbf24;--bad:#f87171;--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:Michroma,sans-serif;letter-spacing:.12em;font-size:15px}
+.brand img{width:32px;height:32px;border-radius:8px}
+.brand small{display:block;font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0;color:var(--muted);font-size:11px}
+.navlinks{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:#000;border:1px solid var(--accent);border-radius:999px;padding:10px 20px;font-weight:700;cursor:pointer;min-height:44px;transition:.15s}
+.btn:hover{opacity:.88}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.small{padding:6px 14px;min-height:38px;font-size:14px}
+.btn.danger{background:transparent;color:var(--bad);border-color:#3f1d1d}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.banner{background:#17130a;border-bottom:1px solid #3a2f14;color:#fde68a;font-size:13px;text-align:center;padding:8px 14px}
+.hero{padding:56px 0 36px;text-align:center}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.35;font-weight:700}
+.hero h1 .silver{background:linear-gradient(180deg,#fff,#9c9ca6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:620px;margin:14px auto 24px;font-size:17px}
+.price-chip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px;font-size:14px;color:var(--silver);margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h3{font-size:17px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14px}
+.card .num{font-family:Michroma,sans-serif;color:var(--silver);font-size:13px;letter-spacing:.1em}
+section{padding:28px 0}
+h2{font-size:24px;margin-bottom:6px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:16px}
+form .field{margin-bottom:14px}
+label{display:block;font-size:14px;color:var(--silver);margin-bottom:6px;font-weight:600}
+input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;min-height:48px}
+input:focus,select:focus,textarea:focus{outline:2px solid #52525b;border-color:transparent}
+textarea{min-height:84px;resize:vertical}
+.hint{font-size:12px;color:var(--muted);margin-top:4px}
+.err{color:var(--bad);font-size:13px;min-height:20px}
+.ok{color:var(--good);font-size:14px}
+.form-card{max-width:520px;margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.stat .v{font-size:24px;font-weight:700}
+.stat .l{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:8px 18px;cursor:pointer;min-height:42px;font-weight:600}
+.tab.active{background:var(--accent);color:#000;border-color:var(--accent)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.between{justify-content:space-between}
+.list{display:grid;gap:12px}
+.item{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.item .meta{color:var(--muted);font-size:13px}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:1px 10px;font-size:12px;color:var(--silver)}
+.badge.good{color:var(--good);border-color:#14532d}
+.badge.warn{color:var(--warn);border-color:#713f12}
+.linkbox{display:flex;gap:8px}
+.linkbox input{direction:ltr;text-align:left;font-size:13px}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+.product .ph{aspect-ratio:4/3;background:linear-gradient(145deg,#1c1c21,#0b0b0d);display:flex;align-items:center;justify-content:center;color:#52525b;font-family:Michroma,sans-serif;letter-spacing:.15em;font-size:13px}
+.product img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
+.product .body{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product .price{font-size:20px;font-weight:700}
+.product .desc{color:var(--muted);font-size:14px;flex:1}
+.product .btn{width:100%;border-radius:14px;padding:10px 8px;font-size:14px;line-height:1.5}
+.store-head{text-align:center;padding:40px 0 10px}
+.store-head h1{font-size:clamp(26px,5vw,40px)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:40;display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--panel);border:1px solid var(--line);border-radius:20px 20px 0 0;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:22px}
+@media(min-width:640px){.modal{align-items:center;padding:18px}.sheet{border-radius:20px}}
+.toast{position:fixed;bottom:20px;inset-inline:0;display:flex;justify-content:center;z-index:60;pointer-events:none}
+.toast span{background:#18181b;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:10px 20px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:13px;text-align:center;margin-top:40px}
+.empty{border:1px dashed var(--line);border-radius:var(--radius);padding:28px;text-align:center;color:var(--muted)}
+.calc{display:flex;gap:14px;flex-wrap:wrap;align-items:end}
+.calc .field{flex:1;min-width:160px;margin:0}
+@media(max-width:560px){
+  .navlinks .hide-m{display:none}
+  .hero{padding:38px 0 24px}
+  .btn{width:auto}
+  .hero .btn{width:100%}
+  .products{grid-template-columns:1fr 1fr;gap:10px}
+  .product .body{padding:12px}
+  .product .price{font-size:17px}
+  .linkbox{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="banner">نسخة أولى للمعاينة — البيانات بتتحفظ على جهازك، والشحن الحقيقي لسه ما اتربطش ببوابة دفع.</div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#/"><img src="../assets/ansivo-icon.png" alt="Ansivo"><span>ANSIVO<small>Stores — متاجر</small></span></a>
+    <nav class="navlinks" id="navlinks"></nav>
+  </div>
+</header>
+<main class="wrap" id="app" aria-live="polite"></main>
+<footer>
+  <div class="wrap">
+    Ansivo Stores — متجرك مجانًا، و2 جنيه بس على كل أوردر بعد أول 10 أوردرات مجانًا.<br>
+    للاستفسار: <a href="https://wa.me/ansivo" target="_blank" rel="noopener">واتساب Ansivo</a> · <a href="https://ansivo.pro/">ansivo.pro</a>
+  </div>
+</footer>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" hidden><span></span></div>
+
+<script>
+"use strict";
+const FEE = 2, FREE_ORDERS = 10, AFF_RATE = 0.20;
+const KEY = "ansivo_stores_v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const money = n => (Math.round(n*100)/100).toLocaleString("ar-EG") + " جنيه";
+const phoneOk = p => /^01[0125]\d{8}$/.test(String(p).replace(/[\s-]/g,""));
+
+function load(){
+  try{ const d = JSON.parse(localStorage.getItem(KEY)); if(d && d.merchants) return d; }catch(e){}
+  const demoId = uid();
+  const d = { merchants:[], products:[], orders:[], affiliates:[], session:null, ref:null };
+  d.merchants.push({id:demoId, slug:"demo", storeName:"متجر تجريبي للمعاينة", owner:"Ansivo", phone:"", refBy:null, wallet:50, topups:[{amount:50, at:Date.now(), demo:true}], demo:true, createdAt:Date.now()});
+  d.products.push(
+    {id:uid(), merchantId:demoId, name:"منتج تجريبي ١", price:299, desc:"ده منتج للمعاينة بس عشان تشوف شكل المتجر والأوردر بيتم إزاي.", img:"", active:true},
+    {id:uid(), merchantId:demoId, name:"منتج تجريبي ٢", price:499, desc:"منتج معاينة تاني. التاجر الحقيقي بيضيف منتجاته وصوره من لوحة التحكم.", img:"", active:true}
+  );
+  save(d); return d;
+}
+function save(d){ localStorage.setItem(KEY, JSON.stringify(d)); }
+let DB = load();
+
+const params = new URLSearchParams(location.search);
+if(params.get("ref")){ DB.ref = params.get("ref"); save(DB); }
+
+function me(){ return DB.merchants.find(m => m.id === DB.session) || null; }
+function merchantBySlug(slug){ return DB.merchants.find(m => m.slug === slug) || null; }
+function ordersOf(mid){ return DB.orders.filter(o => o.merchantId === mid); }
+function productsOf(mid){ return DB.products.filter(p => p.merchantId === mid); }
+function freeLeft(m){ return Math.max(0, FREE_ORDERS - ordersOf(m.id).filter(o => o.fee === 0).length); }
+function storeUrl(m){ return location.origin + location.pathname + "#/s/" + m.slug; }
+function affUrl(code){ return location.origin + location.pathname + "?ref=" + encodeURIComponent(code) + "#/signup"; }
+
+function toast(msg){
+  const t = $("#toast"); t.querySelector("span").textContent = msg; t.hidden = false;
+  clearTimeout(t._h); t._h = setTimeout(()=> t.hidden = true, 2600);
+}
+async function copyText(text){
+  try{ await navigator.clipboard.writeText(text); toast("اتنسخ الرابط"); }
+  catch(e){ prompt("انسخ الرابط:", text); }
+}
+function openModal(html){ $("#sheet").innerHTML = html; $("#modal").classList.add("open"); }
+function closeModal(){ $("#modal").classList.remove("open"); $("#sheet").innerHTML = ""; }
+$("#modal").addEventListener("click", e => { if(e.target.id === "modal") closeModal(); });
+
+function renderNav(){
+  const m = me();
+  $("#navlinks").innerHTML = m
+    ? `<a class="btn ghost small hide-m" href="#/s/${esc(m.slug)}">متجري</a>
+       <a class="btn small" href="#/dashboard">لوحة التحكم</a>
+       <button class="btn ghost small" id="logout">خروج</button>`
+    : `<a class="btn ghost small hide-m" href="#/s/demo">شوف متجر تجريبي</a>
+       <a class="btn small" href="#/signup">اعمل متجرك مجانًا</a>`;
+  const lo = $("#logout");
+  if(lo) lo.onclick = () => { DB.session = null; save(DB); location.hash = "#/"; render(); };
+}
+
+/* ---------- Views ---------- */
+function viewHome(){
+  return `
+  <div class="hero">
+    <div class="price-chip">المتجر مجانًا · أول ${FREE_ORDERS} أوردرات مجانًا · بعدها ${FEE} جنيه بس على الأوردر</div>
+    <h1>متجرك الإلكتروني جاهز<br><span class="silver">من غير ما تدفع مقدمًا</span></h1>
+    <p>سجّل، ضيف منتجاتك، وابعت رابط متجرك لعملائك. الطلبات بتوصلك دفع عند الاستلام، وإحنا بناخد ${FEE} جنيه بس على كل أوردر بعد أول ${FREE_ORDERS} أوردرات مجانًا.</p>
+    <div class="row" style="justify-content:center">
+      <a class="btn" href="#/signup">اعمل متجرك مجانًا</a>
+      <a class="btn ghost" href="#/s/demo">شوف متجر تجريبي</a>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="num">01</div><h3>سجّل في دقيقة</h3><p>اسم المتجر ورقم موبايلك، ويبقى عندك رابط متجر خاص بيك على طول.</p></div>
+    <div class="card"><div class="num">02</div><h3>ضيف منتجاتك</h3><p>الاسم والسعر والوصف والصورة من لوحة تحكم بسيطة، من الموبايل.</p></div>
+    <div class="card"><div class="num">03</div><h3>استقبل أوردرات COD</h3><p>العميل يطلب ويدفع عند الاستلام، والأوردر يوصلك في لوحتك بحالته.</p></div>
+    <div class="card"><div class="num">04</div><h3>اشحن محفظتك</h3><p>أول ${FREE_ORDERS} أوردرات مجانًا، وبعدها بيخصم ${FEE} جنيه من رصيدك على كل أوردر.</p></div>
+  </div>
+  <section>
+    <h2>احسبها بنفسك</h2>
+    <p class="sub">لو بتعمل أوردرات كل يوم، دي تكلفة المنصة عليك في الشهر.</p>
+    <div class="card calc">
+      <div class="field"><label for="calcOrders">أوردرات في اليوم</label><input id="calcOrders" type="number" min="0" value="10" inputmode="numeric"></div>
+      <div class="stat" style="flex:1;min-width:180px"><div class="v" id="calcOut"></div><div class="l">تكلفة المنصة شهريًا بعد الأوردرات المجانية</div></div>
+    </div>
+  </section>
+  <section>
+    <h2>مسوّق؟ اكسب من كل تاجر تجيبه</h2>
+    <p class="sub">اعمل رابط عمولة خاص بيك، وكل تاجر يسجل من رابطك ويشحن محفظته، ليك ${AFF_RATE*100}% من قيمة الشحن.</p>
+    <a class="btn ghost" href="#/affiliate">اعمل رابط عمولة</a>
+  </section>`;
+}
+function bindHome(){
+  const inp = $("#calcOrders"), out = $("#calcOut");
+  const upd = () => { const n = Math.max(0, Number(inp.value)||0); out.textContent = money(Math.max(0, n*30 - FREE_ORDERS) * FEE); };
+  inp.addEventListener("input", upd); upd();
+}
+
+function viewSignup(){
+  const ref = DB.ref;
+  return `<section><div class="card form-card">
+    <h2>اعمل متجرك مجانًا</h2>
+    <p class="sub">أول ${FREE_ORDERS} أوردرات مجانًا، وبعدها ${FEE} جنيه على الأوردر.${ref ? ` مسجل عن طريق مسوّق: <b>${esc(ref)}</b>` : ""}</p>
+    <form id="signupForm" novalidate>
+      <div class="field"><label for="storeName">اسم المتجر</label><input id="storeName" required maxlength="60" placeholder="مثال: براند النور للعطور" autocomplete="organization"></div>
+      <div class="field"><label for="owner">اسمك</label><input id="owner" required maxlength="60" placeholder="اسم صاحب المتجر" autocomplete="name"></div>
+      <div class="field"><label for="phone">رقم الموبايل (واتساب)</label><input id="phone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"><div class="hint">هنستخدمه للتواصل بخصوص متجرك وشحن المحفظة.</div></div>
+      <div class="field"><label for="slug">رابط المتجر (إنجليزي)</label><input id="slug" maxlength="30" placeholder="noor-perfumes" dir="ltr" style="text-align:left"><div class="hint">اختياري — لو سيبته فاضي هنعملهولك تلقائيًا.</div></div>
+      <div class="err" id="signupErr"></div>
+      <button class="btn" type="submit" style="width:100%">إنشاء المتجر</button>
+    </form>
+  </div></section>`;
+}
+function bindSignup(){
+  $("#signupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const storeName = $("#storeName").value.trim(), owner = $("#owner").value.trim();
+    const phone = $("#phone").value.replace(/[\s-]/g,"");
+    let slug = $("#slug").value.trim().toLowerCase().replace(/[^a-z0-9-]/g,"-").replace(/-+/g,"-").replace(/^-|-$/g,"");
+    const err = $("#signupErr");
+    if(storeName.length < 2) return err.textContent = "اكتب اسم المتجر.";
+    if(owner.length < 2) return err.textContent = "اكتب اسمك.";
+    if(!phoneOk(phone)) return err.textContent = "رقم الموبايل مش صحيح — لازم 11 رقم بيبدأ بـ 01.";
+    if(!slug) slug = "store-" + uid().slice(0,6);
+    if(merchantBySlug(slug)) return err.textContent = "رابط المتجر ده مستخدم، جرّب اسم تاني.";
+    const m = {id:uid(), slug, storeName, owner, phone, refBy:DB.ref || null, wallet:0, topups:[], createdAt:Date.now()};
+    DB.merchants.push(m); DB.session = m.id; save(DB);
+    toast("اتعمل متجرك");
+    location.hash = "#/dashboard"; render();
+  });
+}
+
+function viewAffiliate(){
+  return `<section><div class="card form-card">
+    <h2>رابط عمولة المسوّق</h2>
+    <p class="sub">كل تاجر يسجل من رابطك ويشحن محفظته، ليك ${AFF_RATE*100}% من قيمة الشحن، طول ما متجره شغال.</p>
+    <form id="affForm" novalidate>
+      <div class="field"><label for="affName">اسمك</label><input id="affName" required maxlength="60"></div>
+      <div class="field"><label for="affPhone">رقم الموبايل (واتساب)</label><input id="affPhone" required inputmode="tel" placeholder="01xxxxxxxxx"></div>
+      <div class="err" id="affErr"></div>
+      <button class="btn" type="submit" style="width:100%">إنشاء رابط العمولة</button>
+    </form>
+    <div id="affResult" style="margin-top:16px"></div>
+  </div></section>`;
+}
+function bindAffiliate(){
+  $("#affForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#affName").value.trim(), phone = $("#affPhone").value.replace(/[\s-]/g,"");
+    const err = $("#affErr");
+    if(name.length < 2) return err.textContent = "اكتب اسمك.";
+    if(!phoneOk(phone)) return err.textContent = "رقم الموبايل مش صحيح — لازم 11 رقم بيبدأ بـ 01.";
+    let aff = DB.affiliates.find(a => a.phone === phone);
+    if(!aff){ aff = {id:uid(), code:"aff-" + uid().slice(0,6), name, phone, createdAt:Date.now()}; DB.affiliates.push(aff); save(DB); }
+    const referred = DB.merchants.filter(m => m.refBy === aff.code);
+    const commission = referred.reduce((s,m) => s + m.topups.reduce((x,t)=>x+t.amount,0), 0) * AFF_RATE;
+    $("#affResult").innerHTML = `
+      <p class="ok">رابط العمولة بتاعك جاهز:</p>
+      <div class="linkbox" style="margin:10px 0"><input readonly value="${esc(affUrl(aff.code))}" id="affLink"><button class="btn small" id="copyAff">نسخ</button></div>
+      <p class="meta" style="color:var(--muted);font-size:13px">تجار مسجلين من رابطك على الجهاز ده: ${referred.length} · عمولة مستحقة من شحناتهم: ${money(commission)}</p>`;
+    $("#copyAff").onclick = () => copyText(affUrl(aff.code));
+  });
+}
+
+let dashTab = "orders";
+function viewDashboard(){
+  const m = me();
+  if(!m) return `<section><div class="empty">لازم تعمل متجر الأول.<br><br><a class="btn" href="#/signup">اعمل متجرك مجانًا</a></div></section>`;
+  const orders = ordersOf(m.id), revenue = orders.filter(o=>o.status!=="ملغي").reduce((s,o)=>s+o.total,0);
+  const tabs = [["orders","الأوردرات"],["products","المنتجات"],["wallet","المحفظة"],["affiliate","رابط العمولة"]];
+  let body = "";
+  if(dashTab === "orders"){
+    body = orders.length ? `<div class="list">${[...orders].reverse().map(o => `
+      <div class="item">
+        <div class="row between"><b>${esc(o.productName)} × ${o.qty}</b><span class="badge ${o.status==="تم التسليم"?"good":o.status==="ملغي"?"":"warn"}">${esc(o.status)}</span></div>
+        <div class="meta">${esc(o.customer)} · ${esc(o.phone)} · ${esc(o.address)}</div>
+        <div class="meta">الإجمالي عند الاستلام: <b style="color:var(--text)">${money(o.total)}</b> · رسوم المنصة: ${o.fee ? money(o.fee) : "مجاني"} · ${new Date(o.createdAt).toLocaleString("ar-EG")}</div>
+        <div class="row" style="margin-top:10px">
+          ${["جديد","تم التأكيد","تم الشحن","تم التسليم","ملغي"].map(s =>
+            `<button class="btn ghost small" data-status="${s}" data-order="${o.id}" ${o.status===s?"disabled":""}>${s}</button>`).join("")}
+        </div>
+      </div>`).join("")}</div>`
+      : `<div class="empty">لسه مفيش أوردرات. ابعت رابط متجرك لعملائك وابدأ البيع.<br><br>
+         <div class="linkbox"><input readonly value="${esc(storeUrl(m))}"><button class="btn small" data-copy="${esc(storeUrl(m))}">نسخ رابط المتجر</button></div></div>`;
+  } else if(dashTab === "products"){
+    const ps = productsOf(m.id);
+    body = `
+      <form id="productForm" class="card" style="margin-bottom:14px" novalidate>
+        <h3 style="margin-bottom:12px">ضيف منتج</h3>
+        <div class="field"><label for="pName">اسم المنتج</label><input id="pName" required maxlength="80"></div>
+        <div class="field"><label for="pPrice">السعر (جنيه)</label><input id="pPrice" required type="number" min="1" step="any" inputmode="decimal"></div>
+        <div class="field"><label for="pDesc">الوصف</label><textarea id="pDesc" maxlength="400" placeholder="اكتب وصف يبيع: المقاس، الخامة، ليه العميل يشتريه"></textarea></div>
+        <div class="field"><label for="pImg">رابط صورة المنتج (اختياري)</label><input id="pImg" dir="ltr" style="text-align:left" placeholder="https://..."></div>
+        <div class="err" id="pErr"></div>
+        <button class="btn" type="submit">إضافة المنتج</button>
+      </form>
+      ${ps.length ? `<div class="list">${ps.map(p => `
+        <div class="item"><div class="row between"><b>${esc(p.name)}</b><span>${money(p.price)}</span></div>
+        <div class="meta">${esc(p.desc || "")}</div>
+        <div class="row" style="margin-top:10px">
+          <button class="btn ghost small" data-toggle="${p.id}">${p.active ? "إخفاء من المتجر" : "إظهار في المتجر"}</button>
+          <button class="btn danger small" data-del="${p.id}">حذف</button>
+        </div></div>`).join("")}</div>`
+      : `<div class="empty">لسه مضفتش منتجات.</div>`}`;
+  } else if(dashTab === "wallet"){
+    body = `
+      <div class="stats">
+        <div class="stat"><div class="v">${money(m.wallet)}</div><div class="l">رصيد المحفظة</div></div>
+        <div class="stat"><div class="v">${freeLeft(m)}</div><div class="l">أوردرات مجانية فاضلة</div></div>
+        <div class="stat"><div class="v">${FEE} جنيه</div><div class="l">رسوم كل أوردر بعد المجاني</div></div>
+      </div>
+      ${m.wallet < 0 ? `<p class="err">رصيدك بالسالب — اشحن عشان متجرك يفضل يستقبل أوردرات.</p>` : ""}
+      <div class="card">
+        <h3 style="margin-bottom:6px">اشحن رصيدك</h3>
+        <p class="sub">الشحن الحقيقي (فودافون كاش / إنستاباي) لسه بيتربط. دلوقتي اطلب الشحن واتساب، أو جرّب الشحن التجريبي للمعاينة.</p>
+        <div class="field"><label for="topAmount">قيمة الشحن (جنيه)</label><input id="topAmount" type="number" min="10" step="any" value="100" inputmode="decimal"></div>
+        <div class="row">
+          <button class="btn" id="topWa">طلب شحن عبر واتساب</button>
+          <button class="btn ghost" id="topDemo">شحن تجريبي للمعاينة</button>
+        </div>
+      </div>
+      ${m.topups.length ? `<h3 style="margin:18px 0 10px">سجل الشحن</h3><div class="list">${[...m.topups].reverse().map(t =>
+        `<div class="item"><div class="row between"><b>${money(t.amount)}</b><span class="badge">${t.demo ? "تجريبي" : "شحن"}</span></div>
+         <div class="meta">${new Date(t.at).toLocaleString("ar-EG")}</div></div>`).join("")}</div>` : ""}`;
+  } else if(dashTab === "affiliate"){
+    const referred = DB.merchants.filter(x => x.refBy === m.slug);
+    const commission = referred.reduce((s,x) => s + x.topups.reduce((a,t)=>a+t.amount,0), 0) * AFF_RATE;
+    body = `<div class="card">
+      <h3 style="margin-bottom:6px">رابط العمولة بتاعك</h3>
+      <p class="sub">كل تاجر يسجل من رابطك ويشحن محفظته، ليك ${AFF_RATE*100}% من قيمة الشحن.</p>
+      <div class="linkbox"><input readonly value="${esc(affUrl(m.slug))}"><button class="btn small" data-copy="${esc(affUrl(m.slug))}">نسخ</button></div>
+      <div class="stats">
+        <div class="stat"><div class="v">${referred.length}</div><div class="l">تجار من رابطك (على الجهاز ده)</div></div>
+        <div class="stat"><div class="v">${money(commission)}</div><div class="l">عمولة مستحقة من شحناتهم</div></div>
+      </div>
+    </div>`;
+  }
+  return `<section>
+    <div class="row between"><div><h2>${esc(m.storeName)}</h2><p class="sub" style="margin:0">لوحة تحكم المتجر</p></div>
+    <a class="btn ghost small" href="#/s/${esc(m.slug)}">عرض المتجر</a></div>
+    <div class="linkbox" style="margin-top:14px"><input readonly value="${esc(storeUrl(m))}"><button class="btn small" data-copy="${esc(storeUrl(m))}">نسخ رابط المتجر</button></div>
+    <div class="stats">
+      <div class="stat"><div class="v">${orders.length}</div><div class="l">إجمالي الأوردرات</div></div>
+      <div class="stat"><div class="v">${money(revenue)}</div><div class="l">مبيعات عند الاستلام</div></div>
+      <div class="stat"><div class="v">${money(m.wallet)}</div><div class="l">رصيد المحفظة</div></div>
+      <div class="stat"><div class="v">${freeLeft(m)}</div><div class="l">أوردرات مجانية فاضلة</div></div>
+    </div>
+    <div class="tabs">${tabs.map(([k,l]) => `<button class="tab ${dashTab===k?"active":""}" data-tab="${k}">${l}</button>`).join("")}</div>
+    ${body}
+  </section>`;
+}
+function bindDashboard(){
+  const m = me(); if(!m) return;
+  document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { dashTab = b.dataset.tab; render(); });
+  document.querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copyText(b.dataset.copy));
+  document.querySelectorAll("[data-status]").forEach(b => b.onclick = () => {
+    const o = DB.orders.find(x => x.id === b.dataset.order);
+    if(o){ o.status = b.dataset.status; save(DB); render(); }
+  });
+  const pf = $("#productForm");
+  if(pf) pf.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = $("#pName").value.trim(), price = Number($("#pPrice").value);
+    const desc = $("#pDesc").value.trim(), img = $("#pImg").value.trim();
+    const err = $("#pErr");
+    if(name.length < 2) return err.textContent = "اكتب اسم المنتج.";
+    if(!(price > 0)) return err.textContent = "اكتب سعر صحيح.";
+    if(img && !/^https:\/\//.test(img)) return err.textContent = "رابط الصورة لازم يبدأ بـ https://";
+    DB.products.push({id:uid(), merchantId:m.id, name, price, desc, img, active:true});
+    save(DB); toast("اتضاف المنتج"); render();
+  });
+  document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () => {
+    const p = DB.products.find(x => x.id === b.dataset.toggle);
+    if(p){ p.active = !p.active; save(DB); render(); }
+  });
+  document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => {
+    if(confirm("تحذف المنتج ده؟")){ DB.products = DB.products.filter(x => x.id !== b.dataset.del); save(DB); render(); }
+  });
+  const topWa = $("#topWa"), topDemo = $("#topDemo");
+  if(topWa) topWa.onclick = () => {
+    const amount = Math.max(0, Number($("#topAmount").value) || 0);
+    const text = encodeURIComponent(`أهلًا Ansivo، عايز أشحن محفظة متجري "${m.storeName}" (${m.slug}) بقيمة ${amount} جنيه.`);
+    window.open("https://wa.me/ansivo?text=" + text, "_blank", "noopener");
+  };
+  if(topDemo) topDemo.onclick = () => {
+    const amount = Number($("#topAmount").value);
+    if(!(amount >= 10)) return toast("أقل شحن 10 جنيه");
+    m.wallet += amount; m.topups.push({amount, at:Date.now(), demo:true});
+    save(DB); toast("اتشحن رصيد تجريبي " + money(amount)); render();
+  };
+}
+
+function viewStore(slug){
+  const m = merchantBySlug(slug);
+  if(!m) return `<section><div class="empty">المتجر ده مش موجود.<br><br><a class="btn" href="#/signup">اعمل متجرك مجانًا</a></div></section>`;
+  const ps = productsOf(m.id).filter(p => p.active);
+  return `
+  <div class="store-head">
+    <h1>${esc(m.storeName)}</h1>
+    <p class="sub">${m.demo ? "متجر تجريبي للمعاينة — المنتجات دي مش حقيقية." : "الدفع عند الاستلام · اطلب وهنوصلك لحد باب البيت"}</p>
+  </div>
+  <section style="padding-top:10px">
+    ${ps.length ? `<div class="products">${ps.map(p => `
+      <article class="product">
+        ${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.outerHTML='<div class=ph>ANSIVO</div>'">` : `<div class="ph">ANSIVO</div>`}
+        <div class="body">
+          <h3>${esc(p.name)}</h3>
+          <p class="desc">${esc(p.desc || "")}</p>
+          <div class="price">${money(p.price)}</div>
+          <button class="btn" data-order="${p.id}">اطلب دلوقتي — دفع عند الاستلام</button>
+        </div>
+      </article>`).join("")}</div>`
+    : `<div class="empty">المتجر لسه مضافش منتجات.</div>`}
+  </section>`;
+}
+function bindStore(slug){
+  const m = merchantBySlug(slug); if(!m) return;
+  document.querySelectorAll("[data-order]").forEach(b => b.onclick = () => {
+    const p = DB.products.find(x => x.id === b.dataset.order); if(!p) return;
+    openModal(`
+      <div class="row between"><h2 style="font-size:20px">تأكيد الطلب</h2><button class="btn ghost small" id="closeSheet">إغلاق</button></div>
+      <p class="sub">${esc(p.name)} — ${money(p.price)} · الدفع عند الاستلام</p>
+      <form id="orderForm" novalidate>
+        <div class="field"><label for="cName">الاسم بالكامل</label><input id="cName" required autocomplete="name"></div>
+        <div class="field"><label for="cPhone">رقم الموبايل</label><input id="cPhone" required inputmode="tel" placeholder="01xxxxxxxxx" autocomplete="tel"></div>
+        <div class="field"><label for="cAddress">العنوان بالتفصيل</label><textarea id="cAddress" required placeholder="المحافظة، المنطقة، الشارع، علامة مميزة"></textarea></div>
+        <div class="field"><label for="cQty">الكمية</label><input id="cQty" type="number" min="1" max="99" value="1" inputmode="numeric"></div>
+        <div class="row between" style="margin-bottom:12px"><span>الإجمالي عند الاستلام</span><b id="orderTotal">${money(p.price)}</b></div>
+        <div class="err" id="orderErr"></div>
+        <button class="btn" type="submit" style="width:100%">تأكيد الطلب</button>
+      </form>`);
+    $("#closeSheet").onclick = closeModal;
+    const qty = $("#cQty");
+    qty.addEventListener("input", () => $("#orderTotal").textContent = money(p.price * Math.max(1, Number(qty.value)||1)));
+    $("#orderForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const customer = $("#cName").value.trim(), phone = $("#cPhone").value.replace(/[\s-]/g,"");
+      const address = $("#cAddress").value.trim(), q = Math.min(99, Math.max(1, Number(qty.value)||1));
+      const err = $("#orderErr");
+      if(customer.length < 2) return err.textContent = "اكتب اسمك.";
+      if(!phoneOk(phone)) return err.textContent = "رقم الموبايل مش صحيح — لازم 11 رقم بيبدأ بـ 01.";
+      if(address.length < 8) return err.textContent = "اكتب العنوان بالتفصيل.";
+      const fee = freeLeft(m) > 0 ? 0 : FEE;
+      m.wallet -= fee;
+      DB.orders.push({id:uid(), merchantId:m.id, productId:p.id, productName:p.name, qty:q, total:p.price*q,
+        customer, phone, address, status:"جديد", fee, createdAt:Date.now()});
+      save(DB);
+      openModal(`<div style="text-align:center;padding:14px 0">
+        <h2>اتسجل طلبك</h2>
+        <p class="sub">شكرًا ${esc(customer)}، المتجر هيتواصل معاك على ${esc(phone)} لتأكيد الطلب. الدفع ${money(p.price*q)} عند الاستلام.</p>
+        <button class="btn" id="doneSheet" style="width:100%">تمام</button></div>`);
+      $("#doneSheet").onclick = () => { closeModal(); render(); };
+    });
+  });
+}
+
+/* ---------- Router ---------- */
+function render(){
+  renderNav();
+  const hash = location.hash || "#/";
+  const app = $("#app");
+  window.scrollTo(0,0);
+  if(hash === "#/" || hash === "#"){ app.innerHTML = viewHome(); bindHome(); }
+  else if(hash === "#/signup"){ app.innerHTML = viewSignup(); bindSignup(); }
+  else if(hash === "#/affiliate"){ app.innerHTML = viewAffiliate(); bindAffiliate(); }
+  else if(hash === "#/dashboard"){ app.innerHTML = viewDashboard(); bindDashboard(); }
+  else if(hash.startsWith("#/s/")){ const slug = decodeURIComponent(hash.slice(4)); app.innerHTML = viewStore(slug); bindStore(slug); }
+  else { app.innerHTML = viewHome(); bindHome(); }
+}
+window.addEventListener("hashchange", render);
+render();
+</script>
+</body>
+</html>
