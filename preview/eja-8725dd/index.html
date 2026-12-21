@@ -109,6 +109,51 @@ footer .fine{font-size:12.5px;color:#9b7f74;margin-top:18px}
 .float-wa{position:fixed;bottom:20px;inset-inline-start:20px;z-index:60;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 28px rgba(0,0,0,.3);font-size:27px}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.step-grid{grid-template-columns:repeat(2,1fr)}.hero,.assist,.order{grid-template-columns:1fr}.nav nav{display:none}.hero{padding-top:36px}.hero-img{max-width:460px;margin:0 auto;width:100%}}
 @media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:14px}.card .bd{padding:13px}.card h3{font-size:16px}.steps{padding:40px 20px}.order{padding:36px 20px}form{grid-template-columns:1fr}.step-grid{grid-template-columns:1fr}.hero-cta .btn{flex:1;text-align:center}}
+
+/* editorial layer */
+body{background:#f3ece1}
+.notice{background:#1d0a10;letter-spacing:.5px}
+header{background:rgba(243,236,225,.88)}
+.hero{padding:0 0 90px;gap:0;grid-template-columns:1.15fr .85fr;min-height:88vh}
+.hero>div:first-child{padding:70px 0 40px 40px;position:relative;z-index:2}
+h1{font-size:clamp(52px,7.5vw,96px);line-height:1.05;font-weight:700}
+h1 em{font-style:normal;color:var(--gold);border-bottom:3px solid var(--gold2)}
+.hero-img{border-radius:0;aspect-ratio:auto;height:100%;min-height:640px;box-shadow:none;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
+.hero-img img{filter:saturate(1.05) contrast(1.03)}
+.eyebrow{letter-spacing:4px;text-transform:uppercase;font-size:12px}
+.eyebrow::before{content:"— "}
+.btn{border-radius:2px;letter-spacing:.5px;padding:15px 34px}
+.btn.gold{border-radius:2px}
+.marquee{background:var(--wine);color:#e9d3ae;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'Amiri',serif;font-size:22px}
+.marquee div{display:inline-block;animation:mq 26s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(50%)}}
+.sec-head{text-align:right;margin:0 0 50px;max-width:none;display:flex;justify-content:space-between;align-items:end;gap:30px;border-bottom:1px solid var(--ink);padding-bottom:22px}
+.sec-head h2{font-size:clamp(40px,6vw,72px);line-height:1}
+.sec-head p{max-width:340px}
+.grid{grid-template-columns:repeat(12,1fr);gap:28px}
+.card{border:none;background:transparent;border-radius:0;overflow:visible}
+.card:nth-child(1){grid-column:1/8}.card:nth-child(2){grid-column:8/13;margin-top:90px}
+.card:nth-child(3){grid-column:1/6;margin-top:-40px}.card:nth-child(4){grid-column:6/13;margin-top:50px}
+.card .ph{aspect-ratio:4/5;border-radius:2px}
+.card:nth-child(1) .ph{aspect-ratio:16/11}.card:nth-child(4) .ph{aspect-ratio:16/10}
+.card:hover{transform:none;box-shadow:none}
+.card .bd{padding:18px 2px}
+.card h3{font-family:'Amiri',serif;font-size:28px}
+.card h3::before{content:attr(data-n);font-family:'Plex';font-size:12px;letter-spacing:3px;color:var(--gold);display:block}
+.price{font-family:Georgia,serif}
+.opts button{border-radius:2px;background:transparent}
+.steps{border-radius:2px;background:#1d0a10}
+.step{background:transparent;border:none;border-inline-start:1px solid rgba(216,185,138,.4);border-radius:0;text-align:right}
+.step .n{background:transparent;color:var(--gold2);font-family:'Amiri',serif;font-size:44px;width:auto;height:auto;justify-content:flex-start;margin:0 0 8px}
+.chat{border-radius:18px;transform:rotate(-1.2deg)}
+.assist h2{font-size:clamp(36px,5vw,58px);line-height:1.2}
+.order{border-radius:2px;border:none;background:#fffdf8;box-shadow:0 40px 80px rgba(43,26,30,.12)}
+input,select,textarea{border-radius:2px;border-color:#d8c9b4;background:#fff}
+.summary{border-radius:2px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.hero{grid-template-columns:1fr;min-height:0}.hero>div:first-child{padding:44px 0 30px}.hero-img{min-height:480px;clip-path:none}.grid{grid-template-columns:1fr 1fr}.card{grid-column:auto!important;margin-top:0!important}.sec-head{flex-direction:column;align-items:flex-start}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card .ph{aspect-ratio:4/5!important}h1{font-size:54px}}
 </style>
 </head>
 <body>
@@ -122,7 +167,7 @@ footer .fine{font-size:12.5px;color:#9b7f74;margin-top:18px}
 <div class="wrap hero">
 <div>
 <div class="eyebrow">كولكشن الشتاء الجديد</div>
-<h1>طقم شتوي يليق بيك،<br>ويوصلك لحد باب البيت</h1>
+<h1>الشتاء<br><em>يليق بيك</em><br>ويوصلك لحد البيت</h1>
 <p>شوف الكولكشن، اختار المقاس واللون، واطلب أونلاين في دقيقة. السعر واضح قدامك من الأول، وهنأكد معاك الطلب قبل الشحن عشان ميضيعش ولا يرجع.</p>
 <div class="hero-cta"><a class="btn" href="#collection">شوف الكولكشن</a><a class="btn ghost" href="#assistant">اسأل مساعد واتساب</a></div>
 <div class="hero-points"><span>تأكيد قبل الشحن</span><span>دفع عند الاستلام</span><span>مقاسات واضحة</span></div>
@@ -130,6 +175,7 @@ footer .fine{font-size:12.5px;color:#9b7f74;margin-top:18px}
 <div class="hero-img"><img src="assets/hero.webp" alt="طقم EJA الشتوي العنابي"></div>
 </div>
 
+<div class="marquee"><div>كولكشن الشتاء ✦ EJA ✦ تأكيد قبل الشحن ✦ دفع عند الاستلام ✦ كولكشن الشتاء ✦ EJA ✦ تأكيد قبل الشحن ✦ دفع عند الاستلام ✦&nbsp;</div></div>
 <section id="collection"><div class="wrap">
 <div class="sec-head"><div class="eyebrow">EJA WINTER</div><h2>كولكشن الشتاء</h2><p>كل قطعة بسعرها ومقاساتها وألوانها قدامك — من غير ما تستنى رد في التعليقات.</p></div>
 <div class="grid" id="products"></div>
@@ -215,8 +261,8 @@ const fmt=n=>n.toLocaleString("en-US")+" جنيه";
 const grid=document.getElementById("products");
 PRODUCTS.forEach((p,i)=>{
  const card=document.createElement("article");card.className="card";
- card.innerHTML=`<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
- <div class="bd"><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+ card.classList.add("reveal");card.innerHTML=`<div class="ph"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+ <div class="bd"><h3 data-n="0${i+1} / WINTER">${p.name}</h3><p class="desc">${p.desc}</p>
  <div class="price">${fmt(p.price)} <small>سعر تجريبي للمعاينة</small></div>
  <div class="opts" data-k="size">${p.sizes.map((s,j)=>`<button type="button" class="${j===1?'sel':''}">${s}</button>`).join("")}</div>
  <div class="opts" data-k="color">${p.colors.map((c,j)=>`<button type="button" class="${j===0?'sel':''}">${c}</button>`).join("")}</div>
@@ -263,6 +309,8 @@ $("orderForm").addEventListener("submit",e=>{
  s.innerHTML=`<b>تم تسجيل طلبك بنجاح، رقم الطلب ${ref}.</b><br>${p.name} — مقاس ${$("size").value} — لون ${$("color").value} — الكمية ${$("qty").value} — الإجمالي ${fmt(p.price*+$("qty").value)}.<br>مساعد واتساب هيتواصل معاك على ${$("phone").value.trim()} للتأكيد وخطوة العربون قبل الشحن. <span style="color:#5b7a63">(دي معاينة تجريبية، فالطلب لم يُرسل فعليًا بعد.)</span>`;
  s.scrollIntoView({behavior:"smooth",block:"center"});
 });
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.card,.step,.assist>div,.order').forEach(el=>{el.classList.add('reveal');io.observe(el)});
 </script>
 </body>
 </html>
