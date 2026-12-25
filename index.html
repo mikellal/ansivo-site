@@ -532,9 +532,9 @@ overlay.onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 /* cart */
-let cart=[];
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('ansivoCart')||'[]')}catch(e){cart=[]}
 const drawer=document.getElementById('drawer');
-function renderCart(){
+function renderCart(){ try{localStorage.setItem('ansivoCart',JSON.stringify(cart))}catch(e){}
   const box=document.getElementById('drawerItems');
   const count=cart.reduce((a,i)=>a+i.qty,0);
   const badge=document.getElementById('cartCount');
