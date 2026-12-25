@@ -353,6 +353,25 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 </div>
 
 <!-- FOOTER -->
+<section id="size-guide" style="max-width:900px;margin:0 auto;padding:70px 24px;color:var(--silver)">
+<h2 style="color:#fff;font-family:var(--serif);letter-spacing:.08em">Size Guide</h2>
+<p>Made to order: every piece is printed for you after checkout. <b style="color:#fff">Size exchanges/returns are not available</b> — please measure before ordering. Defective, damaged, or wrong items are replaced or refunded.</p>
+<table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:14px">
+<tr style="color:#fff;text-align:left"><th style="padding:10px;border-bottom:1px solid var(--line)">Size</th><th style="padding:10px;border-bottom:1px solid var(--line)">Chest (in)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Chest (cm)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Waist (in)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Waist (cm)</th></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">XS</td><td style="padding:10px;border-bottom:1px solid var(--line)">31-34</td><td style="padding:10px;border-bottom:1px solid var(--line)">79-86</td><td style="padding:10px;border-bottom:1px solid var(--line)">28-30</td><td style="padding:10px;border-bottom:1px solid var(--line)">71-76</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">S</td><td style="padding:10px;border-bottom:1px solid var(--line)">34-37</td><td style="padding:10px;border-bottom:1px solid var(--line)">86-94</td><td style="padding:10px;border-bottom:1px solid var(--line)">30-32</td><td style="padding:10px;border-bottom:1px solid var(--line)">76-81</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">M</td><td style="padding:10px;border-bottom:1px solid var(--line)">38-41</td><td style="padding:10px;border-bottom:1px solid var(--line)">97-104</td><td style="padding:10px;border-bottom:1px solid var(--line)">32-34</td><td style="padding:10px;border-bottom:1px solid var(--line)">81-86</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">L</td><td style="padding:10px;border-bottom:1px solid var(--line)">42-45</td><td style="padding:10px;border-bottom:1px solid var(--line)">107-114</td><td style="padding:10px;border-bottom:1px solid var(--line)">34-36</td><td style="padding:10px;border-bottom:1px solid var(--line)">86-91</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">46-49</td><td style="padding:10px;border-bottom:1px solid var(--line)">117-124</td><td style="padding:10px;border-bottom:1px solid var(--line)">36-38</td><td style="padding:10px;border-bottom:1px solid var(--line)">91-97</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">50-53</td><td style="padding:10px;border-bottom:1px solid var(--line)">127-135</td><td style="padding:10px;border-bottom:1px solid var(--line)">38-42</td><td style="padding:10px;border-bottom:1px solid var(--line)">97-107</td></tr>
+<tr><td style="padding:10px;border-bottom:1px solid var(--line)">3XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">54-57</td><td style="padding:10px;border-bottom:1px solid var(--line)">137-145</td><td style="padding:10px;border-bottom:1px solid var(--line)">42-46</td><td style="padding:10px;border-bottom:1px solid var(--line)">107-117</td></tr>
+</table>
+<p style="margin-top:16px">Tee and hoodies are relaxed/oversized — size down for a regular fit. Tank and long sleeve are fitted — size up for a looser fit. Wide pants run long and wide.</p>
+<h2 id="shipping" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Shipping</h2>
+<p>Production takes 2–5 business days. US delivery typically 5–12 business days total; international 2–4 weeks after production. Shipping and taxes are calculated at checkout.</p>
+<h2 id="returns" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Returns</h2>
+<p>Made-to-order items cannot be returned or exchanged for size or change of mind. If your item arrives defective, damaged, or wrong, contact hello@ansivo.pro within 30 days with photos and it will be replaced or refunded.</p>
+</section>
 <footer>
   <div class="foot">
     <div class="foot-grid">
@@ -372,9 +391,9 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
       <div>
         <h4>Support</h4>
         <ul>
-          <li><a href="https://ansivo-shop.fourthwall.com/policies/shipping">Shipping</a></li>
-          <li><a href="https://ansivo-shop.fourthwall.com/policies/refund">Returns</a></li>
-          <li><a href="#collection">Size Guide</a></li>
+          <li><a href="#shipping">Shipping</a></li>
+          <li><a href="#returns">Returns</a></li>
+          <li><a href="#size-guide">Size Guide</a></li>
           <li><a href="mailto:hello@ansivo.pro">Contact</a></li>
         </ul>
       </div>
@@ -406,7 +425,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
       <h3 class="modal-name" id="mName"></h3>
       <div class="modal-price" id="mPrice"></div>
       <p class="modal-desc" id="mDesc"></p>
-      <div class="size-label"><span>Select size</span><a href="#">Size guide</a></div>
+      <div class="size-label"><span>Select size</span><a href="#size-guide" onclick="closeAll()">Size guide</a></div><p style="font-size:12px;color:var(--silver-dim);margin-bottom:14px">Made to order — please check your size carefully. Size exchanges are not available; defective or wrong items are replaced.</p>
       <div class="sizes" id="mSizes"></div>
       <a class="add-btn" id="mBuy" href="https://ansivo-shop.fourthwall.com" style="display:block;text-align:center;text-decoration:none">Buy Now</a>
       <button class="add-btn" id="mAdd" style="margin-top:10px;background:transparent;color:#fff;border:1px solid #555">Add to Cart</button>
