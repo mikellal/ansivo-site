@@ -263,6 +263,19 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
   .modal-name{font-size:28px}
 }
 </style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='serif'>A</text></svg>">
+<meta property="og:title" content="ANSIVO — Dark Gym Streetwear"><meta property="og:description" content="Baroque filigree armor. Drop 001."><meta property="og:image" content="https://ansivo.pro/assets/02-zip-red.webp"><meta property="og:url" content="https://ansivo.pro/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"ANSIVO","url":"https://ansivo.pro"}async function bundleCheckout(items){
+ const T='ptkn_'+'7178aafe-3058-4a6f-aec6-3fcf4e112e8e';
+ const c=await (await fetch('https://storefront-api.fourthwall.com/v1/carts?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[]})})).json();
+ const payload={items:items.flatMap(i=>variantIds(i,i.size).map(id=>({variantId:id,quantity:i.qty,...(i.id===4?{bundleId:'9be47446-8118-4b5e-8c2e-8d9f63683240'}:{})})) )};
+ await fetch('https://storefront-api.fourthwall.com/v1/carts/'+c.id+'/add?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ location.href=CHECKOUT_URL+'/cart/checkout?cartId='+c.id;
+}
+document.getElementById('mBuy').addEventListener('click',e=>{if(current&&current.id===4){e.preventDefault();bundleCheckout([{...current,size:selSize,qty:1}])}});
+document.getElementById('checkoutBtn').addEventListener('click',e=>{if(cart.some(i=>i.id===4)){e.preventDefault();bundleCheckout(cart)}});
+</script>
 </head>
 <body>
 
@@ -270,7 +283,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 
 <header>
   <nav class="nav">
-    <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="#collection">Collection</a>
       <a href="#story">The Brand</a>
@@ -365,7 +378,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 <tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">46-49</td><td style="padding:10px;border-bottom:1px solid var(--line)">117-124</td><td style="padding:10px;border-bottom:1px solid var(--line)">36-38</td><td style="padding:10px;border-bottom:1px solid var(--line)">91-97</td></tr>
 <tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">50-53</td><td style="padding:10px;border-bottom:1px solid var(--line)">127-135</td><td style="padding:10px;border-bottom:1px solid var(--line)">38-42</td><td style="padding:10px;border-bottom:1px solid var(--line)">97-107</td></tr>
 <tr><td style="padding:10px;border-bottom:1px solid var(--line)">3XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">54-57</td><td style="padding:10px;border-bottom:1px solid var(--line)">137-145</td><td style="padding:10px;border-bottom:1px solid var(--line)">42-46</td><td style="padding:10px;border-bottom:1px solid var(--line)">107-117</td></tr>
-</table>
+<tr><td style='padding:10px'>2XS / 4XL-6XL (pants)</td><td colspan='4' style='padding:10px'>Waist 26-28in / 46-58in — wide pants only, see checkout size list</td></tr></table>
 <p style="margin-top:16px">Tee and hoodies are relaxed/oversized — size down for a regular fit. Tank and long sleeve are fitted — size up for a looser fit. Wide pants run long and wide.</p>
 <h2 id="shipping" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Shipping</h2>
 <p>Production takes 2–5 business days. US delivery typically 5–12 business days total; international 2–4 weeks after production. Shipping and taxes are calculated at checkout.</p>
@@ -570,6 +583,7 @@ document.getElementById('drawerItems').addEventListener('click',e=>{
   if(dec!==undefined){ cart[+dec].qty--; if(cart[+dec].qty<1) cart.splice(+dec,1); }
   if(rem!==undefined) cart.splice(+rem,1);
   renderCart();
+document.getElementById('burger').onclick=()=>{const n=document.querySelector('.nav-links');n.style.display=n.style.display==='flex'?'none':'flex';n.style.position='absolute';n.style.top='64px';n.style.left='0';n.style.right='0';n.style.background='#000';n.style.flexDirection='column';n.style.padding='20px'};
 });
 function openCart(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
 document.getElementById('openCart').onclick=openCart;
@@ -588,10 +602,19 @@ renderCart();
 document.getElementById('dropForm').addEventListener('submit',e=>{
   e.preventDefault();
   const t=document.getElementById('toast');
-  t.textContent='Welcome to the dark — you are on the list';
+  t.textContent='Email hello@ansivo.pro to join the list';
   t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
   e.target.reset();
 });
+async function bundleCheckout(items){
+ const T='ptkn_'+'7178aafe-3058-4a6f-aec6-3fcf4e112e8e';
+ const c=await (await fetch('https://storefront-api.fourthwall.com/v1/carts?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[]})})).json();
+ const payload={items:items.flatMap(i=>variantIds(i,i.size).map(id=>({variantId:id,quantity:i.qty,...(i.id===4?{bundleId:'9be47446-8118-4b5e-8c2e-8d9f63683240'}:{})})) )};
+ await fetch('https://storefront-api.fourthwall.com/v1/carts/'+c.id+'/add?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+ location.href=CHECKOUT_URL+'/cart/checkout?cartId='+c.id;
+}
+document.getElementById('mBuy').addEventListener('click',e=>{if(current&&current.id===4){e.preventDefault();bundleCheckout([{...current,size:selSize,qty:1}])}});
+document.getElementById('checkoutBtn').addEventListener('click',e=>{if(cart.some(i=>i.id===4)){e.preventDefault();bundleCheckout(cart)}});
 </script>
 </body>
 </html>
