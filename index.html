@@ -419,7 +419,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
   <div class="modal-grid">
-    <div class="modal-media"><img id="mImg" src="" alt=""></div>
+    <div class="modal-media"><img id="mImg" src="" alt=""><div id="mThumbs" style="display:flex;gap:8px;margin-top:10px"></div></div>
     <div class="modal-body">
       <div class="modal-kicker" id="mKick"></div>
       <h3 class="modal-name" id="mName"></h3>
@@ -503,7 +503,10 @@ const modal=document.getElementById('modal'), overlay=document.getElementById('o
 let current=null, selSize="M";
 function openModal(id){
   current = PRODUCTS.find(p=>p.id===id); selSize="M";
-  document.getElementById('mImg').src=current.img;
+  const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp')];
+  document.getElementById('mImg').src=gallery[0];
+  document.getElementById('mThumbs').innerHTML=gallery.map((g,i)=>`<img src="${g}" data-g="${g}" style="width:64px;height:80px;object-fit:cover;cursor:pointer;border:1px solid ${i===0?'#fff':'#444'}">`).join('');
+  document.getElementById('mThumbs').onclick=e=>{const t=e.target.closest('[data-g]');if(t)document.getElementById('mImg').src=t.dataset.g};
   document.getElementById('mImg').alt=current.name;
   document.getElementById('mKick').textContent=current.kick;
   document.getElementById('mName').textContent=current.name;
