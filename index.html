@@ -518,7 +518,7 @@ function openModal(id){
   document.getElementById('mName').textContent=current.name;
   document.getElementById('mPrice').innerHTML=`$${current.price}.00<small>USD</small>`;
   document.getElementById('mDesc').textContent=current.desc;
-  document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';
+  document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
   document.getElementById('mSizes').innerHTML=sizesFor(current).map(s=>
     `<button class="size${s===selSize?' sel':''}" data-size="${s}">${s}</button>`).join('');
   modal.classList.add('open'); overlay.classList.add('open');
@@ -533,7 +533,7 @@ grid.addEventListener('click',e=>{
 });
 document.getElementById('mSizes').addEventListener('click',e=>{
   const b=e.target.closest('.size'); if(!b) return;
-  selSize=b.dataset.size; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';
+  selSize=b.dataset.size; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
   document.querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));
 });
 document.getElementById('modalClose').onclick=closeAll;
@@ -580,7 +580,7 @@ document.getElementById('drawerItems').addEventListener('click',e=>{
 function openCart(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
 document.getElementById('openCart').onclick=openCart;
 document.getElementById('drawerClose').onclick=closeAll;
-document.getElementById('mAdd').onclick=()=>{
+document.getElementById('mAdd').onclick=()=>{if(!selSize){alert('Select size first');return;}
   const found=cart.find(i=>i.id===current.id&&i.size===selSize);
   if(found) found.qty++;
   else cart.push({slug:current.slug,id:current.id,name:current.name,price:current.price,img:current.img,url:current.url,size:selSize,qty:1});
