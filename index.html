@@ -434,7 +434,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
       <p class="modal-desc" id="mDesc"></p>
       <div class="size-label"><span>Select size</span><a href="#size-guide" onclick="closeAll()">Size guide</a></div><p style="font-size:12px;color:var(--silver-dim);margin-bottom:14px">Made to order — please check your size carefully. Size exchanges are not available except where statutory rights apply (EU/EEA/UK: 14-day withdrawal). Defective or wrong items are replaced.</p>
       <div class="sizes" id="mSizes"></div>
-      <a class="add-btn" id="mBuy" href="https://ansivo-shop.fourthwall.com" style="display:block;text-align:center;text-decoration:none">Buy Now</a>
+      <div class="modal-actions"><a class="add-btn" id="mBuy" href="https://ansivo-shop.fourthwall.com" style="display:block;text-align:center;text-decoration:none">Buy Now</a>
       <button class="add-btn" id="mAdd" style="margin-top:10px;background:transparent;color:#fff;border:1px solid #555">Add to Cart</button>
       <div class="modal-perks">
         <div><i>◆</i> Made to order — printed, packed and shipped worldwide.</div>
@@ -510,7 +510,7 @@ const modal=document.getElementById('modal'), overlay=document.getElementById('o
 let current=null, selSize=null;
 function openModal(id){
   current = PRODUCTS.find(p=>p.id===id); if(!selSize||!current.sizes.includes(selSize)) selSize=null;
-  const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp')];
+  const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp'),current.img.replace(/0\d-[a-z-]+\.webp/,m=>m.slice(0,3)+'lifestyle.webp')];
   document.getElementById('mImg').src=gallery[0];
   document.getElementById('mThumbs').innerHTML=gallery.map((g,i)=>`<img src="${g}" data-g="${g}" style="width:64px;height:80px;object-fit:cover;cursor:pointer;border:1px solid ${i===0?'#fff':'#444'}">`).join('');
   document.getElementById('mThumbs').onclick=e=>{const t=e.target.closest('[data-g]');if(t)document.getElementById('mImg').src=t.dataset.g};
@@ -605,7 +605,7 @@ async function bundleCheckout(items){try{
  const payload={items:items.flatMap(i=>variantIds(i,i.size).map(id=>({variantId:id,quantity:i.qty,...(i.id===4?{bundleId:'9be47446-8118-4b5e-8c2e-8d9f63683240'}:{})})) )};
  await fetch('https://storefront-api.fourthwall.com/v1/carts/'+c.id+'/add?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
  location.href=CHECKOUT_URL+'/cart/checkout?cartId='+c.id;}catch(e){alert('Checkout could not start. Please try again.');}}
-document.getElementById('mBuy').addEventListener('click',e=>{if(current&&current.id===4){e.preventDefault();bundleCheckout([{...current,size:selSize,qty:1}])}});
+document.getElementById('mBuy').addEventListener('click',e=>{if(current&&current.id===4&&selSize){e.preventDefault();bundleCheckout([{...current,size:selSize,qty:1}])}});
 document.getElementById('checkoutBtn').addEventListener('click',e=>{if(cart.some(i=>i.id===4)){e.preventDefault();bundleCheckout(cart)}});
 document.getElementById('burger').onclick=()=>{const n=document.querySelector('.nav-links');n.style.display=n.style.display==='flex'?'none':'flex';n.style.position='absolute';n.style.top='64px';n.style.left='0';n.style.right='0';n.style.background='#000';n.style.flexDirection='column';n.style.padding='20px'};
 </script>
