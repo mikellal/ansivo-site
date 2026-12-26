@@ -592,7 +592,7 @@ renderCart();
 document.getElementById('dropForm').addEventListener('submit',e=>{
   e.preventDefault();
   const t=document.getElementById('toast');
-  t.textContent='Email hello@ansivo.pro to join the list';
+  location.href='https://ansivo-shop.fourthwall.com/';
   t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
   e.target.reset();
 });
