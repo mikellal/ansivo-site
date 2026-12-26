@@ -14,7 +14,7 @@
   --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;background:var(--black)}
 body{background:var(--black);color:var(--white);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -101,7 +101,7 @@ section{max-width:1440px;margin:0 auto;padding:96px 28px 20px}
 .quick{position:absolute;left:16px;right:16px;bottom:16px;z-index:3;padding:14px;text-align:center;
   font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#fff;
   background:rgba(10,10,10,.72);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);
-  opacity:0;transform:translateY(10px);transition:all .35s}
+  opacity:.94;transform:none;transition:all .35s}
 .card:hover .quick{opacity:1;transform:translateY(0)}
 .quick:hover{background:#fff;color:#000}
 .card-body{padding:22px 22px 24px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -159,7 +159,9 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
   background:var(--panel);border:1px solid var(--line);opacity:0;pointer-events:none;transition:all .35s}
 .modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%)}
 .modal-grid{display:grid;grid-template-columns:1.1fr 1fr}
-.modal-media{background:#000;min-height:560px}
+.modal-media{background:#000;min-height:560px;height:min(680px,92vh);position:sticky;top:0}
+.modal,.drawer-items{scrollbar-color:#333 #0b0b0c;scrollbar-width:thin}
+#mThumbs{position:absolute;left:14px;bottom:14px;z-index:4;background:rgba(0,0,0,.55);padding:6px}
 .modal-media img{width:100%;height:100%;object-fit:contain;object-position:center 16%}
 .modal-body{padding:44px 42px}
 .modal-close{position:absolute;top:14px;right:16px;z-index:5;width:38px;height:38px;border:1px solid var(--line);
@@ -185,7 +187,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 .modal-perks i{color:var(--blood-bright);font-style:normal}
 
 /* ---------- cart drawer ---------- */
-.drawer{position:fixed;top:0;right:0;z-index:96;width:min(430px,94vw);height:100dvh;background:var(--coal);
+.drawer{position:fixed;top:0;right:0;z-index:96;width:min(430px,94vw);height:100dvh;height:100svh;background:var(--coal);
   border-left:1px solid var(--line);transform:translateX(105%);transition:transform .45s cubic-bezier(.16,1,.3,1);
   display:flex;flex-direction:column}
 .drawer.open{transform:translateX(0)}
@@ -207,7 +209,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 .remove{color:var(--silver-dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-top:12px;margin-left:14px;text-decoration:underline;text-underline-offset:3px}
 .remove:hover{color:var(--blood-bright)}
 .cart-item .line-price{font-size:14.5px}
-.drawer-foot{border-top:1px solid var(--line);padding:24px 28px 30px;background:var(--panel)}
+.drawer-foot{border-top:1px solid var(--line);padding:24px 28px calc(30px + env(safe-area-inset-bottom));background:var(--panel)}
 .subtotal{display:flex;justify-content:space-between;font-size:15px;letter-spacing:.08em;margin-bottom:8px}
 .drawer-note{color:var(--silver-dim);font-size:11.5px;line-height:1.7;font-weight:300;margin-bottom:20px}
 .checkout-btn{display:block;text-align:center;width:100%;padding:18px;background:#fff;color:#000;
@@ -257,14 +259,28 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
   .drop-form input{border-right:1px solid var(--line)}
   .foot{padding:54px 18px 30px}
   .foot-grid{grid-template-columns:1fr;gap:34px}
+  .modal{width:96vw;max-height:94dvh}
   .modal-grid{grid-template-columns:1fr}
-  .modal-media{min-height:0;height:auto}.modal-media img{height:auto;max-height:52vh}
-  .modal-body{padding:30px 24px 36px}
-  .modal-name{font-size:28px}
+  .modal-media{min-height:0;height:30dvh;position:relative}
+  .modal-media img{height:100%;max-height:none;object-position:center 12%}
+  #mThumbs{left:8px;bottom:8px;padding:4px}
+  #mThumbs img{width:38px!important;height:46px!important}
+  .modal-body{padding:20px 20px 24px;display:flex;flex-direction:column}
+  .modal-kicker{order:1;margin-bottom:8px}.modal-name{order:2;font-size:26px}
+  .modal-price{order:3;margin:10px 0 4px}.size-label{order:4;margin-top:10px}
+  .size-note{order:5}.sizes{order:6;margin-bottom:18px}
+  .modal-actions{order:7;position:sticky;bottom:0;background:var(--panel);padding:12px 0 4px;z-index:3}
+  .modal-desc{order:8;margin:16px 0 8px}.modal-perks{order:9}
+  .size{width:48px;height:46px}
 }
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{background:#111;color:#ddd;border:1px solid #333;padding:5px 9px;font-size:11px;cursor:pointer}.chip:hover{border-color:#c1121f}
 #collection{scroll-margin-top:90px}
 .modal-actions{position:static}
+#mSelSize{color:#fff;font-weight:600;letter-spacing:.14em}
+#mSelSize b{color:var(--blood-bright)}
+.drop-status{min-height:20px;margin-top:14px;font-size:13px;color:var(--silver)}
+.drop-status.ok{color:#9fe8b1}.drop-status.err{color:#ff8a8a}
+.drop-form button[disabled]{opacity:.55;cursor:wait}
 .qty-btn{min-width:44px;min-height:44px}:focus-visible{outline:2px solid #fff}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='serif'>A</text></svg>">
@@ -354,32 +370,31 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
     <div class="sec-kicker">Drop 002 — In Forging</div>
     <h2>ENTER THE DARK</h2>
     <p>Join the list for first access to the next drop. No spam — one message when the forge opens.</p>
-    <form class="drop-form" id="dropForm">
-      <input type="email" required placeholder="Your email address" aria-label="Email">
-      <button type="submit">Join</button>
+    <form class="drop-form" id="dropForm" action="https://formsubmit.co/hello@ansivo.pro" method="POST">
+      <input type="email" name="email" required placeholder="Your email address" aria-label="Email" autocomplete="email">
+      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="submit" id="dropBtn">Join</button>
     </form>
+    <p class="drop-status" id="dropStatus" role="status" aria-live="polite"></p>
   </div>
 </div>
 
 <!-- FOOTER -->
 <section id="size-guide" style="max-width:900px;margin:0 auto;padding:70px 24px;color:var(--silver)">
 <h2 style="color:#fff;font-family:var(--serif);letter-spacing:.08em">Size Guide</h2>
-<p>Made to order: every piece is printed for you after checkout. <b style="color:#fff">Size exchanges/returns are not available except where statutory rights apply</b> — please measure before ordering. Defective, damaged, or wrong items are replaced or refunded.</p>
-<table style="width:100%;border-collapse:collapse;margin-top:24px;font-size:14px">
-<tr style="color:#fff;text-align:left"><th style="padding:10px;border-bottom:1px solid var(--line)">Size</th><th style="padding:10px;border-bottom:1px solid var(--line)">Chest (in)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Chest (cm)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Waist (in)</th><th style="padding:10px;border-bottom:1px solid var(--line)">Waist (cm)</th></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">XS</td><td style="padding:10px;border-bottom:1px solid var(--line)">31-34</td><td style="padding:10px;border-bottom:1px solid var(--line)">79-86</td><td style="padding:10px;border-bottom:1px solid var(--line)">28-30</td><td style="padding:10px;border-bottom:1px solid var(--line)">71-76</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">S</td><td style="padding:10px;border-bottom:1px solid var(--line)">34-37</td><td style="padding:10px;border-bottom:1px solid var(--line)">86-94</td><td style="padding:10px;border-bottom:1px solid var(--line)">30-32</td><td style="padding:10px;border-bottom:1px solid var(--line)">76-81</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">M</td><td style="padding:10px;border-bottom:1px solid var(--line)">38-41</td><td style="padding:10px;border-bottom:1px solid var(--line)">97-104</td><td style="padding:10px;border-bottom:1px solid var(--line)">32-34</td><td style="padding:10px;border-bottom:1px solid var(--line)">81-86</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">L</td><td style="padding:10px;border-bottom:1px solid var(--line)">42-45</td><td style="padding:10px;border-bottom:1px solid var(--line)">107-114</td><td style="padding:10px;border-bottom:1px solid var(--line)">34-36</td><td style="padding:10px;border-bottom:1px solid var(--line)">86-91</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">46-49</td><td style="padding:10px;border-bottom:1px solid var(--line)">117-124</td><td style="padding:10px;border-bottom:1px solid var(--line)">36-38</td><td style="padding:10px;border-bottom:1px solid var(--line)">91-97</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">50-53</td><td style="padding:10px;border-bottom:1px solid var(--line)">127-135</td><td style="padding:10px;border-bottom:1px solid var(--line)">38-42</td><td style="padding:10px;border-bottom:1px solid var(--line)">97-107</td></tr>
-<tr><td style="padding:10px;border-bottom:1px solid var(--line)">3XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">54-57</td><td style="padding:10px;border-bottom:1px solid var(--line)">137-145</td><td style="padding:10px;border-bottom:1px solid var(--line)">42-46</td><td style="padding:10px;border-bottom:1px solid var(--line)">107-117</td></tr>
-<tr><td style='padding:10px'>2XS / 4XL-6XL (pants)</td><td colspan='4' style='padding:10px'>Waist 26-28in / 46-58in — wide pants only, see checkout size list</td></tr></table>
-<p style="margin-top:16px">Tee and hoodies are relaxed/oversized — take your usual size. Tank and long sleeve are fitted — size up for a looser fit. Wide pants run long and wide.</p>
+<p>Made to order: every piece is printed for you after checkout. Measurements below are the exact garment measurements (inches) from the store product pages — the same numbers shown at checkout. <b style="color:#fff">Size exchanges/returns are not available except where statutory rights apply</b> — please measure before ordering.</p>
+<h3 style="color:#fff;margin-top:34px;letter-spacing:.06em">Void Walker Wide Pants (2XS–6XL)</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:14px"><tr style="color:#fff"><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Size</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">A</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">B</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">C</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">D</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">E</th></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XS</td><td style="padding:10px;border-bottom:1px solid var(--line)">10.63</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.53</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.81</td><td style="padding:10px;border-bottom:1px solid var(--line)">9.06</td><td style="padding:10px;border-bottom:1px solid var(--line)">40.55</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">XS</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.42</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.53</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.81</td><td style="padding:10px;border-bottom:1px solid var(--line)">9.45</td><td style="padding:10px;border-bottom:1px solid var(--line)">40.55</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">S</td><td style="padding:10px;border-bottom:1px solid var(--line)">12.20</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.53</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.81</td><td style="padding:10px;border-bottom:1px solid var(--line)">9.84</td><td style="padding:10px;border-bottom:1px solid var(--line)">40.94</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">M</td><td style="padding:10px;border-bottom:1px solid var(--line)">12.99</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.53</td><td style="padding:10px;border-bottom:1px solid var(--line)">12.20</td><td style="padding:10px;border-bottom:1px solid var(--line)">10.24</td><td style="padding:10px;border-bottom:1px solid var(--line)">40.94</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">L</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.57</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">12.60</td><td style="padding:10px;border-bottom:1px solid var(--line)">10.63</td><td style="padding:10px;border-bottom:1px solid var(--line)">41.34</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">16.14</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">13.39</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.42</td><td style="padding:10px;border-bottom:1px solid var(--line)">41.73</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">17.72</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">13.78</td><td style="padding:10px;border-bottom:1px solid var(--line)">11.81</td><td style="padding:10px;border-bottom:1px solid var(--line)">42.13</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">3XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">19.29</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.17</td><td style="padding:10px;border-bottom:1px solid var(--line)">12.60</td><td style="padding:10px;border-bottom:1px solid var(--line)">42.52</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">4XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">20.87</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.57</td><td style="padding:10px;border-bottom:1px solid var(--line)">13.39</td><td style="padding:10px;border-bottom:1px solid var(--line)">42.52</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">5XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">22.44</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.96</td><td style="padding:10px;border-bottom:1px solid var(--line)">13.78</td><td style="padding:10px;border-bottom:1px solid var(--line)">42.91</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">6XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">24.20</td><td style="padding:10px;border-bottom:1px solid var(--line)">29.13</td><td style="padding:10px;border-bottom:1px solid var(--line)">15.35</td><td style="padding:10px;border-bottom:1px solid var(--line)">14.17</td><td style="padding:10px;border-bottom:1px solid var(--line)">42.91</td></tr></table></div>
+<p style="margin-top:10px;font-size:13px">Columns A–E match the store size chart for this piece. Wide pants run long and wide.</p>
+<h3 style="color:#fff;margin-top:34px;letter-spacing:.06em">Ember Tank &amp; Relic Armor Set Tank (S–2XL)</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:14px"><tr style="color:#fff"><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Size</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Length (in)</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Width (in)</th></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">S</td><td style="padding:10px;border-bottom:1px solid var(--line)">26</td><td style="padding:10px;border-bottom:1px solid var(--line)">18</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">M</td><td style="padding:10px;border-bottom:1px solid var(--line)">27</td><td style="padding:10px;border-bottom:1px solid var(--line)">20</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">L</td><td style="padding:10px;border-bottom:1px solid var(--line)">28</td><td style="padding:10px;border-bottom:1px solid var(--line)">21.63</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">29</td><td style="padding:10px;border-bottom:1px solid var(--line)">23.63</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">30</td><td style="padding:10px;border-bottom:1px solid var(--line)">25.63</td></tr></table></div>
+<h3 style="color:#fff;margin-top:34px;letter-spacing:.06em">Silver Seraph Long Sleeve (S–2XL)</h3>
+<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:14px"><tr style="color:#fff"><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Size</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Length (in)</th><th style="padding:10px;border-bottom:1px solid var(--line);text-align:left">Width (in)</th></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">S</td><td style="padding:10px;border-bottom:1px solid var(--line)">28</td><td style="padding:10px;border-bottom:1px solid var(--line)">18.5</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">M</td><td style="padding:10px;border-bottom:1px solid var(--line)">29</td><td style="padding:10px;border-bottom:1px solid var(--line)">20</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">L</td><td style="padding:10px;border-bottom:1px solid var(--line)">30</td><td style="padding:10px;border-bottom:1px solid var(--line)">21.5</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">31</td><td style="padding:10px;border-bottom:1px solid var(--line)">23.5</td></tr><tr><td style="padding:10px;border-bottom:1px solid var(--line)">2XL</td><td style="padding:10px;border-bottom:1px solid var(--line)">32</td><td style="padding:10px;border-bottom:1px solid var(--line)">25.6</td></tr></table></div>
+<p style="margin-top:18px">Crimson Relic Tee and both Zip Hoodies: XS–3XL, relaxed/oversized fit — take your usual size. Tank is relaxed, long sleeve is slim — size up for a looser fit. Relic Armor Set: one size (S–2XL) covers both pieces.</p>
 <h2 id="shipping" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Shipping</h2>
 <p>Production takes 2–5 business days. US delivery typically 5–12 business days total; international 2–4 weeks after production. Shipping and taxes are calculated at checkout.</p>
-<h2 id="returns" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Returns</h2>
-<p>Made-to-order items cannot be returned or exchanged for size or change of mind, except where statutory rights apply. EU/EEA/UK customers may withdraw within 14 days of delivery for eligible goods (standard sizes are eligible; clearly personalized items are excluded) via the order status page or withdrawal@fourthwall.com; return shipping is at the customer cost unless law says otherwise. If your item arrives defective, damaged, or wrong, contact hello@ansivo.pro within 30 days with photos and it will be replaced or refunded.</p>
+<h2 id="returns" style="color:#fff;font-family:var(--serif);letter-spacing:.08em;margin-top:50px">Returns &amp; Support</h2>
+<p>One place for every order question: <a href="mailto:hello@ansivo.pro" style="color:#fff;text-decoration:underline">hello@ansivo.pro</a>. Made-to-order items cannot be returned or exchanged for size or change of mind, except where statutory rights apply. EU/EEA/UK customers may withdraw within 14 days of delivery for eligible goods (standard sizes are eligible; clearly personalized items are excluded) — email hello@ansivo.pro or use the order status page; return shipping is at the customer cost unless law says otherwise. If your item arrives defective, damaged, or wrong, contact hello@ansivo.pro within 30 days with photos and it will be replaced or refunded. Checkout, payment, production and delivery are handled by our checkout partner Fourthwall as Merchant of Record.</p>
 </section>
 <footer>
   <div class="foot">
@@ -428,13 +443,13 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
   <div class="modal-grid">
-    <div class="modal-media"><img id="mImg" src="" alt=""><div id="mThumbs" style="display:flex;gap:8px;margin-top:10px"></div></div>
+    <div class="modal-media"><img id="mImg" src="" alt=""><div id="mThumbs" style="display:flex;gap:8px"></div></div>
     <div class="modal-body">
       <div class="modal-kicker" id="mKick"></div>
       <h3 class="modal-name" id="mName"></h3>
       <div class="modal-price" id="mPrice"></div>
       <p class="modal-desc" id="mDesc"></p>
-      <div class="size-label"><span>Select size</span><a href="#size-guide" onclick="closeAll()">Size guide</a></div><p style="font-size:12px;color:var(--silver-dim);margin-bottom:14px">Made to order — please check your size carefully. Size exchanges are not available except where statutory rights apply (EU/EEA/UK: 14-day withdrawal). Defective or wrong items are replaced.</p>
+      <div class="size-label"><span>Select size <span id="mSelSize"></span></span><a href="#size-guide" onclick="closeAll()">Size guide</a></div><p class="size-note" style="font-size:12px;color:var(--silver-dim);margin-bottom:14px">Made to order — please check your size carefully. Size exchanges are not available except where statutory rights apply (EU/EEA/UK: 14-day withdrawal). Defective or wrong items are replaced.</p>
       <div class="sizes" id="mSizes"></div>
       <div class="modal-actions"><a class="add-btn" id="mBuy" href="https://ansivo-shop.fourthwall.com" style="display:block;text-align:center;text-decoration:none">Buy Now</a>
       <button class="add-btn" id="mAdd" style="margin-top:10px;background:transparent;color:#fff;border:1px solid #555">Add to Cart</button></div>
@@ -488,6 +503,9 @@ function variantIds(p,size){return p.id===4?[VARIANTS[p.slug]["relic-armor-set-m
 function checkoutUrl(items){return CHECKOUT_URL+"/cart/checkout?products="+items.flatMap(i=>variantIds(i,i.size).map(id=>id+":"+i.qty)).join(",");}
 function priceFor(p,size){const m={1:{'2XL':50.78,'3XL':52.58},2:{'2XL':82,'3XL':84},3:{'2XL':82,'3XL':84},5:{'2XL':67,'3XL':69,'4XL':71,'5XL':73,'6XL':75},6:{'2XL':67},7:{'2XL':47}};return (m[p.id]&&m[p.id][size])||p.price;}
 function money(n){return '$'+Number(n).toFixed(2);}
+function syncModalPrice(){document.getElementById('mPrice').innerHTML=money(selSize?priceFor(current,selSize):current.price)+'<small>USD'+(selSize?' · Size '+selSize:'')+'</small>';
+document.getElementById('mSelSize').innerHTML=selSize?'— <b>'+selSize+' selected</b>':'';
+const buy=document.getElementById('mBuy');buy.href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';buy.textContent=selSize?'BUY NOW — '+selSize:'SELECT SIZE';buy.style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';}
 function filterCat(c){document.querySelectorAll('.card').forEach(card=>{const p=PRODUCTS.find(x=>x.id==card.dataset.id);const show=c==='all'||(c==='hoodie'&&[2,3].includes(p.id))||(c==='tee'&&[1,6,7].includes(p.id))||(c==='bottom'&&[4,5].includes(p.id));card.style.display=show?'':'none';});}
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p=>`
@@ -522,9 +540,8 @@ function openModal(id){
   document.getElementById('mImg').alt=current.name;
   document.getElementById('mKick').textContent=current.kick;
   document.getElementById('mName').textContent=current.name;
-  document.getElementById('mPrice').innerHTML=`$${current.price}.00<small>USD</small>`;
+  syncModalPrice();
   document.getElementById('mDesc').textContent=current.desc;
-  document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
   document.getElementById('mSizes').innerHTML=sizesFor(current).map(s=>
     `<button class="size${s===selSize?' sel':''}" data-size="${s}">${s}</button>`).join('');
   modal.classList.add('open'); overlay.classList.add('open');
@@ -539,7 +556,7 @@ grid.addEventListener('click',e=>{
 });
 document.getElementById('mSizes').addEventListener('click',e=>{
   const b=e.target.closest('.size'); if(!b) return;
-  selSize=b.dataset.size; document.getElementById('mPrice').innerHTML=money(priceFor(current,selSize))+'<small>USD</small>'; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
+  selSize=b.dataset.size; syncModalPrice();
   document.querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));
 });
 document.getElementById('modalClose').onclick=closeAll;
@@ -597,13 +614,24 @@ document.getElementById('mAdd').onclick=()=>{if(!selSize){document.getElementByI
 };
 renderCart();
 
-document.getElementById('dropForm').addEventListener('submit',e=>{
+document.getElementById('dropForm').addEventListener('submit',async e=>{
   e.preventDefault();
-  const t=document.getElementById('toast');
-  const em=e.target.querySelector('input[type=email]').value;
-  location.href='mailto:hello@ansivo.pro?subject=ANSIVO%20Drop%20002&body='+encodeURIComponent('Join the list: '+em);
-  t.textContent='Opening your email to confirm'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
-  e.target.reset();
+  const form=e.target, btn=document.getElementById('dropBtn'), st=document.getElementById('dropStatus');
+  const email=form.querySelector('input[name=email]').value.trim();
+  const honey=form.querySelector('input[name=_honey]').value;
+  btn.disabled=true; btn.textContent='Joining…'; st.className='drop-status'; st.textContent='';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/hello@ansivo.pro',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({email:email,_subject:'ANSIVO Drop 002 — new signup',_template:'table',_captcha:'false',_honey:honey})});
+    const data=await r.json().catch(()=>({}));
+    if(!r.ok||data.success===false||data.success==='false') throw new Error(data.message||('HTTP '+r.status));
+    st.className='drop-status ok'; st.textContent='You are on the list. First access to Drop 002 is yours.';
+    form.reset();
+  }catch(err){
+    st.className='drop-status err';
+    st.innerHTML='Signup did not go through. Please try again, or email <a href="mailto:hello@ansivo.pro" style="text-decoration:underline">hello@ansivo.pro</a>.';
+  }finally{btn.disabled=false;btn.textContent='Join';}
 });
 async function bundleCheckout(items){try{
  const T='ptkn_'+'7178aafe-3058-4a6f-aec6-3fcf4e112e8e';
