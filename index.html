@@ -372,6 +372,10 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
     <p>Join the list for first access to the next drop. No spam — one message when the forge opens.</p>
     <form class="drop-form" id="dropForm" action="https://formsubmit.co/hello@ansivo.pro" method="POST">
       <input type="email" name="email" required placeholder="Your email address" aria-label="Email" autocomplete="email">
+      <input type="hidden" name="_subject" value="ANSIVO Drop 002 — new signup">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://ansivo.pro/?joined=1#drop">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button type="submit" id="dropBtn">Join</button>
     </form>
@@ -614,25 +618,18 @@ document.getElementById('mAdd').onclick=()=>{if(!selSize){document.getElementByI
 };
 renderCart();
 
-document.getElementById('dropForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const form=e.target, btn=document.getElementById('dropBtn'), st=document.getElementById('dropStatus');
-  const email=form.querySelector('input[name=email]').value.trim();
-  const honey=form.querySelector('input[name=_honey]').value;
-  btn.disabled=true; btn.textContent='Joining…'; st.className='drop-status'; st.textContent='';
-  try{
-    const r=await fetch('https://formsubmit.co/ajax/hello@ansivo.pro',{method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({email:email,_subject:'ANSIVO Drop 002 — new signup',_template:'table',_captcha:'false',_honey:honey})});
-    const data=await r.json().catch(()=>({}));
-    if(!r.ok||data.success===false||data.success==='false') throw new Error(data.message||('HTTP '+r.status));
-    st.className='drop-status ok'; st.textContent='You are on the list. First access to Drop 002 is yours.';
-    form.reset();
-  }catch(err){
-    st.className='drop-status err';
-    st.innerHTML='Signup did not go through. Please try again, or email <a href="mailto:hello@ansivo.pro" style="text-decoration:underline">hello@ansivo.pro</a>.';
-  }finally{btn.disabled=false;btn.textContent='Join';}
-});
+(function(){
+  const st=document.getElementById('dropStatus');
+  if(new URLSearchParams(location.search).get('joined')==='1'){
+    st.className='drop-status ok';
+    st.textContent='You are on the list. First access to Drop 002 is yours.';
+    history.replaceState(null,'',location.pathname+location.hash);
+  }
+  document.getElementById('dropForm').addEventListener('submit',()=>{
+    const btn=document.getElementById('dropBtn');
+    btn.textContent='Joining…';
+  });
+})();
 async function bundleCheckout(items){try{
  const T='ptkn_'+'7178aafe-3058-4a6f-aec6-3fcf4e112e8e';
  const c=await (await fetch('https://storefront-api.fourthwall.com/v1/carts?storefront_token='+T,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[]})})).json();
