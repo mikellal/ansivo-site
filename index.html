@@ -488,8 +488,8 @@ const PRODUCTS = [
    desc:"Relaxed zip-up hoodie in matte black fleece. Distressed blood-red and dark-grey filigree armor splits across the zipper and covers the entire back."},
   {id:3,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"chrome-saint-zip-hoodie",name:"Chrome Saint Zip Hoodie",kick:"Drop 001 · Zip Hoodie",price:80,img:"assets/03-zip-silver.webp",tag:"Chrome",url:"https://ansivo-shop.fourthwall.com/products/chrome-saint-zip-hoodie",
    desc:"The same armor, forged in chrome. Bright silver filigree over black — cold, clean, and impossible to ignore under gym light."},
-  {id:4,sizes:["S","M","L","XL","2XL"],slug:"relic-armor-set",name:"Relic Armor Set",kick:"Drop 001 · Two-Piece Set",price:95,img:"assets/04-set.webp",tag:"Set",blood:true,url:"https://ansivo-shop.fourthwall.com/products/relic-armor-set",
-   desc:"Grey and silver muscle tank with the matching wide sweatpants — huge red and grey thorn medallion on the thigh, ankle artwork at the back. Sold as one complete set."},
+  {id:4,sizes:["S","M","L","XL","2XL"],slug:"relic-armor-set",name:"Relic Armor Set",kick:"Drop 001 · Two-Piece Set",price:95,img:"assets/04-set.webp?v=2",tag:"Set",blood:true,url:"https://ansivo-shop.fourthwall.com/products/relic-armor-set",
+   desc:"Silver filigree muscle tank — chest and full back — with matching wide sweatpants carrying silver thorn artwork down the leg and at the ankle. Sold as one complete set."},
   {id:5,sizes:["2XS","XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL"],slug:"void-walker-wide-pants-2",name:"Void Walker Wide Pants",kick:"Drop 001 · Bottoms",price:65,img:"assets/05-pants.webp",tag:"Wide Fit",url:"https://ansivo-shop.fourthwall.com/products/void-walker-wide-pants-2",
    desc:"Extremely wide uncuffed pants pooling over the shoe. A full-leg column of silver and blood-red filigree runs thigh to ankle on one side."},
   {id:6,sizes:["S","M","L","XL","2XL"],slug:"silver-seraph-long-sleeve",name:"Silver Seraph Long Sleeve",kick:"Drop 001 · Long Sleeve",price:65,img:"assets/06-compression.webp",tag:"Fitted",url:"https://ansivo-shop.fourthwall.com/products/silver-seraph-long-sleeve",
@@ -533,7 +533,7 @@ const modal=document.getElementById('modal'), overlay=document.getElementById('o
 let current=null, selSize=null;
 function openModal(id){
   current = PRODUCTS.find(p=>p.id===id); if(!selSize||!current.sizes.includes(selSize)) selSize=null;
-  const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp'),current.img.replace(/0\d-[a-z-]+\.webp/,m=>m.slice(0,3)+'lifestyle.webp')];
+  const gimg=current.img.split('?')[0];const gallery=current.slug==='relic-armor-set'?[current.img,gimg.replace('.webp','-front.webp?v=2'),gimg.replace('.webp','-back.webp?v=2')]:[current.img,gimg.replace('.webp','-front.webp'),gimg.replace('.webp','-back.webp'),gimg.replace(/0\d-[a-z-]+\.webp/,m=>m.slice(0,3)+'lifestyle.webp')];
   document.getElementById('mImg').src=gallery[0];
   document.getElementById('mThumbs').innerHTML=gallery.map((g,i)=>`<img src="${g}" data-g="${g}" style="width:64px;height:80px;object-fit:contain;cursor:pointer;border:1px solid ${i===0?'#fff':'#444'}">`).join('');
   document.getElementById('mThumbs').onclick=e=>{const t=e.target.closest('[data-g]');if(t){document.getElementById('mImg').src=t.dataset.g;document.querySelectorAll('#mThumbs img').forEach(x=>x.style.borderColor='#444');t.style.borderColor='#fff'}};
