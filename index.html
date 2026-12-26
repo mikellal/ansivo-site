@@ -342,7 +342,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
       <div class="pillars">
         <div class="pillar"><b>Made to Order</b><span>Printed for you when you order. Check the size guide before checkout.</span></div>
         <div class="pillar"><b>Original Art</b><span>Every emblem drawn for ANSIVO alone. No copies, no borrowed crests.</span></div>
-        <div class="pillar"><b>Drop 001</b><span>Small runs, released as collections. When a drop closes, it closes.</span></div>
+        <div class="pillar"><b>Drop 001</b><span>Released as collections.</span></div>
       </div>
     </div>
   </div>
@@ -393,8 +393,8 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
         <ul>
           <li><a href="#collection">Drop 001</a></li>
           <li><a href="#collection" onclick="filterCat('hoodie')">Hoodies</a></li>
-          <li><a href="#collection">Tees &amp; Tanks</a></li>
-          <li><a href="#collection">Bottoms</a></li>
+          <li><a href="#collection" onclick="filterCat('tee')">Tees &amp; Tanks</a></li>
+          <li><a href="#collection" onclick="filterCat('bottom')">Bottoms</a></li>
         </ul>
       </div>
       <div>
@@ -403,7 +403,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
           <li><a href="#shipping">Shipping</a></li>
           <li><a href="#returns">Returns</a></li>
           <li><a href="#size-guide">Size Guide</a></li>
-          <li><a href="mailto:hello@ansivo.pro">Contact</a></li>
+          <li><a href="mailto:hello@ansivo.pro">Contact</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/terms/">Terms</a></li>
         </ul>
       </div>
       <div>
@@ -486,6 +486,9 @@ const VARIANTS={"void-walker-wide-pants-2": {"2XS": "55e7326d-f03d-4ea6-8d65-1d9
 function sizesFor(p){return p.id===4?Object.keys(VARIANTS[p.slug]["relic-armor-set-muscle-tank"]):Object.keys(VARIANTS[p.slug]);}
 function variantIds(p,size){return p.id===4?[VARIANTS[p.slug]["relic-armor-set-muscle-tank"][size],VARIANTS[p.slug]["relic-armor-set-wide-leg-joggers"][size]]:[VARIANTS[p.slug][size]];}
 function checkoutUrl(items){return CHECKOUT_URL+"/cart/checkout?products="+items.flatMap(i=>variantIds(i,i.size).map(id=>id+":"+i.qty)).join(",");}
+function priceFor(p,size){const m={1:{'2XL':50.78,'3XL':52.58},2:{'2XL':82,'3XL':84},3:{'2XL':82,'3XL':84},5:{'2XL':67,'3XL':69,'4XL':71,'5XL':73,'6XL':75},6:{'2XL':67},7:{'2XL':47}};return (m[p.id]&&m[p.id][size])||p.price;}
+function money(n){return '$'+Number(n).toFixed(2);}
+function filterCat(c){document.querySelectorAll('.card').forEach(card=>{const p=PRODUCTS.find(x=>x.id==card.dataset.id);const show=c==='all'||(c==='hoodie'&&[2,3].includes(p.id))||(c==='tee'&&[1,6,7].includes(p.id))||(c==='bottom'&&[4,5].includes(p.id));card.style.display=show?'':'none';});}
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p=>`
   <article class="card${p.wide?' wide':''}" data-id="${p.id}" tabindex="0">
@@ -499,11 +502,11 @@ grid.innerHTML = PRODUCTS.map(p=>`
         <h3 class="card-name">${p.name}</h3>
         <p class="card-desc">${p.kick}</p><p class="card-desc">Made to order · Ships to US, UK, EU</p><div class="chips">${p.sizes.map(z=>`<button class="chip" data-id="${p.id}" data-size="${z}">${z}</button>`).join("")}</div>
       </div>
-      <div class="card-price">$${p.price}<small>USD</small></div>
+      <div class="card-price">$${p.price}.00<small>USD</small></div>
     </div>
   </article>`).join('');
 
-const words = ["ANSIVO","Filigree Armor","Drop 001","Heavyweight Washed Black","Train in the Dark","Drop 001"];
+const words = ["ANSIVO","Filigree Armor","Drop 001","Filigree Armor","Train in the Dark","Drop 001"];
 document.getElementById('marquee').innerHTML =
   Array(2).fill(words.map(w=>`<span>${w}</span><i>◆</i>`).join('')).join('');
 
@@ -536,7 +539,7 @@ grid.addEventListener('click',e=>{
 });
 document.getElementById('mSizes').addEventListener('click',e=>{
   const b=e.target.closest('.size'); if(!b) return;
-  selSize=b.dataset.size; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
+  selSize=b.dataset.size; document.getElementById('mPrice').innerHTML=money(priceFor(current,selSize))+'<small>USD</small>'; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';document.getElementById('mBuy').style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';
   document.querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));
 });
 document.getElementById('modalClose').onclick=closeAll;
@@ -544,7 +547,7 @@ overlay.onclick=closeAll;
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 
 /* cart */
-let cart=[]; try{cart=JSON.parse(localStorage.getItem('ansivoCart')||'[]')}catch(e){cart=[]}
+let cart=[]; try{cart=JSON.parse(localStorage.getItem('ansivoCart')||'[]').filter(i=>PRODUCTS.some(p=>p.id===i.id&&p.sizes.includes(i.size))&&i.qty>0)}catch(e){cart=[]}
 const drawer=document.getElementById('drawer');
 function renderCart(){ try{localStorage.setItem('ansivoCart',JSON.stringify(cart))}catch(e){}
   const box=document.getElementById('drawerItems');
@@ -566,10 +569,10 @@ function renderCart(){ try{localStorage.setItem('ansivoCart',JSON.stringify(cart
         </span>
         <button class="remove" data-rem="${idx}">Remove</button>
       </div>
-      <div class="line-price">$${i.price*i.qty}</div>
+      <div class="line-price">${money(i.price*i.qty)}</div>
     </div>`).join('');
   document.getElementById('subtotal').textContent=
-    '$'+cart.reduce((a,i)=>a+i.price*i.qty,0)+'.00';
+    money(cart.reduce((a,i)=>a+i.price*i.qty,0));
   document.getElementById('drawerFoot').style.display='block';
   document.getElementById('checkoutBtn').href = checkoutUrl(cart);
 }
@@ -586,7 +589,7 @@ document.getElementById('drawerClose').onclick=closeAll;
 document.getElementById('mAdd').onclick=()=>{if(!selSize){document.getElementById('mSizes').scrollIntoView({behavior:'smooth'});return;}
   const found=cart.find(i=>i.id===current.id&&i.size===selSize);
   if(found) found.qty++;
-  else cart.push({slug:current.slug,id:current.id,name:current.name,price:current.price,img:current.img,url:current.url,size:selSize,qty:1});
+  else cart.push({slug:current.slug,id:current.id,name:current.name,price:priceFor(current,selSize),img:current.img,url:current.url,size:selSize,qty:1});
   renderCart(); closeAll();
   const t=document.getElementById('toast');
   t.textContent=`${current.name} · ${selSize} — added`;
@@ -597,8 +600,9 @@ renderCart();
 document.getElementById('dropForm').addEventListener('submit',e=>{
   e.preventDefault();
   const t=document.getElementById('toast');
-  location.href='https://ansivo-shop.fourthwall.com/';
-  t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
+  const em=e.target.querySelector('input[type=email]').value;
+  location.href='mailto:hello@ansivo.pro?subject=ANSIVO%20Drop%20002&body='+encodeURIComponent('Join the list: '+em);
+  t.textContent='Opening your email to confirm'; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2600);
   e.target.reset();
 });
 async function bundleCheckout(items){try{
