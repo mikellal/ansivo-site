@@ -583,7 +583,7 @@ document.getElementById('drawerItems').addEventListener('click',e=>{
 function openCart(){ drawer.classList.add('open'); overlay.classList.add('open'); document.body.style.overflow='hidden'; }
 document.getElementById('openCart').onclick=openCart;
 document.getElementById('drawerClose').onclick=closeAll;
-document.getElementById('mAdd').onclick=()=>{if(!selSize){alert('Select size first');return;}
+document.getElementById('mAdd').onclick=()=>{if(!selSize){document.getElementById('mSizes').scrollIntoView({behavior:'smooth'});return;}
   const found=cart.find(i=>i.id===current.id&&i.size===selSize);
   if(found) found.qty++;
   else cart.push({slug:current.slug,id:current.id,name:current.name,price:current.price,img:current.img,url:current.url,size:selSize,qty:1});
