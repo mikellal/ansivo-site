@@ -262,6 +262,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
   .modal-body{padding:30px 24px 36px}
   .modal-name{font-size:28px}
 }
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{background:#111;color:#ddd;border:1px solid #333;padding:5px 9px;font-size:11px;cursor:pointer}.chip:hover{border-color:#c1121f}
 </style>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='serif'>A</text></svg>">
 <meta property="og:title" content="ANSIVO — Dark Gym Streetwear"><meta property="og:description" content="Baroque filigree armor. Drop 001."><meta property="og:image" content="https://ansivo.pro/assets/02-zip-red.webp"><meta property="og:url" content="https://ansivo.pro/">
@@ -492,7 +493,7 @@ grid.innerHTML = PRODUCTS.map(p=>`
     <div class="card-body">
       <div>
         <h3 class="card-name">${p.name}</h3>
-        <p class="card-desc">${p.kick}</p>
+        <p class="card-desc">${p.kick}</p><p class="card-desc">Made to order · Ships to US, UK, EU</p><div class="chips">${p.sizes.map(z=>`<button class="chip" data-id="${p.id}" data-size="${z}">${z}</button>`).join("")}</div>
       </div>
       <div class="card-price">$${p.price}<small>USD</small></div>
     </div>
@@ -504,9 +505,9 @@ document.getElementById('marquee').innerHTML =
 
 /* modal */
 const modal=document.getElementById('modal'), overlay=document.getElementById('overlay');
-let current=null, selSize="M";
+let current=null, selSize=null;
 function openModal(id){
-  current = PRODUCTS.find(p=>p.id===id); selSize="M";
+  current = PRODUCTS.find(p=>p.id===id); if(!selSize||!current.sizes.includes(selSize)) selSize=null;
   const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp')];
   document.getElementById('mImg').src=gallery[0];
   document.getElementById('mThumbs').innerHTML=gallery.map((g,i)=>`<img src="${g}" data-g="${g}" style="width:64px;height:80px;object-fit:cover;cursor:pointer;border:1px solid ${i===0?'#fff':'#444'}">`).join('');
@@ -516,7 +517,7 @@ function openModal(id){
   document.getElementById('mName').textContent=current.name;
   document.getElementById('mPrice').innerHTML=`$${current.price}.00<small>USD</small>`;
   document.getElementById('mDesc').textContent=current.desc;
-  document.getElementById('mBuy').href=checkoutUrl([{...current,size:selSize,qty:1}]);
+  document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';
   document.getElementById('mSizes').innerHTML=sizesFor(current).map(s=>
     `<button class="size${s===selSize?' sel':''}" data-size="${s}">${s}</button>`).join('');
   modal.classList.add('open'); overlay.classList.add('open');
@@ -527,11 +528,11 @@ function closeAll(){
   overlay.classList.remove('open'); document.body.style.overflow='';
 }
 grid.addEventListener('click',e=>{
-  const card=e.target.closest('.card'); if(card) openModal(+card.dataset.id);
+  const chip=e.target.closest('.chip'); if(chip){selSize=chip.dataset.size;openModal(+chip.dataset.id);return;} const card=e.target.closest('.card'); if(card){selSize=null;openModal(+card.dataset.id);}
 });
 document.getElementById('mSizes').addEventListener('click',e=>{
   const b=e.target.closest('.size'); if(!b) return;
-  selSize=b.dataset.size; document.getElementById('mBuy').href=checkoutUrl([{...current,size:selSize,qty:1}]);
+  selSize=b.dataset.size; document.getElementById('mBuy').href=selSize?checkoutUrl([{...current,size:selSize,qty:1}]):'#';document.getElementById('mBuy').textContent=selSize?'BUY NOW':'SELECT SIZE';
   document.querySelectorAll('.size').forEach(x=>x.classList.toggle('sel',x===b));
 });
 document.getElementById('modalClose').onclick=closeAll;
