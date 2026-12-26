@@ -513,7 +513,7 @@ function openModal(id){
   const gallery=[current.img,current.img.replace('.webp','-front.webp'),current.img.replace('.webp','-back.webp'),current.img.replace(/0\d-[a-z-]+\.webp/,m=>m.slice(0,3)+'lifestyle.webp')];
   document.getElementById('mImg').src=gallery[0];
   document.getElementById('mThumbs').innerHTML=gallery.map((g,i)=>`<img src="${g}" data-g="${g}" style="width:64px;height:80px;object-fit:cover;cursor:pointer;border:1px solid ${i===0?'#fff':'#444'}">`).join('');
-  document.getElementById('mThumbs').onclick=e=>{const t=e.target.closest('[data-g]');if(t)document.getElementById('mImg').src=t.dataset.g};
+  document.getElementById('mThumbs').onclick=e=>{const t=e.target.closest('[data-g]');if(t){document.getElementById('mImg').src=t.dataset.g;document.querySelectorAll('#mThumbs img').forEach(x=>x.style.borderColor='#444');t.style.borderColor='#fff'}};
   document.getElementById('mImg').alt=current.name;
   document.getElementById('mKick').textContent=current.kick;
   document.getElementById('mName').textContent=current.name;
