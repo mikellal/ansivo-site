@@ -619,6 +619,8 @@ document.getElementById('mAdd').onclick=()=>{if(!selSize){document.getElementByI
 renderCart();
 
 (function(){
+  const BUTTONDOWN_USERNAME=''; // set to switch JOIN to Buttondown embed-subscribe
+  if(BUTTONDOWN_USERNAME)document.getElementById('dropForm').action='https://buttondown.com/api/emails/embed-subscribe/'+BUTTONDOWN_USERNAME;
   const st=document.getElementById('dropStatus');
   if(new URLSearchParams(location.search).get('joined')==='1'){
     st.className='drop-status ok';
