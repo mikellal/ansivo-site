@@ -270,7 +270,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='black'/><text x='50' y='68' font-size='60' fill='white' text-anchor='middle' font-family='serif'>A</text></svg>">
 <meta property="og:title" content="ANSIVO — Dark Gym Streetwear"><meta property="og:description" content="Baroque filigree armor. Drop 001."><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><link rel="canonical" href="https://ansivo.pro/"><meta property="og:image" content="https://ansivo.pro/assets/og.jpg"><meta property="og:url" content="https://ansivo.pro/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"ANSIVO","url":"https://ansivo.pro"}let tx=0;mImg.addEventListener("touchstart",e=>tx=e.touches[0].clientX);mImg.addEventListener("touchend",e=>{let d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){let th=[...document.querySelectorAll("#mThumbs img")];let i=th.findIndex(x=>x.style.borderColor==="rgb(255, 255, 255)");i=(i+(d<0?1:-1)+th.length)%th.length;th[i].click()}});
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"ANSIVO","url":"https://ansivo.pro"}
 </script>
 </head>
 <body>
@@ -611,5 +611,5 @@ document.getElementById('mBuy').addEventListener('click',e=>{if(current&&current
 document.getElementById('checkoutBtn').addEventListener('click',e=>{if(cart.some(i=>i.id===4)){e.preventDefault();bundleCheckout(cart)}});
 document.getElementById('burger').onclick=()=>{const n=document.querySelector('.nav-links');n.style.display=n.style.display==='flex'?'none':'flex';n.style.position='absolute';n.style.top='64px';n.style.left='0';n.style.right='0';n.style.background='#000';n.style.flexDirection='column';n.style.padding='20px'};
 </script>
-</body>
+<script>let tx=0;const mi=document.getElementById("mImg");mi.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});mi.addEventListener("touchend",e=>{let d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40){let th=[...document.querySelectorAll("#mThumbs img")];let i=th.findIndex(x=>x.style.borderColor==="rgb(255, 255, 255)");if(i<0)i=0;i=(i+(d<0?1:-1)+th.length)%th.length;th[i].click()}});</script></body>
 </html>
