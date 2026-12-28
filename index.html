@@ -139,6 +139,19 @@ section{max-width:1440px;margin:0 auto;padding:96px 28px 20px}
 .drop-form button{background:var(--blood);color:#fff;padding:16px 30px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;transition:background .3s}
 .drop-form button:hover{background:var(--blood-bright)}
 
+
+.xp-levels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;max-width:860px;margin:34px auto 8px;text-align:left}
+.xp-level{border:1px solid var(--line);padding:18px;background:rgba(0,0,0,.45)}
+.xp-level b{display:block;color:#fff;font-family:var(--serif);letter-spacing:.18em;font-size:15px}
+.xp-level span{display:block;color:var(--blood-bright);font-size:11px;letter-spacing:.22em;margin:6px 0 10px}
+.xp-level p{margin:0;font-size:12.5px;line-height:1.65;max-width:none}
+.xp-form{flex-direction:column;gap:12px;max-width:520px}
+.xp-form input[type=email],.xp-form input[type=tel]{border-right:1px solid var(--line);width:100%;box-sizing:border-box;font-size:16px}
+.xp-consent{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:12px;color:var(--silver-dim);line-height:1.6;cursor:pointer}
+.xp-consent input{margin-top:3px;accent-color:var(--blood)}
+.xp-terms{font-size:11.5px!important;color:var(--silver-dim);max-width:640px!important;margin:22px auto 0!important;line-height:1.7}
+@media(max-width:680px){.xp-levels{grid-template-columns:1fr 1fr}}
+
 /* ---------- footer ---------- */
 footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 .foot{max-width:1440px;margin:0 auto;padding:70px 28px 34px}
@@ -314,7 +327,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
     <div class="nav-links">
       <a href="#collection">Collection</a>
       <a href="#story">The Brand</a>
-      <a href="#drop">Next Drop</a>
+      <a href="#drop">Forge XP</a>
     </div>
     <a class="logo" href="/">ANSIVO</a>
     <div class="nav-right">
@@ -390,19 +403,27 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 <!-- NEXT DROP -->
 <div class="drop" id="drop">
   <div class="drop-inner">
-    <div class="sec-kicker">Drop 002 — In Forging</div>
-    <h2>ENTER THE DARK</h2>
-    <p>Join the list for first access to the next drop. No spam — one message when the forge opens.</p>
-    <form class="drop-form" id="dropForm" action="https://formsubmit.co/hello@ansivo.pro" method="POST">
-      <input type="email" name="email" required placeholder="Your email address" aria-label="Email" autocomplete="email">
-      <input type="hidden" name="_subject" value="ANSIVO Drop 002 — new signup">
+    <div class="sec-kicker">Forge XP — Loyalty</div>
+    <h2>EVERY ORDER<br>MOVES YOU UP</h2>
+    <p>Every $1 is 1 XP. Four levels, real rewards. Your email gets <b style="color:#fff">a 10% welcome code and +25 XP</b>. Add your mobile for <b style="color:#fff">+25 XP more</b>. Do both, spend $50 after discounts, and you are an Ember. Until Dec 31, code SHADOW15 (15%) is stronger — codes cannot be combined, so use SHADOW15 first and keep your welcome code for later.</p>
+    <div class="xp-levels">
+      <div class="xp-level"><b>SPARK</b><span>0 XP · START</span><p>+25 XP for your email, +25 XP for your mobile. 10% welcome code by email.</p></div>
+      <div class="xp-level"><b>EMBER</b><span>100 XP</span><p>Drop news by email before it is posted publicly.</p></div>
+      <div class="xp-level"><b>BLADE</b><span>250 XP</span><p>Drop news first + a 15% code issued to your email within 3 business days of reaching Blade.</p></div>
+      <div class="xp-level"><b>RELIC</b><span>500 XP</span><p>Drop news first + a 20% code issued to your email within 3 business days of reaching Relic.</p></div>
+    </div>
+    <form class="drop-form xp-form" id="dropForm" action="https://formsubmit.co/hello@ansivo.pro" method="POST">
+      <input type="email" name="email" required placeholder="Email — 10% welcome code + 25 XP" aria-label="Email" autocomplete="email">
+      <input type="tel" name="mobile" placeholder="Mobile, optional — +25 XP" aria-label="Mobile, optional" autocomplete="tel">
+      <input type="hidden" name="_subject" value="ANSIVO Forge XP — new signup (+25 XP)">
       <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_autoresponse" value="Welcome to Forge XP. Your signup XP (+25 for email, +25 more if you added your mobile) is recorded against this email. Your 10% welcome code is FORGE10 — enter it at checkout, shipping excluded, cannot be combined with other codes. Until Dec 31, 2026, code SHADOW15 gives 15% and is stronger, so use that first. Every $1 of product subtotal after discounts is 1 XP, credited after delivery. Email hello@ansivo.pro any time to check your XP balance — use the same email at checkout so your XP finds you.">
       <input type="hidden" name="_next" value="https://ansivo.pro/?joined=1#drop">
       <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button type="submit" id="dropBtn">Join</button>
+      <button type="submit" id="dropBtn">Get my 10%</button>
     </form>
     <p class="drop-status" id="dropStatus" role="status" aria-live="polite"></p>
+    <p class="xp-terms">How XP works: no account or password — XP is tied to your email, so check out with the same email you sign up with. +25 XP once per email, +25 XP once per mobile number. Orders earn 1 XP per $1 of product subtotal after discounts, excluding shipping and tax, credited after delivery and removed if an order is refunded or charged back. XP itself is not cash or store credit and cannot be spent directly — it unlocks the level rewards above. Level codes exclude shipping, cannot be combined with other codes, and expire 90 days after issue. Partial dollars round down. Your mobile, if you add it, is used only for XP and rewards contact — no marketing texts without separate consent. By joining you agree to drop-news and rewards emails; email hello@ansivo.pro to check your balance or to be removed from Forge XP and our emails. See <a href="/privacy/" style="color:#fff">Privacy</a> and <a href="/terms/" style="color:#fff">Terms</a>.</p>
   </div>
 </div>
 
@@ -455,7 +476,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
         <h4>Brand</h4>
         <ul>
           <li><a href="#story">The Brand</a></li>
-          <li><a href="#drop">Next Drop</a></li>
+          <li><a href="#drop">Forge XP</a></li>
           
           
         </ul>
@@ -660,14 +681,14 @@ renderCart();
   const st=document.getElementById('dropStatus');
   if(new URLSearchParams(location.search).get('joined')==='1'){
     st.className='drop-status ok';
-    st.textContent='You are on the list. First access to Drop 002 is yours.';
+    st.textContent='Signup received — your 10% welcome code is FORGE10 (also sent by email). Shipping excluded, cannot be combined with other codes, no expiry. Your XP is recorded against that email.';
     history.replaceState(null,'',location.pathname+location.hash);
   }
   document.getElementById('dropForm').addEventListener('submit',()=>{
     const btn=document.getElementById('dropBtn');
     btn.textContent='Joining…';
     setTimeout(()=>{
-      btn.textContent='Join';
+      btn.textContent='Get my 10%';
       const st=document.getElementById('dropStatus');
       st.className='drop-status err';
       st.textContent='This is taking longer than usual. If the page does not finish, please try again.';
