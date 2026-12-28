@@ -289,6 +289,7 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
 }
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chip{background:#111;color:#ddd;border:1px solid #333;padding:5px 9px;font-size:11px;cursor:pointer}.chip:hover{border-color:#c1121f}
 #collection{scroll-margin-top:90px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px}.filter-btn{background:transparent;color:var(--silver);border:1px solid #3a3a3a;padding:11px 18px;letter-spacing:.14em;text-transform:uppercase;font-size:12px;cursor:pointer;min-height:44px}.filter-btn:hover{border-color:#888;color:#fff}.filter-btn.active{background:#fff;color:#000;border-color:#fff}
 .modal-actions{position:static}
 #mSelSize{color:#fff;font-weight:600;letter-spacing:.14em}
 #mSelSize b{color:var(--blood-bright)}
@@ -353,6 +354,14 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
     </div>
     <p class="sec-note">Fourteen pieces. One language: dense chrome and blood-red filigree
       over matte black. No slogans. No noise. Just armor.</p>
+  </div>
+  <div class="filters" role="group" aria-label="Filter collection">
+    <button class="filter-btn active" data-filter="all" aria-pressed="true" onclick="filterCat('all')">All</button>
+    <button class="filter-btn" data-filter="men" aria-pressed="false" onclick="filterCat('men')">Men</button>
+    <button class="filter-btn" data-filter="women" aria-pressed="false" onclick="filterCat('women')">Women</button>
+    <button class="filter-btn" data-filter="hoodie" aria-pressed="false" onclick="filterCat('hoodie')">Hoodies</button>
+    <button class="filter-btn" data-filter="tee" aria-pressed="false" onclick="filterCat('tee')">Tees &amp; Tanks</button>
+    <button class="filter-btn" data-filter="bottom" aria-pressed="false" onclick="filterCat('bottom')">Bottoms</button>
   </div>
   <div class="grid" id="grid"></div>
 </section>
@@ -425,7 +434,9 @@ footer{margin-top:110px;border-top:1px solid var(--line);background:var(--coal)}
       <div>
         <h4>Shop</h4>
         <ul>
-          <li><a href="#collection">Drop 001</a></li>
+          <li><a href="#collection" onclick="filterCat('all')">Drop 001</a></li>
+          <li><a href="#collection" onclick="filterCat('men')">Men</a></li>
+          <li><a href="#collection" onclick="filterCat('women')">Women</a></li>
           <li><a href="#collection" onclick="filterCat('hoodie')">Hoodies</a></li>
           <li><a href="#collection" onclick="filterCat('tee')">Tees &amp; Tanks</a></li>
           <li><a href="#collection" onclick="filterCat('bottom')">Bottoms</a></li>
@@ -535,7 +546,7 @@ function money(n){return '$'+Number(n).toFixed(2);}
 function syncModalPrice(){document.getElementById('mPrice').innerHTML=money(selSize?priceFor(current,selSize):current.price)+'<small>USD'+(selSize?' · Size '+selSize:'')+'</small>';
 document.getElementById('mSelSize').innerHTML=selSize?'— <b>'+selSize+' selected</b>':'';
 const buy=document.getElementById('mBuy');buy.href=selSize?(VARIANTS[current.slug]?checkoutUrl([{...current,size:selSize,qty:1}]):current.url):'#';buy.textContent=selSize?'BUY NOW — '+selSize:'SELECT SIZE';buy.style.opacity=selSize?'1':'.45';document.getElementById('mAdd').style.opacity=selSize?'1':'.45';}
-function filterCat(c){document.querySelectorAll('.card').forEach(card=>{const p=PRODUCTS.find(x=>x.id==card.dataset.id);const show=c==='all'||(c==='hoodie'&&[2,3,10].includes(p.id))||(c==='tee'&&[1,6,7,8,11,12,13].includes(p.id))||(c==='bottom'&&[4,5,9,14].includes(p.id));card.style.display=show?'':'none';});}
+function filterCat(c){const cats={men:[1,2,3,4,5,6,7],women:[8,9,10,11,12,13,14],hoodie:[2,3,10],tee:[1,6,7,8,11,12,13],bottom:[4,5,9,14]};document.querySelectorAll('.filter-btn').forEach(b=>{const on=b.dataset.filter===c;b.classList.toggle('active',on);b.setAttribute('aria-pressed',on)});document.querySelectorAll('.card').forEach(card=>{const p=PRODUCTS.find(x=>x.id==card.dataset.id);card.style.display=(c==='all'||(cats[c]||[]).includes(p.id))?'':'none';});}
 const grid = document.getElementById('grid');
 grid.innerHTML = PRODUCTS.map(p=>`
   <article class="card${p.wide?' wide':''}" data-id="${p.id}" tabindex="0">
