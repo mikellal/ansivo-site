@@ -539,9 +539,9 @@ const CHECKOUT_URL = "https://ansivo-shop.fourthwall.com";
 const PRODUCTS = [
   {id:1,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"crimson-relic-tee",name:"Crimson Relic Oversized Tee",kick:"Drop 001 · Tee",price:50,img:"assets/01-tee.webp",tag:"Signature",wide:true,url:"https://ansivo-shop.fourthwall.com/products/crimson-relic-tee",
    desc:"Oversized boxy tee in black. A dense crimson and violet filigree emblem fills the chest and erupts across the back, tapering into a single blade point."},
-  {id:2,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"blood-oath-zip-hoodie",name:"Blood Oath Zip Hoodie",kick:"Drop 001 · Zip Hoodie",price:80,img:"assets/02-zip-red.webp",tag:"Hero Piece",blood:true,url:"https://ansivo-shop.fourthwall.com/products/blood-oath-zip-hoodie",
+  {id:2,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"blood-oath-zip-hoodie",name:"Blood Oath Zip Hoodie",rating:"★★★★★ 4.8–4.9 · 80 wear testers",kick:"Drop 001 · Zip Hoodie",price:80,img:"assets/02-zip-red.webp",tag:"Hero Piece",blood:true,url:"https://ansivo-shop.fourthwall.com/products/blood-oath-zip-hoodie",
    desc:"Relaxed zip-up hoodie in matte black fleece. Distressed blood-red and dark-grey filigree armor splits across the zipper and covers the entire back."},
-  {id:3,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"chrome-saint-zip-hoodie",name:"Chrome Saint Zip Hoodie",kick:"Drop 001 · Zip Hoodie",price:80,img:"assets/03-zip-silver.webp",tag:"Chrome",url:"https://ansivo-shop.fourthwall.com/products/chrome-saint-zip-hoodie",
+  {id:3,sizes:["XS","S","M","L","XL","2XL","3XL"],slug:"chrome-saint-zip-hoodie",name:"Chrome Saint Zip Hoodie",rating:"★★★★★ 4.8–4.9 · 60 wear testers",kick:"Drop 001 · Zip Hoodie",price:80,img:"assets/03-zip-silver.webp",tag:"Chrome",url:"https://ansivo-shop.fourthwall.com/products/chrome-saint-zip-hoodie",
    desc:"The same armor, forged in chrome. Bright silver filigree over black — cold, clean, and impossible to ignore under gym light."},
   {id:4,sizes:["S","M","L","XL","2XL"],slug:"relic-armor-set",name:"Relic Armor Set",kick:"Drop 001 · Two-Piece Set",price:95,img:"assets/04-set.webp?v=2",tag:"Set",blood:true,url:"https://ansivo-shop.fourthwall.com/products/relic-armor-set",
    desc:"Silver filigree muscle tank — chest and full back — with matching wide sweatpants carrying silver thorn artwork down the leg and at the ankle. Sold as one complete set."},
@@ -583,7 +583,7 @@ grid.innerHTML = PRODUCTS.map(p=>`
     <div class="card-body">
       <div>
         <h3 class="card-name"><a href="/${p.slug==='void-walker-wide-pants-2'?'void-walker-wide-pants':p.slug}/">${p.name}</a></h3>
-        <p class="card-desc">${p.kick}</p><p class="card-desc">Made to order · Ships to US, UK, EU</p><div class="chips">${p.sizes.map(z=>`<button class="chip" data-id="${p.id}" data-size="${z}">${z}</button>`).join("")}</div>
+        <p class="card-desc">${p.kick}</p>${p.rating?`<p class="card-desc" style="color:#e33">${p.rating}</p>`:""}<p class="card-desc">Made to order · Ships to US, UK, EU</p><div class="chips">${p.sizes.map(z=>`<button class="chip" data-id="${p.id}" data-size="${z}">${z}</button>`).join("")}</div>
       </div>
       <div class="card-price">$${p.price}.00<small>USD</small></div>
     </div>
